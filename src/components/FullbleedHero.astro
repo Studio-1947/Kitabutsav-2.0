@@ -1,0 +1,98 @@
+---
+/**
+ * Hero, version 2 (the home page at /v2/ and /en/v2/): one star's photo fills the whole hero.
+ * The header sits on the photo. Bottom-left, the festival line, then that star's name in giant
+ * type, their line, and the booking buttons. Bottom-right, a strip of round thumbnails picks a
+ * star; a counter with a bar shows the time until the next. The photo drifts slowly (Ken Burns)
+ * and crossfades to the next every few seconds (not for reduced motion); it holds still while
+ * the mouse is over the copy or the thumbnails, while something has focus, or off screen.
+ * Arrow keys move along the thumbnails; a sideways swipe on phones goes to the next.
+ * Behaviour: public/scripts/motion.js, section 26. Styles: src/styles/fullbleed.css.
+ */
+import BoldHeader from "./BoldHeader.astro";
+import Icon from "./Icon.astro";
+import type { Speaker } from "../data/speakers";
+import { allSpeakers } from "../data/speakers";
+import { featuredEdition as fe } from "../data/editions";
+import { formatRange, localePath, t, type Lang } from "../i18n";
+
+interface Props { lang: Lang; stars: Speaker[]; altHref: string; seat: string }
+const { lang, stars, altHref, seat } = Astro.props;
+const s = t(lang);
+const hi = lang === "hi";
+const L = (p: string) => localePath(lang, p);
+const n = stars.length;
+const two = (x: number) => String(x).padStart(2, "0");
+/**
+ * Every star has a `heroPhoto`, a square photo, and `face`, where their eyes sit in it. The face
+ * is the crop anchor (object-position). On wide screens, where the square fills the width, each
+ * photo also slides sideways by --dx so every face lands at the same spot, scaled up by just
+ * enough (--s) that the slide shows no edge. The thumbnails zoom about the face.
+ * Falls back to the stage photo's focus.
+ */
+const pic = (p: Speaker) => {
+  const face = p.heroPhoto?.face ?? p.stagePhoto?.focus ?? "50% 42%";
+  const dx = 50 - parseFloat(face);
+  const s = 1.04 + (2 * Math.abs(dx)) / 100;
+  return {
+    src: p.heroPhoto?.src ?? p.stagePhoto?.src,
+    big: `object-position:${face};--dx:${dx.toFixed(1)}%;--s:${s.toFixed(2)}`,
+    thumb: `object-position:${face};transform-origin:${face}`,
+  };
+};
+---
+
+<section class="fb" data-fullbleed>
+  <div class="fb__pics" aria-hidden="true">
+    {stars.map((p, i) => (
+      <figure class:list={["fb__pic", { "is-on": i === 0 }]}>
+        {pic(p).src && <img src={pic(p).src} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" fetchpriority={i === 0 ? "high" : undefined} style={pic(p).big} />}
+      </figure>
+    ))}
+  </div>
+  <span class="fb__shade" aria-hidden="true"></span>
+
+  <div class="fb__top"><BoldHeader lang={lang} altHref={altHref} /></div>
+
+  <div class="fb__body">
+    <h1 class="fb__ed">
+      <span class="fb__brand">{hi ? "किताब उत्सव" : "Kitab Utsav"}</span>
+      <span class="fb__city">{fe.city[lang]}</span>
+      <span class="fb__when"><Icon name="calendar" size={16} /> {formatRange(fe, lang)}</span>
+    </h1>
+
+    <p class="fb__kick"><span aria-hidden="true">★</span> {hi ? "मंच पर अब तक" : "On our stage so far"}</p>
+    <div class="fb__caps">
+      {stars.map((p, i) => (
+        <div class:list={["fb__cap", { "is-on": i === 0 }]} aria-hidden={i === 0 ? undefined : "true"}>
+          <p class="fb__name">{p.name[lang]}</p>
+          <p class="fb__line">
+            <span class="fb__role">{p.role[lang]}</span>
+            {p.highlight && <span class="fb__hl">{p.highlight[lang]}</span>}
+          </p>
+          <a class="fb__more" href={L(`/resources/#${p.slug}`)} tabindex={i === 0 ? undefined : -1}>{hi ? "पूरा परिचय" : "Full profile"} <span aria-hidden="true">→</span></a>
+        </div>
+      ))}
+    </div>
+
+    <div class="fb__ctas">
+      <a class="btn btn--red" href={seat}>{s.bookSeat}<Icon name="arrowUpRight" size={20} /></a>
+      <a class="btn btn--line" href={L("/programme/")}>{s.upcomingEvents}</a>
+    </div>
+  </div>
+
+  <div class="fb__foot">
+    <div class="fb__count" aria-hidden="true">
+      <b data-fb-now>01</b>/{two(n)}
+      <i class="fb__bar"></i>
+    </div>
+    <div class="fb__thumbs" role="group" aria-label={hi ? "सितारा चुनें" : "Pick a star"}>
+      {stars.map((p, i) => (
+        <button type="button" class:list={["fb__thumb", { "is-on": i === 0 }]} aria-pressed={i === 0 ? "true" : "false"} aria-label={p.name[lang]} title={p.name[lang]}>
+          {pic(p).src && <img src={pic(p).src} alt="" loading="lazy" decoding="async" style={pic(p).thumb} />}
+        </button>
+      ))}
+    </div>
+    <a class="fb__all" href={L("/resources/")}>{hi ? `सभी ${allSpeakers.length} नाम` : `All ${allSpeakers.length} names`} <span aria-hidden="true">→</span></a>
+  </div>
+</section>

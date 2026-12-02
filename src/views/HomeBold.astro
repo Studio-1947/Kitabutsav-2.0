@@ -13,28 +13,32 @@ import RkpEmblem from "../components/RkpEmblem.astro";
 import { coverFor, focusOf } from "../data/gallery";
 import { bookSeatUrl, org } from "../site.config";
 import { editions, featuredEdition as fe, nextEdition, type L10n } from "../data/editions";
-import { allSpeakers, tagline } from "../data/speakers";
+import { allSpeakers, stars, tagline } from "../data/speakers";
+import FullbleedHero from "../components/FullbleedHero.astro";
 import { partners } from "../data/partners";
 import { formatRange, localePath, t, type Lang } from "../i18n";
 import { eventLd } from "../lib/schema";
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** "stars" is the second version of the page at /v2/: the star hero replaces the festival hero. */
+  hero?: "festival" | "stars";
+}
+const { lang, hero = "festival" } = Astro.props;
+const route = hero === "stars" ? "/v2/" : "/";
 const s = t(lang);
 const hi = lang === "hi";
 const L = (p: string) => localePath(lang, p);
 const up = !!nextEdition;
 const seat = bookSeatUrl ?? L(`/editions/${fe.slug}/`);
-const altHref = localePath(hi ? "en" : "hi", "/");
+const altHref = localePath(hi ? "en" : "hi", route);
 
 const byDate = [...editions].sort((a, b) => (b.start ?? `${b.year}`).localeCompare(a.start ?? `${a.year}`));
 const rows = byDate.slice(0, 6);
 const covers = rows.map((e) => coverFor(e.slug));
 const tones = ["blue", "saffron", "navy", "sand", "red", "sky"] as const;
 
-const headline = ["gulzar", "javed-akhtar", "geetanjali-shree", "piyush-mishra", "raghubir-yadav", "alok-dhanwa", "mridula-garg"]
-  .map((slug) => allSpeakers.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => !!p);
+const headline = stars;
 
 /** Decorative barcode for a ticket stub, the same for the same edition on every build. */
 const barcode = (slug: string) => {
@@ -110,8 +114,11 @@ const heroEv = up ? eventLd(fe, lang, Astro.site!, "/og/kitab-utsav.jpg") : null
 const jsonLd = heroEv ? [heroEv] : [];
 ---
 
-<Base lang={lang} route="/" title={title} description={description} jsonLd={jsonLd} home>
-    <!-- HERO -->
+<Base lang={lang} route={route} title={title} description={description} jsonLd={jsonLd} home noindex={hero === "stars"}>
+    <!-- HERO. Version 2 (/v2/) fills the hero with a star's photo instead. -->
+    {hero === "stars" ? (
+    <FullbleedHero lang={lang} stars={stars} altHref={altHref} seat={seat} />
+    ) : (
     <section class="bhero">
       <BoldHeader lang={lang} altHref={altHref} />
       <Bunting />
@@ -138,6 +145,7 @@ const jsonLd = heroEv ? [heroEv] : [];
       <img class="hero__skyline" src="/brand/mumbai-skyline.svg" alt="" aria-hidden="true" width="785" height="168" />
       <img class="hero__blob" src="/brand/hero-element.svg" alt="" aria-hidden="true" width="872" height="538" />
     </section>
+    )}
 
     <!-- EDITION PILLS -->
     <section class="stack" aria-label={hi ? "संस्करण" : "Editions"}>

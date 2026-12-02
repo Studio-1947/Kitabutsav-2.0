@@ -897,4 +897,89 @@
       });
     });
   });
+
+  /* 26. Home hero, version 2: a star's photo fills the hero. One star shows at a time: their
+         photo, their caption and their thumbnail carry .is-on. A thumbnail picks a star; arrow
+         keys move along the thumbnails; a sideways swipe on phones goes to the next. It moves on
+         by itself every few seconds (not for reduced motion) and holds still while the mouse is
+         over the copy or the thumbnails, while something in it has focus, or when it is off
+         screen. */
+  document.querySelectorAll("[data-fullbleed]").forEach(function (sec) {
+    var pics = Array.prototype.slice.call(sec.querySelectorAll(".fb__pic"));
+    var caps = Array.prototype.slice.call(sec.querySelectorAll(".fb__cap"));
+    var thumbs = Array.prototype.slice.call(sec.querySelectorAll(".fb__thumb"));
+    var now = sec.querySelector("[data-fb-now]");
+    var n = thumbs.length;
+    if (!n) return;
+    var cur = 0, timer = 0, dwell = 5000, held = false, visible = true;
+    sec.style.setProperty("--dwell", dwell + "ms");
+
+    var show = function (i) {
+      i = (i + n) % n;
+      if (i !== cur) {
+        pics.forEach(function (f, k) { f.classList.toggle("is-on", k === i); });
+        thumbs.forEach(function (b, k) { b.classList.toggle("is-on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
+        caps.forEach(function (c, k) {
+          c.classList.toggle("is-on", k === i);
+          if (k === i) c.removeAttribute("aria-hidden"); else c.setAttribute("aria-hidden", "true");
+          var a = c.querySelector("a");
+          if (a) { if (k === i) a.removeAttribute("tabindex"); else a.tabIndex = -1; }
+        });
+        if (now) now.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+        thumbs[i].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+        cur = i;
+      }
+      play();
+    };
+    var play = function () {
+      clearTimeout(timer);
+      sec.classList.remove("is-playing");
+      if (reduce || held || !visible) return;
+      void sec.offsetWidth; // restart the bar
+      sec.classList.add("is-playing");
+      timer = setTimeout(function () { show(cur + 1); }, dwell);
+    };
+    var hold = function (on) { held = on; play(); };
+
+    thumbs.forEach(function (b, k) {
+      b.addEventListener("click", function () { show(k); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var m = (k + d + n) % n;
+        thumbs[m].focus();
+        show(m);
+      });
+    });
+
+    [sec.querySelector(".fb__body"), sec.querySelector(".fb__foot")].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(true); });
+      el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold(false); });
+    });
+    sec.addEventListener("focusin", function () { hold(true); });
+    sec.addEventListener("focusout", function (e) { if (!sec.contains(e.relatedTarget)) hold(false); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(); }, { threshold: 0.3 }).observe(sec);
+    }
+    document.addEventListener("visibilitychange", function () { visible = !document.hidden; play(); });
+
+    // Phones: swipe sideways anywhere on the hero (not on the thumbnail strip, which scrolls).
+    var x0 = null, y0 = 0;
+    sec.addEventListener("touchstart", function (e) {
+      if (e.target.closest(".fb__thumbs, .top")) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    sec.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        show(cur + (dx < 0 ? 1 : -1));
+        if (navigator.vibrate && !reduce) navigator.vibrate(8);
+      }
+    }, { passive: true });
+    play();
+  });
 })();
