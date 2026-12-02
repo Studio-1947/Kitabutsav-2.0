@@ -29,9 +29,16 @@
   .fb__pic { inset: 0 -12% 0 0; }
   .fb__pic img { transform: translateX(var(--dx, 0%)) scale(var(--s, 1)); }
 }
-/* Phones: the face lifts above the copy at the foot. */
-@media (max-width: 720px) { .fb__pic img { transform: translateY(-6%) scale(1.1); } }
+/* Phones: the face lifts above the copy at the foot and sits dead centre. object-position puts the
+   face at its own share of the width (53% for a face at 53%), so each photo slides by its --dx to
+   bring the eyes to the middle; the scale (at least 1.1, more for a bigger slide) keeps the slide
+   from showing an edge. The drift only zooms here: sideways it would carry the face off centre. */
+@media (max-width: 720px) {
+  .fb__pic img { transform: translateY(-6%) scale(max(1.1, var(--s, 1))) translateX(var(--dx, 0%)); }
+  .fb__pic.is-on { animation-name: fb-zoom; }
+}
 @keyframes fb-drift { from { transform: scale(1.06) translateX(1.5%); } to { transform: scale(1) translateX(0); } }
+@keyframes fb-zoom { from { transform: scale(1.06); } to { transform: none; } }
 .fb__shade { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background:
     linear-gradient(90deg, rgba(7, 28, 73, .88) 0%, rgba(7, 28, 73, .62) 36%, rgba(7, 28, 73, .12) 62%, transparent 78%),
