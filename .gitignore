@@ -6,3 +6,6 @@ dist/
 
 # Previous version of the site (reference only)
 Kitab utsav 1.0/
+
+# Full-size source photos (too large to ship; the site uses the WebPs made from them)
+assets-src/

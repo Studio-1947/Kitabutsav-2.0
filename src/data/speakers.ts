@@ -23,6 +23,14 @@ export interface Speaker {
    * photo allows without showing a blank edge (worked out from the photo's size).
    */
   stagePhoto?: { src: string; focus: string; zoom: number; shift?: string };
+  /** One line for the home page's star hero, taken from the bio. */
+  highlight?: L10n;
+  /**
+   * For the full-bleed hero (/v2/): a square photo of them, framed by the site owner (December
+   * 2026; 8000px PNGs kept out of git in assets-src/hero_v2, converted to 2400px WebP). `face` is where their
+   * eyes sit in it (x% y%); the hero shifts each photo so the faces land on the same spot.
+   */
+  heroPhoto?: { src: string; face: string };
   /** Main edition for this listing. Derived from the latest linked appearance when omitted. */
   edition?: string;
   photo?: string;
@@ -246,57 +254,71 @@ const roster: Row[] = [
  * Bios are condensed from the public record (awards, best-known works); check them with the
  * festival team before launch. Photos are festival photos they appear in.
  */
-const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto">> = {
+const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight" | "heroPhoto">> = {
   gulzar: {
+    highlight: { hi: "ज्ञानपीठ 2023 · 'जय हो' के लिए ऑस्कर और ग्रैमी", en: "Jnanpith 2023 · Oscar and Grammy for 'Jai Ho'" },
     bio: {
       hi: "हिन्दी-उर्दू के सबसे प्रिय कवियों और गीतकारों में से एक, और फ़िल्मकार। ज्ञानपीठ पुरस्कार (2023), दादासाहेब फाल्के पुरस्कार (2013), और 'जय हो' के लिए ऑस्कर व ग्रैमी से सम्मानित।",
       en: "One of the best-loved poets and lyricists in Hindi and Urdu, and a filmmaker. Winner of the Jnanpith Award (2023), the Dadasaheb Phalke Award (2013), and an Academy Award and a Grammy for 'Jai Ho'.",
     },
     stagePhoto: { src: "/gallery/mumbai-2026/mumbai-2026-188.webp", focus: "47% 28%", zoom: 2 },
+    heroPhoto: { src: "/speakers/hero/gulzar.webp", face: "47% 45%" },
   },
   "javed-akhtar": {
+    highlight: { hi: "'शोले', 'दीवार' · साहित्य अकादेमी 2013", en: "'Sholay', 'Deewaar' · Sahitya Akademi 2013" },
     bio: {
       hi: "कवि, गीतकार और पटकथा लेखक। सलीम ख़ान के साथ 'ज़ंजीर', 'दीवार' और 'शोले' लिखीं; कविता-संग्रह 'लावा' के लिए साहित्य अकादेमी पुरस्कार (2013)। पद्मभूषण (2007)।",
       en: "Poet, lyricist and screenwriter. With Salim Khan he wrote 'Zanjeer', 'Deewaar' and 'Sholay'; his poetry collection 'Lava' won the Sahitya Akademi Award (2013). Padma Bhushan (2007).",
     },
     stagePhoto: { src: "/gallery/mumbai-2026/mumbai-2026-214.webp", focus: "27% 25.7%", zoom: 2.8, shift: "23.0% 19.3%" },
+    heroPhoto: { src: "/speakers/hero/javed-akhtar.webp", face: "56% 42%" },
   },
   "geetanjali-shree": {
+    highlight: { hi: "'रेत समाधि' · अंतरराष्ट्रीय बुकर 2022", en: "'Tomb of Sand' · International Booker 2022" },
     bio: {
       hi: "हिन्दी उपन्यासकार और कथाकार। 'रेत समाधि' के डेज़ी रॉकवेल द्वारा किए अनुवाद 'टूम ऑफ़ सैंड' को 2022 का अंतरराष्ट्रीय बुकर पुरस्कार मिला, किसी भारतीय भाषा से अनूदित पहली किताब को। अन्य उपन्यासों में 'माई' और 'हमारा शहर उस बरस'।",
       en: "Hindi novelist and story writer. 'Ret Samadhi', in Daisy Rockwell's translation 'Tomb of Sand', won the 2022 International Booker Prize, the first book translated from an Indian language to do so. Her other novels include 'Mai' and 'Hamara Shahar Us Baras'.",
     },
     stagePhoto: { src: "/speakers/geetanjali-shree-stage.webp", focus: "50% 45%", zoom: 1.4 },
+    heroPhoto: { src: "/speakers/hero/geetanjali-shree.webp", face: "49% 40%" },
   },
   "piyush-mishra": {
+    highlight: { hi: "'गुलाल', 'गैंग्स ऑफ़ वासेपुर' · बैंड 'बल्लीमारान'", en: "'Gulaal', 'Gangs of Wasseypur' · Ballimaaraan" },
     bio: {
       hi: "अभिनेता, गीतकार, गायक और नाटककार; राष्ट्रीय नाट्य विद्यालय से प्रशिक्षित। 'गुलाल' और 'गैंग्स ऑफ़ वासेपुर' के गीतों और किरदारों के लिए, और अपने बैंड 'बल्लीमारान' के लिए जाने जाते हैं।",
       en: "Actor, lyricist, singer and playwright, trained at the National School of Drama. Known for the songs and roles of 'Gulaal' and 'Gangs of Wasseypur', and for his band Ballimaaraan.",
     },
     // Photo supplied by the site owner (November 2026): at a Rajkamal launch of 'Tumhari Auqaat'.
     stagePhoto: { src: "/speakers/piyush-mishra.jpg", focus: "54% 26%", zoom: 1.5 },
+    heroPhoto: { src: "/speakers/hero/piyush-mishra.webp", face: "49% 42%" },
   },
   "raghubir-yadav": {
+    highlight: { hi: "'सलाम बॉम्बे' से 'पंचायत' तक, चार दशक", en: "From 'Salaam Bombay!' to 'Panchayat', four decades" },
     bio: {
       hi: "अभिनेता, संगीतकार और रंगकर्मी; राष्ट्रीय नाट्य विद्यालय से प्रशिक्षित। 'मैसी साहब' और 'सलाम बॉम्बे' से 'पीपली लाइव' और 'पंचायत' तक, चार दशकों से मंच और परदे पर।",
       en: "Actor, musician and theatre artist, trained at the National School of Drama. From 'Massey Sahib' and 'Salaam Bombay!' to 'Peepli Live' and 'Panchayat', four decades on stage and screen.",
     },
     stagePhoto: { src: "/gallery/bareilly-2026/bareilly-2026-004.webp", focus: "36% 27.6%", zoom: 2.6, shift: "14.0% 17.4%" },
+    heroPhoto: { src: "/speakers/hero/raghubir-yadav.jpg", face: "50% 42%" },
   },
   "alok-dhanwa": {
+    highlight: { hi: "'गोली दागो पोस्टर' · 'दुनिया रोज़ बनती है'", en: "'Goli Daago Poster' · 'Duniya Roz Banti Hai'" },
     bio: {
       hi: "बिहार के कवि, जिनकी लम्बी कविताएँ 'गोली दागो पोस्टर', 'जनता का आदमी' और 'भागी हुई लड़कियाँ' आधुनिक हिन्दी कविता की कसौटी बनीं। कविता-संग्रह 'दुनिया रोज़ बनती है'।",
       en: "Poet from Bihar whose long poems 'Goli Daago Poster', 'Janta ka Aadmi' and 'Bhaagi Hui Ladkiyan' became touchstones of modern Hindi poetry. His collection is 'Duniya Roz Banti Hai'.",
     },
     // Photo supplied by the site owner (November 2026), upscaled 2x with Magnific Precision (photo), which keeps features as they are.
     stagePhoto: { src: "/speakers/alok-dhanwa.jpg", focus: "52% 30%", zoom: 1.4 },
+    heroPhoto: { src: "/speakers/hero/alok-dhanwa.webp", face: "57% 47%" },
   },
   "mridula-garg": {
+    highlight: { hi: "'चितकोबरा', 'कठगुलाब' · साहित्य अकादेमी 2013", en: "'Chittakobra', 'Kathgulab' · Sahitya Akademi 2013" },
     bio: {
       hi: "हिन्दी उपन्यासकार, कथाकार और निबन्धकार। उपन्यासों में 'उसके हिस्से की धूप', 'चितकोबरा' और 'कठगुलाब'; 'मिलजुल मन' के लिए साहित्य अकादेमी पुरस्कार (2013)।",
       en: "Hindi novelist, story writer and essayist. Her novels include 'Uske Hisse ki Dhoop', 'Chittakobra' and 'Kathgulab'; 'Miljul Man' won the Sahitya Akademi Award (2013).",
     },
     stagePhoto: { src: "/gallery/bareilly-2025/bareilly-2025-230.webp", focus: "76.5% 37.9%", zoom: 3.2, shift: "-26.5% 12.1%" },
+    heroPhoto: { src: "/speakers/hero/mridula-garg.webp", face: "50% 42%" },
   },
 };
 
@@ -332,6 +354,11 @@ export const speakersFor = (edition: string) =>
  * in public/speakers/ where one exists.
  */
 export const allSpeakers = speakers;
+
+/** The headline names, in this order on the home page (star hero and bookshelf). */
+export const stars = ["gulzar", "javed-akhtar", "geetanjali-shree", "piyush-mishra", "raghubir-yadav", "alok-dhanwa", "mridula-garg"]
+  .map((slug) => speakers.find((p) => p.slug === slug))
+  .filter((p): p is Speaker => !!p);
 
 /** Official running totals from the @kitab.utsav profile (October 2026). */
 export const festivalTotals = [
