@@ -309,7 +309,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     },
     // Photo supplied by the site owner (November 2026), upscaled 2x with Magnific Precision (photo), which keeps features as they are.
     stagePhoto: { src: "/speakers/alok-dhanwa.jpg", focus: "52% 30%", zoom: 1.4 },
-    heroPhoto: { src: "/speakers/hero/alok-dhanwa.webp", face: "57% 47%" },
+    heroPhoto: { src: "/speakers/hero/alok-dhanwa.webp", face: "53% 42%" },
   },
   "mridula-garg": {
     highlight: { hi: "'चितकोबरा', 'कठगुलाब' · साहित्य अकादेमी 2013", en: "'Chittakobra', 'Kathgulab' · Sahitya Akademi 2013" },
