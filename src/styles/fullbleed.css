@@ -108,20 +108,26 @@
     linear-gradient(90deg, rgba(7, 28, 73, .7) 0%, rgba(7, 28, 73, .3) 50%, transparent 80%),
     linear-gradient(180deg, rgba(7, 28, 73, .42) 0%, transparent 22%, transparent 48%, rgba(7, 28, 73, .9) 100%); }
 }
-/* Phones: the photo stands tall behind everything; the copy sits at the foot; the thumbnails
-   scroll sideways; swipe anywhere on the photo to change the star. */
+/* Phones: the photo stands tall behind everything; the copy sits compact at the foot so the
+   photo keeps most of the screen; the thumbnails scroll sideways; swipe anywhere on the photo
+   to change the star. Buttons take the site's compact phone size (46px, as .cap .btn). */
 @media (max-width: 720px) {
-  .fb { min-height: calc(100svh - 2 * var(--g)); padding: 14px 18px 20px; }
+  .fb { min-height: calc(100svh - 2 * var(--g)); padding: 14px 18px 18px; }
   .fb .pill--logo img { width: 64px; }
   .fb__shade { background:
-    linear-gradient(180deg, rgba(7, 28, 73, .5) 0%, transparent 20%, transparent 40%, rgba(7, 28, 73, .92) 78%); }
+    linear-gradient(180deg, rgba(7, 28, 73, .5) 0%, transparent 20%, transparent 46%, rgba(7, 28, 73, .92) 82%); }
   .fb__body { padding-top: 60px; }
-  .fb__ed { font-size: 1rem; margin-bottom: 14px; }
-  .fb__name { font-size: clamp(2.4rem, 11.5vw, 3.2rem); }
-  .fb__line { font-size: .95rem; }
-  .fb__ctas { display: grid; grid-template-columns: 1fr; width: 100%; gap: 10px; margin-top: 18px; }
-  .fb__ctas .btn { justify-content: center; min-height: 54px; }
-  .fb__foot { gap: 10px 14px; margin-top: 18px; padding-top: 12px; }
+  .fb__ed { gap: 4px 10px; font-size: .85rem; margin-bottom: 8px; }
+  .fb__when { gap: 5px; padding: 4px 10px; font-size: .75rem; }
+  .fb__when svg { width: 14px; height: 14px; }
+  .fb__kick { gap: 6px; margin-bottom: 4px; font-size: 12px; } /* the site's 12px floor (touch.css) */
+  .fb__name { font-size: clamp(1.9rem, 9vw, 2.5rem); }
+  .fb__line { gap: 2px 10px; margin-top: 6px !important; font-size: .85rem; line-height: 1.4; }
+  .fb__role { font-size: 12px; }
+  .fb__more { margin-top: 6px; font-size: .82rem; }
+  .fb__ctas { display: grid; grid-template-columns: 1fr; width: 100%; gap: 8px; margin-top: 14px; }
+  .fb__ctas .btn { justify-content: center; min-height: 46px; font-size: .9rem; }
+  .fb__foot { gap: 8px 14px; margin-top: 14px; padding-top: 10px; }
   .fb__thumbs { order: -1; flex: 1 1 100%; margin: 0 -18px; padding: 6px 18px; overflow-x: auto; scrollbar-width: none; }
   .fb__thumbs::-webkit-scrollbar { display: none; }
   .fb__thumb { width: 48px; height: 48px; }
