@@ -29,8 +29,11 @@ export interface Speaker {
    * For the full-bleed hero (/v2/): a square photo of them, framed by the site owner (December
    * 2026; 8000px PNGs kept out of git in assets-src/hero_v2, converted to 2400px WebP). `face` is where their
    * eyes sit in it (x% y%); the hero shifts each photo so the faces land on the same spot.
+   * `phoneFace`, when given, is the point centred on phones instead: for a head turned to one
+   * side the nose and beard sit off the eyes' midpoint, and the face reads as centred only when
+   * they are.
    */
-  heroPhoto?: { src: string; face: string };
+  heroPhoto?: { src: string; face: string; phoneFace?: string };
   /** Main edition for this listing. Derived from the latest linked appearance when omitted. */
   edition?: string;
   photo?: string;
@@ -309,7 +312,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     },
     // Photo supplied by the site owner (November 2026), upscaled 2x with Magnific Precision (photo), which keeps features as they are.
     stagePhoto: { src: "/speakers/alok-dhanwa.jpg", focus: "52% 30%", zoom: 1.4 },
-    heroPhoto: { src: "/speakers/hero/alok-dhanwa.webp", face: "53% 42%" },
+    heroPhoto: { src: "/speakers/hero/alok-dhanwa.webp", face: "53% 42%", phoneFace: "46.5% 42%" },
   },
   "mridula-garg": {
     highlight: { hi: "'चितकोबरा', 'कठगुलाब' · साहित्य अकादेमी 2013", en: "'Chittakobra', 'Kathgulab' · Sahitya Akademi 2013" },

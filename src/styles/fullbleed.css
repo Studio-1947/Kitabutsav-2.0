@@ -19,8 +19,8 @@
 .fb__pics { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; }
 .fb__pic { position: absolute; inset: 0; margin: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1s ease-out, visibility 0s linear 1s; }
 .fb__pic.is-on { opacity: 1; visibility: visible; transition-delay: 0s; animation: fb-drift 9s var(--ease) both; }
-/* The photo is anchored on the face (object-position, set inline). */
-.fb__pic img { width: 100%; height: 100%; object-fit: cover; }
+/* The photo is anchored on the face (object-position from --face, set inline; phones use --face-m). */
+.fb__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--face, 50% 42%); }
 /* Wide screens: the photo box runs on past the right edge, so the face sits a little right of
    centre, clear of the copy. The square fills the width here, so each photo also slides sideways
    by its own --dx (set inline) to bring every face to the same spot, scaled by --s just enough
@@ -29,9 +29,17 @@
   .fb__pic { inset: 0 -12% 0 0; }
   .fb__pic img { transform: translateX(var(--dx, 0%)) scale(var(--s, 1)); }
 }
-/* Phones: the face lifts above the copy at the foot. */
-@media (max-width: 720px) { .fb__pic img { transform: translateY(-6%) scale(1.1); } }
+/* Phones: the face lifts above the copy at the foot and sits dead centre. object-position puts the
+   face at its own share of the width (53% for a face at 53%), so each photo slides by its --dx-m to
+   bring the face to the middle (--face-m: the star's phoneFace, else their face); the scale (at least 1.13, so the 6% lift shows no bottom edge, with room for rounding;
+   more for a bigger slide) keeps the slide from showing an edge. The drift only zooms here:
+   sideways it would carry the face off centre. */
+@media (max-width: 720px) {
+  .fb__pic img { object-position: var(--face-m, var(--face, 50% 42%)); transform: translateY(-6%) scale(max(1.13, var(--s-m, 1))) translateX(var(--dx-m, 0%)); }
+  .fb__pic.is-on { animation-name: fb-zoom; }
+}
 @keyframes fb-drift { from { transform: scale(1.06) translateX(1.5%); } to { transform: scale(1) translateX(0); } }
+@keyframes fb-zoom { from { transform: scale(1.06); } to { transform: none; } }
 .fb__shade { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background:
     linear-gradient(90deg, rgba(7, 28, 73, .88) 0%, rgba(7, 28, 73, .62) 36%, rgba(7, 28, 73, .12) 62%, transparent 78%),
@@ -108,20 +116,26 @@
     linear-gradient(90deg, rgba(7, 28, 73, .7) 0%, rgba(7, 28, 73, .3) 50%, transparent 80%),
     linear-gradient(180deg, rgba(7, 28, 73, .42) 0%, transparent 22%, transparent 48%, rgba(7, 28, 73, .9) 100%); }
 }
-/* Phones: the photo stands tall behind everything; the copy sits at the foot; the thumbnails
-   scroll sideways; swipe anywhere on the photo to change the star. */
+/* Phones: the photo stands tall behind everything; the copy sits compact at the foot so the
+   photo keeps most of the screen; the thumbnails scroll sideways; swipe anywhere on the photo
+   to change the star. Buttons take the site's compact phone size (46px, as .cap .btn). */
 @media (max-width: 720px) {
-  .fb { min-height: calc(100svh - 2 * var(--g)); padding: 14px 18px 20px; }
+  .fb { min-height: calc(100svh - 2 * var(--g)); padding: 14px 18px 18px; }
   .fb .pill--logo img { width: 64px; }
   .fb__shade { background:
-    linear-gradient(180deg, rgba(7, 28, 73, .5) 0%, transparent 20%, transparent 40%, rgba(7, 28, 73, .92) 78%); }
+    linear-gradient(180deg, rgba(7, 28, 73, .5) 0%, transparent 20%, transparent 46%, rgba(7, 28, 73, .92) 82%); }
   .fb__body { padding-top: 60px; }
-  .fb__ed { font-size: 1rem; margin-bottom: 14px; }
-  .fb__name { font-size: clamp(2.4rem, 11.5vw, 3.2rem); }
-  .fb__line { font-size: .95rem; }
-  .fb__ctas { display: grid; grid-template-columns: 1fr; width: 100%; gap: 10px; margin-top: 18px; }
-  .fb__ctas .btn { justify-content: center; min-height: 54px; }
-  .fb__foot { gap: 10px 14px; margin-top: 18px; padding-top: 12px; }
+  .fb__ed { gap: 4px 10px; font-size: .85rem; margin-bottom: 8px; }
+  .fb__when { gap: 5px; padding: 4px 10px; font-size: .75rem; }
+  .fb__when svg { width: 14px; height: 14px; }
+  .fb__kick { gap: 6px; margin-bottom: 4px; font-size: 12px; } /* the site's 12px floor (touch.css) */
+  .fb__name { font-size: clamp(1.9rem, 9vw, 2.5rem); }
+  .fb__line { gap: 2px 10px; margin-top: 6px !important; font-size: .85rem; line-height: 1.4; }
+  .fb__role { font-size: 12px; }
+  .fb__more { margin-top: 6px; font-size: .82rem; }
+  .fb__ctas { display: grid; grid-template-columns: 1fr; width: 100%; gap: 8px; margin-top: 14px; }
+  .fb__ctas .btn { justify-content: center; min-height: 46px; font-size: .9rem; }
+  .fb__foot { gap: 8px 14px; margin-top: 14px; padding-top: 10px; }
   .fb__thumbs { order: -1; flex: 1 1 100%; margin: 0 -18px; padding: 6px 18px; overflow-x: auto; scrollbar-width: none; }
   .fb__thumbs::-webkit-scrollbar { display: none; }
   .fb__thumb { width: 48px; height: 48px; }
