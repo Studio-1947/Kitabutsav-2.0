@@ -19,8 +19,8 @@
 .fb__pics { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; }
 .fb__pic { position: absolute; inset: 0; margin: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1s ease-out, visibility 0s linear 1s; }
 .fb__pic.is-on { opacity: 1; visibility: visible; transition-delay: 0s; animation: fb-drift 9s var(--ease) both; }
-/* The photo is anchored on the face (object-position, set inline). */
-.fb__pic img { width: 100%; height: 100%; object-fit: cover; }
+/* The photo is anchored on the face (object-position from --face, set inline; phones use --face-m). */
+.fb__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--face, 50% 42%); }
 /* Wide screens: the photo box runs on past the right edge, so the face sits a little right of
    centre, clear of the copy. The square fills the width here, so each photo also slides sideways
    by its own --dx (set inline) to bring every face to the same spot, scaled by --s just enough
@@ -30,11 +30,12 @@
   .fb__pic img { transform: translateX(var(--dx, 0%)) scale(var(--s, 1)); }
 }
 /* Phones: the face lifts above the copy at the foot and sits dead centre. object-position puts the
-   face at its own share of the width (53% for a face at 53%), so each photo slides by its --dx to
-   bring the eyes to the middle; the scale (at least 1.1, more for a bigger slide) keeps the slide
-   from showing an edge. The drift only zooms here: sideways it would carry the face off centre. */
+   face at its own share of the width (53% for a face at 53%), so each photo slides by its --dx-m to
+   bring the face to the middle (--face-m: the star's phoneFace, else their face); the scale (at least 1.13, so the 6% lift shows no bottom edge, with room for rounding;
+   more for a bigger slide) keeps the slide from showing an edge. The drift only zooms here:
+   sideways it would carry the face off centre. */
 @media (max-width: 720px) {
-  .fb__pic img { transform: translateY(-6%) scale(max(1.1, var(--s, 1))) translateX(var(--dx, 0%)); }
+  .fb__pic img { object-position: var(--face-m, var(--face, 50% 42%)); transform: translateY(-6%) scale(max(1.13, var(--s-m, 1))) translateX(var(--dx-m, 0%)); }
   .fb__pic.is-on { animation-name: fb-zoom; }
 }
 @keyframes fb-drift { from { transform: scale(1.06) translateX(1.5%); } to { transform: scale(1) translateX(0); } }

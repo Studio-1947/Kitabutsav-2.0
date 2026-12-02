@@ -25,18 +25,24 @@ const n = stars.length;
 const two = (x: number) => String(x).padStart(2, "0");
 /**
  * Every star has a `heroPhoto`, a square photo, and `face`, where their eyes sit in it. The face
- * is the crop anchor (object-position). On wide screens, where the square fills the width, each
- * photo also slides sideways by --dx so every face lands at the same spot, scaled up by just
- * enough (--s) that the slide shows no edge. The thumbnails zoom about the face.
+ * is the crop anchor (object-position, via --face). On wide screens, where the square fills the
+ * width, each photo also slides sideways by --dx so every face lands at the same spot, scaled up
+ * by just enough (--s) that the slide shows no edge. Phones do the same with --face-m, --dx-m and
+ * --s-m, built from `phoneFace` when the star has one, to put the face dead centre. The
+ * thumbnails zoom about the face.
  * Falls back to the stage photo's focus.
  */
 const pic = (p: Speaker) => {
   const face = p.heroPhoto?.face ?? p.stagePhoto?.focus ?? "50% 42%";
-  const dx = 50 - parseFloat(face);
-  const s = 1.04 + (2 * Math.abs(dx)) / 100;
+  const pf = p.heroPhoto?.phoneFace ?? face;
+  const shift = (f: string) => {
+    const dx = 50 - parseFloat(f);
+    return { dx: `${dx.toFixed(1)}%`, s: (1.04 + (2 * Math.abs(dx)) / 100).toFixed(2) };
+  };
+  const wide = shift(face), phone = shift(pf);
   return {
     src: p.heroPhoto?.src ?? p.stagePhoto?.src,
-    big: `object-position:${face};--dx:${dx.toFixed(1)}%;--s:${s.toFixed(2)}`,
+    big: `--face:${face};--dx:${wide.dx};--s:${wide.s};--face-m:${pf};--dx-m:${phone.dx};--s-m:${phone.s}`,
     thumb: `object-position:${face};transform-origin:${face}`,
   };
 };
