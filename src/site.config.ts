@@ -21,6 +21,8 @@ export const org = {
     postalCode: "110002",
     addressCountry: "IN",
   },
+  /** The same address in Hindi, for the footer on Hindi pages (structured data keeps the English). */
+  addressHi: { streetAddress: "1-बी, नेताजी सुभाष मार्ग, दरियागंज", addressLocality: "नई दिल्ली" },
   searchUrl: "https://www.rajkamalprakashan.com/search",
 };
 

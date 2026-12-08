@@ -17,6 +17,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const hi = lang === "hi";
+// Browsers download only the site's own files; a PDF elsewhere opens in a new tab instead.
+const deckIsPdf = !!sponsorDeck && /\.pdf($|\?)/i.test(sponsorDeck);
+const deckDownload = deckIsPdf && sponsorDeck!.startsWith("/");
 const label = hi ? "साथी और प्रायोजक" : "Partners & sponsors";
 const title = hi ? "किताब उत्सव के साथी और प्रायोजक" : "Kitab Utsav partners and sponsors";
 const description = hi
@@ -194,7 +197,7 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
             {items.map((p) => (
               <li class="pt-card" data-city={cityKeys(p).join(" ")} data-group={p.group} style={`--tone:var(--${tones[gi % tones.length]})`}>
                 <button type="button" class="pt-card__in" aria-label={`${p.name[lang]}, ${p.kind[lang]}, ${p.city[lang]}`}>
-                  <span class="pt-card__face pt-card__front"><img src={p.logo} alt="" loading="lazy" decoding="async" /></span>
+                  <span class="pt-card__face pt-card__front"><img src={p.logo} alt="" loading="lazy" decoding="async" /><span class="pt-card__city" aria-hidden="true">{p.city[lang]}</span></span>
                   <span class="pt-card__face pt-card__back" aria-hidden="true">
                     <b>{p.name[lang]}</b>
                     <span>{p.kind[lang]}</span>
@@ -243,8 +246,8 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
       <p class="pt-tiers__go">
         <a class="btn btn--ink" href="#join">{hi ? "साझेदारी पर बात करें" : "Talk to us about partnering"} <Icon name="arrowDown" size={18} /></a>
         {sponsorDeck && (
-          <a class="btn btn--line btn--line-dark" href={sponsorDeck} {...(/\.pdf($|\?)/i.test(sponsorDeck) ? { download: "" } : { target: "_blank", rel: "noopener" })}>
-            {hi ? "प्रायोजन प्रस्तुति" : "Sponsorship presentation"} <Icon name={/\.pdf($|\?)/i.test(sponsorDeck) ? "download" : "ext"} size={18} />
+          <a class="btn btn--line btn--line-dark" href={sponsorDeck} {...(deckDownload ? { download: "" } : { target: "_blank", rel: "noopener" })}>
+            {hi ? "प्रायोजन प्रस्तुति" : "Sponsorship presentation"}{deckIsPdf ? " (PDF)" : ""} <Icon name={deckDownload ? "download" : "ext"} size={18} />
           </a>
         )}
       </p>

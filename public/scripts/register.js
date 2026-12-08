@@ -46,8 +46,9 @@
     pass.classList.add("is-issued");
     var p = done.querySelector("[data-rg-done-p]");
     var ds = p.dataset;
-    var text = (kind === "existing" ? ds.existing : kind === "back" ? ds.back : r.mailed === false ? ds.later : ds.new).replace("{email}", r.email);
-    if (kind === "new" && r.whatsapp) text += ds.wa;
+    var text = (kind === "existing" ? ds.existing : kind === "back" ? ds.back : r.held ? ds.held : r.mailed === false ? ds.later : ds.new).replace("{email}", r.email);
+    // only when the server says the WhatsApp message went out
+    if (kind === "new" && r.whatsapp && !r.held) text += ds.wa;
     p.textContent = text;
     done.querySelector("[data-rg-done-code]").textContent = r.code;
     form.hidden = true;
@@ -60,6 +61,8 @@
   } catch (e) {}
 
   done.querySelector("[data-rg-again]").addEventListener("click", function () {
+    // a shared phone or a help desk: the next person mustn't see this pass after a reload
+    try { localStorage.removeItem(KEY); } catch (e) {}
     form.reset();
     clearGoogle();
     syncPhone();
@@ -85,7 +88,7 @@
         var l = form.querySelector('label[for="' + el.id + '"]');
         lines.push((l ? l.textContent.replace("*", "").trim() : el.name) + ": " + el.value.trim());
       });
-      if (wa.checked) lines.push("WhatsApp: yes");
+      if (wa.checked) lines.push(d.lang === "hi" ? "WhatsApp पर सूचना: हाँ" : "WhatsApp updates: yes");
       location.href = "mailto:" + d.mail + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       say(d.mailed, "ok");
       return;
@@ -100,7 +103,8 @@
         if (j && j.error === "bad name") { say(d.badname, "err"); nameIn.focus(); return; }
         // Already registered, without a Google sign-in to prove it's them: the code goes to that
         // email address again, never to this page.
-        if (j && j.ok && j.existing && !j.code) { say(d.resent.replace("{email}", j.email || emailIn.value.trim()), "ok"); return; }
+        if (j && j.ok && j.existing && !j.code) { say((j.resent ? d.resent : d.already).replace("{email}", j.email || emailIn.value.trim()), "ok"); return; }
+        if (j && j.error === "registration closed") { say(d.closed, "err"); return; }
         if (!j || !j.ok || !j.code) throw new Error((j && j.error) || "failed");
         var r = {
           code: j.code,
@@ -109,6 +113,7 @@
           people: parseInt(j.people, 10) || parseInt(data.get("people"), 10) || 1,
           whatsapp: !!j.whatsapp,
           mailed: j.mailed !== false,
+          held: !!j.held,
         };
         try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (err) {}
         showPass(r, j.existing ? "existing" : "new");

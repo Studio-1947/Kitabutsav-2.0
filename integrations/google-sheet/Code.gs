@@ -203,25 +203,32 @@ function register(p) {
     if (google && google === email) {
       return json({ ok: true, existing: true, code: r[C.Code], name: String(r[C.Name]), email: email, people: Number(r[C.People]) || 1, whatsapp: r[C.WhatsApp] === "yes" && waReady() });
     }
-    if (String(r[C["Last sent"]]) !== today && !stopped(r[C.Status]) && MailApp.getRemainingDailyQuota() > 0) {
+    // Not on the day before it starts: the resend would use up that day's one message and push
+    // out the day-before reminder.
+    const dayBefore = ed.start && days(today, ed.start) === 1;
+    let resent = false;
+    if (String(r[C["Last sent"]]) !== today && !dayBefore && !stopped(r[C.Status]) && MailApp.getRemainingDailyQuota() > 0) {
       const res = send("registered", Object.assign(regOf(r), { whatsapp: false }), ed);
       if (res.mail) {
+        resent = true;
         const sent = String(r[C.Sent]).split(",").filter(Boolean);
-        record(sheet, old.row, r[C.Code], sent.includes("registered") ? sent : sent.concat("registered"), today);
+        record(sheet, old.row, r[C.Code], sent.includes("registered") ? sent : sent.concat("registered"), today, !!ed.start);
       }
     }
-    return json({ ok: true, existing: true, email: email });
+    return json({ ok: true, existing: true, email: email, resent: resent });
   }
 
   // Saved by now: a failed message must not fail the registration (the visitor would register
   // again). Whatever didn't go out, the hourly run sends later.
-  let mailed = false;
+  // The reply says only what actually went out, so the page promises nothing more.
+  let mailed = false, wa = false;
   if (!held && MailApp.getRemainingDailyQuota() > 0) {
     const res = send("registered", { code: code, name: name, email: email, phone: phone, people: people, lang: lang, whatsapp: whatsapp }, ed);
     mailed = res.mail;
+    wa = res.wa;
     if (res.mail || res.wa) record(sheet, row, code, ["registered"], today);
   }
-  return json({ ok: true, code: code, name: name, email: email, people: people, whatsapp: whatsapp && waReady(), mailed: mailed });
+  return json({ ok: true, code: code, name: name, email: email, people: people, whatsapp: wa, mailed: mailed, held: held });
 }
 
 /** Counts registrations without Google sign-in per 10 minutes; true once past BURST_LIMIT. Call inside the lock. */
@@ -233,9 +240,10 @@ function burst() {
   return n > BURST_LIMIT;
 }
 
-/** A web address or email inside a name. Initials such as "R.K. Narayan" or "S.Ramesh" pass. */
+/** A web address or email inside a name. Initials such as "R.K. Narayan", "S.Ramesh" or "K.Info Das" pass. */
 function looksLikeLink(name) {
-  return /:\/\/|www\.|@|\.(com|net|org|in|io|co|xyz|info|biz|me|ly|link|app|site|online|shop|top|club|live|ru|cn)\b/i.test(name);
+  const n = name.normalize("NFKC"); // a full-width "．" becomes "."
+  return /:\/\/|www\.|@|[a-z0-9-]\.[a-z]{2,}\/|\.(com|net|org|in|io|xyz|biz|ly|link|online|shop|ru|cn)\b/i.test(n);
 }
 
 /** KU-MUM27-7F3K2: edition city and year, then five characters that can't be misread. */
@@ -276,12 +284,15 @@ function editionMap(fresh) {
     for (const ed of JSON.parse(r.getContentText()).editions) map[ed.slug] = ed;
     const out = JSON.stringify(map);
     cache.put("editions", out, 1800);
-    cache.put("editions-last", out, 21600);
+    // The last good copy, for when the site doesn't answer. Script properties keep it with no
+    // expiry (up to 9 KB a value); a longer list falls back to the cache, which keeps it 6 hours.
+    if (out.length < 8500) PropertiesService.getScriptProperties().setProperty("EDITIONS_LAST", out);
+    else cache.put("editions-last", out, 21600);
     return map;
   } catch (err) {
-    // The site didn't answer: carry on with the last copy (up to 6 hours old) rather than closing registration.
+    // The site didn't answer: carry on with the last good copy rather than closing registration.
     console.error(err);
-    const last = cache.get("editions-last");
+    const last = PropertiesService.getScriptProperties().getProperty("EDITIONS_LAST") || cache.get("editions-last");
     return last ? JSON.parse(last) : {};
   }
 }
@@ -322,7 +333,8 @@ function followUps() {
     if (MailApp.getRemainingDailyQuota() < 1) break;
     const res = send(kind, regOf(r), ed);
     if (!res.mail && !res.wa) continue;
-    record(sheet, i + 2, r[C.Code], sent.concat(kind), today, kind === "dates");
+    // a confirmation sent after the dates were published already carries them
+    record(sheet, i + 2, r[C.Code], sent.concat(kind), today, kind === "dates" || (kind === "registered" && !!ed.start));
   }
 }
 

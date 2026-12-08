@@ -38,12 +38,17 @@ const subject = hi ? `पंजीकरण: ${name}` : `Registration: ${name}`;
 const req = hi ? "ज़रूरी" : "required";
 const steps = hi
   ? [
-      { icon: "mail", t: "पास आपके ईमेल पर", d: "पंजीकरण होते ही आपका कोड और पास ईमेल पर, और आप चाहें तो WhatsApp पर भी।" },
+      // Until the sheet script is set up, a registration is an email to the team, so nothing arrives instantly.
+      formsEndpoint
+        ? { icon: "mail", t: "पास आपके ईमेल पर", d: "पंजीकरण होते ही आपका कोड और पास ईमेल पर, और आप चाहें तो WhatsApp पर भी।" }
+        : { icon: "mail", t: "ईमेल से पुष्टि", d: "आपका अनुरोध मिलते ही हम ईमेल से आपका पंजीकरण पक्का करेंगे।" },
       { icon: "calendar", t: "तारीख़ों की सूचना", d: "तारीख़ें या स्थान अभी तय नहीं? घोषणा होते ही हम आपको बताएँगे।" },
       { icon: "clock", t: "याद-दिहानी", d: "एक हफ़्ता पहले और एक दिन पहले, ताकि आप चूकें नहीं।" },
     ]
   : [
-      { icon: "mail", t: "Your pass by email", d: "Your code and pass arrive by email as soon as you register, and on WhatsApp too if you like." },
+      formsEndpoint
+        ? { icon: "mail", t: "Your pass by email", d: "Your code and pass arrive by email as soon as you register, and on WhatsApp too if you like." }
+        : { icon: "mail", t: "Confirmed by email", d: "We'll confirm your registration by email once your request reaches us." },
       { icon: "calendar", t: "Dates as they're announced", d: "Dates or venue not set yet? We'll tell you as soon as they are." },
       { icon: "clock", t: "Reminders", d: "A week before and the day before, so you don't miss it." },
     ];
@@ -108,6 +113,10 @@ const steps = hi
             data-fail={hi ? `पंजीकरण नहीं हो सका। कृपया दोबारा कोशिश करें, या ${contactEmail} पर लिखें।` : `Registration didn't go through. Please try again, or write to ${contactEmail}.`}
             data-mailed={hi ? `आपके ईमेल ऐप में पंजीकरण का अनुरोध तैयार है। उसे भेज दें, हम ईमेल से पुष्टि करेंगे। ईमेल ऐप नहीं खुला? ${contactEmail} पर लिखें।` : `Your registration request is ready in your email app. Send it and we'll confirm by email. No email app opened? Write to ${contactEmail}.`}
             data-resent={hi ? "{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड हमने उसी ईमेल पर दोबारा भेज दिया है।" : "{email} is already registered for this edition. We've emailed the code to that address again."}
+            data-already={hi
+              ? `{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड उसी ईमेल पर भेजे गए संदेश में है। नहीं मिल रहा? ${googleClientId ? "Google से जारी रखें या " : ""}${contactEmail} पर लिखें।`
+              : `{email} is already registered for this edition. Your code is in the email we sent there. Can't find it? ${googleClientId ? "Continue with Google, or write" : "Write"} to ${contactEmail}.`}
+            data-closed={hi ? "इस संस्करण का पंजीकरण बंद हो चुका है।" : "Registration for this edition has closed."}
             data-badname={hi ? "नाम में सिर्फ़ अपना नाम लिखें, कोई लिंक या ईमेल नहीं।" : "Please enter just your name, with no link or email address."}
           >
             <h2 class="rg-form__t">{hi ? "अपनी सीट बुक करें" : "Book your seat"}</h2>
@@ -183,6 +192,7 @@ const steps = hi
             <h2 class="rg-done__t" tabindex="-1" data-rg-done-t>{hi ? "आपकी सीट पक्की!" : "Your seat is booked!"}</h2>
             <p data-rg-done-p
               data-new={hi ? "आपका पास {email} पर भेज दिया गया है।" : "Your pass has been sent to {email}."}
+              data-held={hi ? "एक छोटी जाँच के बाद हम {email} पर पुष्टि भेजेंगे। आपका कोड नीचे है।" : "We'll confirm by email to {email} after a quick check. Your code is below."}
               data-later={hi ? "आपका पास जल्द ही {email} पर भेजा जाएगा।" : "Your pass will be emailed to {email} shortly."}
               data-wa={hi ? " WhatsApp पर भी भेजेंगे।" : " We'll send it on WhatsApp too."}
               data-existing={hi ? "{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड यही है।" : "{email} is already registered for this edition. This is your code."}

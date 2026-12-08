@@ -4,7 +4,7 @@
  * PLACEHOLDER DATA. The README notes that edition facts came partly from press coverage, but the
  * article links were not kept. Each entry below is a slot (no `url`) describing coverage known to
  * exist in outline only. Replace `outlet`, `headline`, `date` and add `url` from the real articles;
- * slots without a `url` are shown greyed out with "link coming". Delete any you cannot source.
+ * slots without a `url` stay hidden on the press page until one is added. Delete any you cannot source.
  */
 import type { L10n } from "./editions";
 import { contactEmail } from "../site.config";

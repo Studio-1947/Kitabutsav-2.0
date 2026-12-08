@@ -81,7 +81,7 @@
   /* Heading words hop when tapped (motion.js adds .hop) */
   .split .w { -webkit-tap-highlight-color: transparent; }
   /* Partner flip cards: a small corner hint says "tap" */
-  .pt-card__front::after { content: "↻"; position: absolute; right: 10px; bottom: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(11, 46, 99, .08); color: var(--navy); font: 700 .8rem/1 system-ui, sans-serif; }
+  .pt-card__front::after { content: "↻"; position: absolute; right: 8px; top: 8px; /* top corner: the city name runs along the bottom */ display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(11, 46, 99, .08); color: var(--navy); font: 700 .8rem/1 system-ui, sans-serif; }
   /* Paper planes fly off when tapped (motion.js adds .fly, then opens the link) */
   .btn--plane.fly .plane { animation: plane-fly .55s cubic-bezier(.5, 0, .3, 1) forwards; }
   /* About collage: the tapped photo comes to the front, straight */
@@ -94,7 +94,7 @@
 /* ---------- 4. Phone sizes: tap targets and type ---------- */
 @media (max-width: 720px) {
   /* Text links get a 44px tap area without changing how they look. */
-  .under, .link-more, .book__more, .nw-clip__ed, .ed-venue__shop, .fcover__lines a,
+  .under, .link-more, .nw-clip__ed, .ed-venue__shop, .fcover__lines a,
   .foot__bottom a, .tix__go, .ag__go, .speaker__at a, .nw-glance__eds a, .fq-bubble a, .ev-note a,
   .pfind__hint a, .vs-pass__foot a, .pt-join__mail a, .nw-rel__go {
     display: inline-flex; align-items: center; min-height: 44px;

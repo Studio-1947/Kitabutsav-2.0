@@ -6,7 +6,7 @@
  *    refreshed in the background. Images are capped so the cache can't grow without limit.
  * Bump VERSION to drop every old cache on the next visit.
  */
-const VERSION = "ku-v7";
+const VERSION = "ku-v9";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 const IMAGES = `${VERSION}-images`;

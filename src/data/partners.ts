@@ -96,7 +96,7 @@ export const whyPartner: { title: L10n; text: L10n }[] = [
     title: { hi: "शहर में पहचान", en: "Seen across the city" },
     text: {
       hi: "मंच, बैनर, प्रचार-सामग्री, अख़बार और सोशल मीडिया: आयोजन से पहले और उसके दौरान आपका नाम शहर भर में दिखता है।",
-      en: "Stage, banners, print, newspapers and social media: your name travels across the city before and during the festival.",
+      en: "Stage, banners, print, newspapers and social media: your name travels across the city before and during Kitab Utsav.",
     },
   },
   {
@@ -117,7 +117,7 @@ export const sponsorTiers: SponsorTier[] = [
     line: { hi: "पूरे आयोजन के प्रमुख साथी", en: "Lead partner for the whole festival" },
     gets: {
       hi: ["आयोजन के नाम के साथ आपका नाम", "मुख्य मंच और प्रवेश द्वार पर लोगो", "एक विशेष सत्र की मेज़बानी", "सभी प्रचार-सामग्री, विज्ञापनों और वेबसाइट पर लोगो", "सोशल मीडिया पर विशेष उल्लेख", "प्रदर्शनी में अपना स्थान"],
-      en: ["Your name alongside the festival's", "Logo on the main stage and the entrance", "Host one special session", "Logo on all print, ads and the website", "Featured mentions on social media", "Your own space at the exhibition"],
+      en: ["Your name alongside Kitab Utsav's", "Logo on the main stage and the entrance", "Host one special session", "Logo on all print, ads and the website", "Featured mentions on social media", "Your own space at the exhibition"],
     },
   },
   {

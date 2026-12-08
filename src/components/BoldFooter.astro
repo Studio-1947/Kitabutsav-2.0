@@ -61,7 +61,7 @@ const word = hi ? ["किताब", " ", "उत्सव"] : [..."KITAB UTSAV
     </nav>
     <div class="fcover__contact">
       <h3>{hi ? "राजकमल प्रकाशन" : "Rajkamal Prakashan"}</h3>
-      <p>{org.address.streetAddress}<br />{org.address.addressLocality} {org.address.postalCode}</p>
+      <p>{lang === "hi" ? org.addressHi.streetAddress : org.address.streetAddress}<br />{lang === "hi" ? org.addressHi.addressLocality : org.address.addressLocality} {org.address.postalCode}</p>
       <ul class="fcover__icons">
         <li><a href={`mailto:${contactEmail}?subject=${encodeURIComponent("Kitab Utsav")}`} aria-label={`${hi ? "ईमेल" : "Email"}: ${contactEmail}`} title={contactEmail}><Icon name="mail" /></a></li>
         <li><a href={`tel:${org.phones[0].tel}`} aria-label={`${hi ? "फ़ोन" : "Phone"}: ${org.phones[0].label}`} title={org.phones[0].label}><Icon name="phone" /></a></li>

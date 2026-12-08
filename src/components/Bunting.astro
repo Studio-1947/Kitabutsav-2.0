@@ -44,7 +44,7 @@ const pct = (n: number) => `${n.toFixed(2)}%`;
 ---
 <div class="bunting" aria-hidden="true">
   <svg class="bunting__strings" viewBox="0 0 100 100" preserveAspectRatio="none">
-    {rows.map((row) => <path d={row.path} vector-effect="non-scaling-stroke" />)}
+    {rows.map((row, r) => <path class={`bunting__path--${r}`} d={row.path} vector-effect="non-scaling-stroke" />)}
   </svg>
   {rows.map((row, r) => (
     <div class:list={["bunting__row", `bunting__row--${r}`]}>

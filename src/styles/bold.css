@@ -372,6 +372,14 @@
   .bhero .top .pill--nav { justify-self: start; }
 }
 @media (max-width: 1199px) { .bhero .bunting { --fs: .76; } }
+/* narrower still below 1100px (see the inset below), so the flags shrink with it */
+@media (max-width: 1099px) { .bhero .bunting { --fs: .62; } }
+/* below 1024px the two short inner strings would hide behind the logo: only the outer two hang */
+@media (max-width: 1023px) { .bhero .bunting__row--1, .bhero .bunting__row--2, .bhero .bunting__path--1, .bhero .bunting__path--2 { display: none; } }
+/* Below about 1366px the menu and the header's right-hand buttons (language, WhatsApp, book a
+   seat) would sit over the outer strings: the bunting draws narrower there, still centred on the
+   logo. The inset was measured against the header from 901 to 1365px wide, in both languages. */
+@media (min-width: 901px) { .bhero .bunting { left: clamp(0px, calc((1366px - 100vw) * .45 + 26px), 240px); right: clamp(0px, calc((1366px - 100vw) * .45 + 26px), 240px); } }
 
 /* home: the six latest editions as cards, 2 columns x 3 rows */
 .ecards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }

@@ -319,6 +319,13 @@
     // keys), keep focus on the same arrow in it, and slide the shelf (not the page) to its spine.
     var row = shelf.querySelector(".shelf__books"), live = shelf.querySelector("[data-book-live]");
     shelf.querySelectorAll("[data-book-step]").forEach(function (b) {
+      // on either arrow, the arrow keys turn the book too
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var go = b.closest(".book__open").querySelector('[data-book-step="' + (e.key === "ArrowRight" ? 1 : -1) + '"]');
+        if (go) go.click();
+      });
       b.addEventListener("click", function () {
         var step = +b.dataset.bookStep, id = b.closest(".book__open").id, i = 0;
         spines.forEach(function (s, k) { if (s.getAttribute("aria-controls") === id) i = k; });
@@ -357,7 +364,7 @@
         var city = chip.dataset.city, n = 0;
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
         cards.forEach(function (card) {
-          var on = city !== "all" && card.dataset.city === city;
+          var on = city !== "all" && card.dataset.city.split(" ").indexOf(city) >= 0;
           card.hidden = !on;
           card.classList.remove("is-in");
           if (on) { card.style.setProperty("--ci", n++); void card.offsetWidth; card.classList.add("is-in"); }

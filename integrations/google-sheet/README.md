@@ -12,7 +12,7 @@ One Google Apps Script, [`Code.gs`](./Code.gs), receives everything the website 
 ## Before setup
 
 `formsEndpoint` in `src/site.config.ts` stays `null` until the script is deployed. While it is `null`:
-- the forms and the registration page open the visitor's mail app with a filled-in email to `org.email`;
+- the forms and the registration page open the visitor's mail app with a filled-in email to `contactEmail` (also in `src/site.config.ts`);
 - the poll records nothing; it tells the visitor that voting opens soon.
 
 ## 1. The sheet and the script (about 10 minutes, once)
@@ -93,8 +93,8 @@ WhatsApp goes only to visitors who ticked the WhatsApp box and gave an Indian mo
 - **A confirmation that didn't go out** (mail limit reached, an error) goes out on the next hourly run, up to the end of the edition. Rows the team adds by hand get one too; type `registered` in Sent to skip it.
 - **Dates come from the site.** They are read from the live site's `/data/editions.json`, which is built from `src/data/editions.ts`. Publish the dates on the site, and the reminders follow.
 - **Unsubscribe.** Every email has an "unsubscribe" link. It opens a page with a "Stop emails" button, and pressing the button writes `unsubscribed` in the **Status** column. (The button is there because some office mail systems open every link in an email to scan it.) You can also type `unsubscribed` or `cancelled` in Status yourself to stop messages to someone. Other notes in Status are fine.
-- **One registration per email per edition.** Registering again with the same email doesn't show the code on the page, because anyone could type someone else's email. Instead the code is emailed to that address again (at most once a day). A visitor who signs in with Google as that same email sees their code straight away.
-- **Held registrations.** If more than 40 registrations without Google sign-in arrive within 10 minutes (`BURST_LIMIT`), it is probably a script. The extra rows are still saved, with `held` in Status, and get no email. Look them over: delete the junk, and clear the Status cell of real ones; their confirmation then goes out on the next hourly run.
+- **One registration per email per edition.** Registering again with the same email doesn't show the code on the page, because anyone could type someone else's email. Instead the code is emailed to that address again (at most once a day). A visitor who signs in with Google as that same email sees their code straight away. On the day before the edition starts the code isn't re-sent (the day-before reminder carries it), and the page says the code is in the email already sent.
+- **Held registrations.** If more than 40 registrations without Google sign-in arrive within 10 minutes (`BURST_LIMIT`), it is probably a script. On festival days, when a QR code at the venue can bring in many real registrations at once, raise `BURST_LIMIT` (to 200, say) and deploy a new version; lower it again afterwards. The extra rows are still saved, with `held` in Status, and get no email. Look them over: delete the junk, and clear the Status cell of real ones; their confirmation then goes out on the next hourly run.
 - **Names.** A name that contains a web address or an email is refused, because the name opens every message sent from the team's account.
 - **When registration closes.** When the site marks another edition as the open one, or the day after the edition ends, whichever comes first.
 - **Gmail limits.** A normal Google account can send about 100 emails a day; a Google Workspace account about 1,500. Confirmations that miss the limit go out on a later run. Reminders for one particular day (the day before) are lost if the limit runs out that day, so use a Workspace account for a real edition.

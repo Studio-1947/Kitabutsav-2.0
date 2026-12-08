@@ -4,7 +4,7 @@ import Crumbs from "../components/Crumbs.astro";
 import Clouds from "../components/Clouds.astro";
 import Icon from "../components/Icon.astro";
 import { coverage, pressReleases, pressContact } from "../data/press";
-import { editions, editionBySlug } from "../data/editions";
+import { editions, editionBySlug, isAhead } from "../data/editions";
 import { festivalTotals, tagline, hashtag, allSpeakers } from "../data/speakers";
 import { partners } from "../data/partners";
 import { coverFor } from "../data/gallery";
@@ -20,7 +20,10 @@ const description = hi
   ? "किताब उत्सव पर प्रेस कवरेज, तथ्य-पत्र, लोगो और मीडिया संपर्क।"
   : "Press coverage of Kitab Utsav, a fact sheet, logos and media contacts.";
 const crumbs = [{ name: hi ? "मीडिया" : "Press", path: "/press/" }];
-const dated = editions.filter((e) => e.start);
+// Only coverage with a link to the real article is shown; entries still being sourced stay out of sight.
+const clips = coverage.filter((c) => c.url);
+// every edition held so far, including ones whose exact dates were never recorded (Lucknow 2024)
+const dated = editions.filter((e) => !isAhead(e));
 const facts = hi
   ? [
       ["नाम", "किताब उत्सव (Kitab Utsav)"],
@@ -75,11 +78,11 @@ const numbers = [
     <div class="wrap nw-grid">
       <div class="nw-main">
         <h2 class="nw-head"><span>{hi ? "कवरेज" : "Coverage"}</span></h2>
-        {coverage.length === 0 ? (
+        {clips.length === 0 ? (
           <p class="nw-empty">{hi ? "प्रेस कवरेज के लिंक जल्द जोड़े जाएँगे।" : "Links to press coverage will be added soon."}</p>
         ) : (
           <ul class="nw-clips">
-            {coverage.map((c, i) => {
+            {clips.map((c, i) => {
               const e = c.edition ? editionBySlug(c.edition) : null;
               const cover = c.edition ? coverFor(c.edition) : undefined;
               const Tag = c.url ? "a" : "div";
