@@ -5,7 +5,7 @@
  * a vote is not recorded: the visitor is told so and pointed to the email address. public/scripts/forms.js
  * runs it. Cities: src/data/poll.ts.
  */
-import { formsEndpoint, org } from "../site.config";
+import { contactEmail, formsEndpoint } from "../site.config";
 import { pollCities } from "../data/poll";
 import type { Lang } from "../i18n";
 
@@ -26,7 +26,7 @@ const hi = lang === "hi";
   data-other-need={hi ? "अपने शहर का नाम लिखें।" : "Type your city's name."}
   data-votes={hi ? "वोट" : "votes"}
   data-vote1={hi ? "वोट" : "vote"}
-  data-soon={hi ? `धन्यवाद! वोटिंग जल्द शुरू होगी। तब तक अपने शहर के बारे में ${org.email} पर लिखें।` : `Thank you! Voting opens soon. Until then, write to ${org.email} about your city.`}
+  data-soon={hi ? `धन्यवाद! वोटिंग जल्द शुरू होगी। तब तक अपने शहर के बारे में ${contactEmail} पर लिखें।` : `Thank you! Voting opens soon. Until then, write to ${contactEmail} about your city.`}
 >
   <fieldset class="kpoll__set">
     <legend class="sr">{hi ? "किताब उत्सव किस शहर में हो?" : "Which city should Kitab Utsav visit?"}</legend>

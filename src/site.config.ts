@@ -25,6 +25,13 @@ export const org = {
 };
 
 /**
+ * The inbox visitors write to: every mail link, the form fallbacks and the footer. Rajkamal's main
+ * inbox for now; switch it to "contact@kitabutsav.org" once that mailbox exists (and set REPLY_TO
+ * in integrations/google-sheet/Code.gs to match). The organisation's structured data keeps `org.email`.
+ */
+export const contactEmail: string = org.email;
+
+/**
  * Where "Book my seat" goes. While null it opens the site's own registration page (/register/)
  * for the next edition (src/lib/seat.ts). Set an absolute URL only to send people to an outside
  * ticketing page instead.
@@ -40,9 +47,15 @@ export const bookSeatUrl: string | null = null;
 export const googleClientId: string | null = null;
 
 /**
+ * The sponsorship presentation (a PDF in public/, e.g. "/files/kitab-utsav-sponsorship.pdf", or a
+ * full link). While null, the Partners page shows no "presentation" button.
+ */
+export const sponsorDeck: string | null = null;
+
+/**
  * Where the city form, the partnership form and the city poll send their entries: the URL of the
  * Google Apps Script web app in integrations/google-sheet/ (ends in /exec), which writes each entry
- * into the team's Google Sheet. While null, the forms open a filled-in email to `org.email`
+ * into the team's Google Sheet. While null, the forms open a filled-in email to `contactEmail`
  * instead, and the poll records nothing (it says voting opens soon). Set it before launch.
  */
 export const formsEndpoint: string | null = null;

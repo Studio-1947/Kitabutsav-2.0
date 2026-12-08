@@ -13,7 +13,7 @@ import Icon from "../components/Icon.astro";
 import { registerEdition } from "../lib/seat";
 import { stampCells } from "../lib/stamp";
 import { formatRange, formatTime, localePath, t, type Lang } from "../i18n";
-import { org, festivalSocial, formsEndpoint, googleClientId } from "../site.config";
+import { contactEmail, festivalSocial, formsEndpoint, googleClientId } from "../site.config";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -96,17 +96,17 @@ const steps = hi
             id="rg-form"
             data-rg
             method="post"
-            action={formsEndpoint ?? `mailto:${org.email}?subject=${encodeURIComponent(subject)}`}
+            action={formsEndpoint ?? `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`}
             enctype={formsEndpoint ? undefined : "text/plain"}
             data-endpoint={formsEndpoint ?? ""}
             data-client={googleClientId ?? ""}
             data-edition={e.slug}
             data-lang={lang}
-            data-mail={org.email}
+            data-mail={contactEmail}
             data-subject={subject}
             data-sending={hi ? "पंजीकरण हो रहा है…" : "Registering…"}
-            data-fail={hi ? `पंजीकरण नहीं हो सका। कृपया दोबारा कोशिश करें, या ${org.email} पर लिखें।` : `Registration didn't go through. Please try again, or write to ${org.email}.`}
-            data-mailed={hi ? `आपके ईमेल ऐप में पंजीकरण का अनुरोध तैयार है। उसे भेज दें, हम ईमेल से पुष्टि करेंगे। ईमेल ऐप नहीं खुला? ${org.email} पर लिखें।` : `Your registration request is ready in your email app. Send it and we'll confirm by email. No email app opened? Write to ${org.email}.`}
+            data-fail={hi ? `पंजीकरण नहीं हो सका। कृपया दोबारा कोशिश करें, या ${contactEmail} पर लिखें।` : `Registration didn't go through. Please try again, or write to ${contactEmail}.`}
+            data-mailed={hi ? `आपके ईमेल ऐप में पंजीकरण का अनुरोध तैयार है। उसे भेज दें, हम ईमेल से पुष्टि करेंगे। ईमेल ऐप नहीं खुला? ${contactEmail} पर लिखें।` : `Your registration request is ready in your email app. Send it and we'll confirm by email. No email app opened? Write to ${contactEmail}.`}
             data-resent={hi ? "{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड हमने उसी ईमेल पर दोबारा भेज दिया है।" : "{email} is already registered for this edition. We've emailed the code to that address again."}
             data-badname={hi ? "नाम में सिर्फ़ अपना नाम लिखें, कोई लिंक या ईमेल नहीं।" : "Please enter just your name, with no link or email address."}
           >

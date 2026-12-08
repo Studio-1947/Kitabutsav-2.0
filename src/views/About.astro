@@ -11,6 +11,7 @@ import Icon from "../components/Icon.astro";
 import CityPoll from "../components/CityPoll.astro";
 import InviteForm from "../components/InviteForm.astro";
 import FootfallChart from "../components/FootfallChart.astro";
+import { mdQuote } from "../data/vision";
 import { editions, nextEdition, startKey } from "../data/editions";
 import { galleryFor, coverFor, focusOf } from "../data/gallery";
 import { festivalTotals } from "../data/speakers";
@@ -113,6 +114,16 @@ const happens = hi
         </ul>
         <FootfallChart lang={lang} />
       </div>
+      {mdQuote && (
+        <figure class="ab-vision">
+          {mdQuote.photo && <img class="ab-vision__photo" src={mdQuote.photo} alt={mdQuote.name[lang]} loading="lazy" decoding="async" />}
+          <div class="ab-vision__body">
+            <p class="ab-vision__kick">{hi ? "हमारा विज़न" : "Our vision"}</p>
+            <blockquote class="ab-vision__q"><p>{mdQuote.quote[lang]}</p></blockquote>
+            <figcaption class="ab-vision__by"><b>{mdQuote.name[lang]}</b><span>{mdQuote.role[lang]}</span></figcaption>
+          </div>
+        </figure>
+      )}
       <div class="ab-chapters">
         <article class="ab-ch">
           <figure class="ab-ch__img"><img src="/gallery/bhopal-2025/bhopal-2025-301.webp" alt={hi ? "भोपाल किताब उत्सव में एक लेखक" : "A writer speaking at Kitab Utsav in Bhopal"} loading="lazy" decoding="async" /></figure>

@@ -4,7 +4,7 @@ import Crumbs from "../components/Crumbs.astro";
 import Clouds from "../components/Clouds.astro";
 import { faq } from "../data/faq";
 import Icon from "../components/Icon.astro";
-import { org, festivalSocial } from "../site.config";
+import { contactEmail, org, festivalSocial } from "../site.config";
 import { t, type Lang } from "../i18n";
 import { faqLd } from "../lib/schema";
 
@@ -76,7 +76,7 @@ const hello = hi
           <p>{hi ? "हमें लिखिए, फ़ोन कीजिए या Instagram पर संदेश भेजिए।" : "Write, call or send us a message on Instagram."}</p>
         </div>
         <div class="fq-more__btns">
-          <a href={`mailto:${org.email}?subject=${encodeURIComponent(hi ? "किताब उत्सव: सवाल" : "Kitab Utsav: a question")}`}><Icon name="mail" />{hi ? "ईमेल" : "Email"}</a>
+          <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(hi ? "किताब उत्सव: सवाल" : "Kitab Utsav: a question")}`}><Icon name="mail" />{hi ? "ईमेल" : "Email"}</a>
           <a href={`tel:${org.phones[0].tel}`}><Icon name="phone" />{org.phones[0].label}</a>
           <a href={festivalSocial[0].url} target="_blank" rel="noopener"><Icon name="Instagram" />{festivalSocial[0].handle}</a>
         </div>

@@ -7,7 +7,7 @@
  * slots without a `url` are shown greyed out with "link coming". Delete any you cannot source.
  */
 import type { L10n } from "./editions";
-import { org } from "../site.config";
+import { contactEmail } from "../site.config";
 
 export interface Coverage {
   outlet: L10n;
@@ -42,4 +42,4 @@ export interface PressRelease {
 export const pressReleases: PressRelease[] = [];
 
 /** Press desk. Uses the main Rajkamal inbox until a dedicated press address exists. */
-export const pressContact = { email: org.email };
+export const pressContact = { email: contactEmail };
