@@ -13,7 +13,7 @@ import RkpEmblem from "../components/RkpEmblem.astro";
 import { coverFor, focusOf } from "../data/gallery";
 import { bookSeatUrl, org } from "../site.config";
 import { editions, featuredEdition as fe, nextEdition, type L10n } from "../data/editions";
-import { allSpeakers, stars, tagline } from "../data/speakers";
+import { allSpeakers, stars } from "../data/speakers";
 import FullbleedHero from "../components/FullbleedHero.astro";
 import { partners } from "../data/partners";
 import { formatRange, localePath, t, type Lang } from "../i18n";
@@ -98,17 +98,17 @@ const formats: { title: L10n; text: L10n; src: string; span: "big" | "wide" | "t
   { span: "one", src: "/gallery/bareilly-2026/bareilly-2026-030.webp", title: { hi: "लोकार्पण", en: "Book launches" }, text: { hi: "नई किताबें, पहली बार पाठकों के बीच।", en: "New titles meeting readers for the first time." } },
   { span: "wide", src: "/gallery/mumbai-2026/mumbai-2026-195.webp", title: { hi: "परिचर्चा", en: "Conversations" }, text: { hi: "किताबों और हमारे समय के सवालों पर खुली बहस।", en: "Open debate on books and the questions around us." } },
   { span: "tall", src: "/gallery/bareilly-2026/bareilly-2026-015.webp", title: { hi: "पुस्तक प्रदर्शनी", en: "Book exhibition" }, text: { hi: "राजकमल, राधाकृष्ण, लोकभारती और राजकमल उर्दू की किताबें।", en: "Books from Rajkamal, Radhakrishna, Lokbharti and Rajkamal Urdu." } },
-  { span: "one", src: "/gallery/bareilly-2026/bareilly-2026-018.webp", title: { hi: "दास्तानगोई", en: "Dastangoi" }, text: { hi: "दास्तानगोई, लोक-प्रस्तुतियाँ और काव्य-संध्याएँ।", en: "Dastangoi, folk performances and poetry evenings." } },
+  { span: "one", src: "/gallery/bareilly-2026/bareilly-2026-018.webp", title: { hi: "प्रस्तुतियाँ", en: "Performances" }, text: { hi: "मंच और लोक-प्रस्तुतियाँ, काव्य-संध्याएँ।", en: "Stage and folk performances, poetry evenings." } },
   { span: "one", src: "/gallery/bareilly-2026/bareilly-2026-017.webp", title: { hi: "कार्यशाला", en: "Workshops" }, text: { hi: "लेखन, अनुवाद, रंगमंच और क़िस्सागोई की कार्यशालाएँ।", en: "Writing, translation, theatre and storytelling workshops." } },
   { span: "tall", src: "/gallery/indore-2026/indore-2026-056.webp", title: { hi: "हस्ताक्षर", en: "Signings" }, text: { hi: "अपनी पसंदीदा किताब पर लेखक के हस्ताक्षर लीजिए।", en: "Get your favourite book signed by its author." } },
   { span: "wide", pos: "50% 0%", src: "/gallery/patna-2026/patna-2026-140.webp", title: { hi: "बाल-साहित्य", en: "Children's books" }, text: { hi: "नन्हे पाठकों के लिए कहानियाँ, कविताएँ और किताबों से जुड़ी गतिविधियाँ।", en: "Story hours, poems and book activities for young readers." } },
 ];
 
 const title = hi
-  ? `किताब उत्सव ${fe.year} | राजकमल प्रकाशन समूह का पुस्तक उत्सव`
+  ? `किताब उत्सव ${fe.year} | राजकमल प्रकाशन की एक पहल`
   : `Kitab Utsav ${fe.year} | Rajkamal Prakashan's Hindi Book Festival`;
 const description = hi
-  ? `किताब उत्सव: किताबों, पाठकों और लेखकों के संवाद का उत्सव। ${up ? `राजकमल प्रकाशन समूह के इस उत्सव का अगला पड़ाव ${fe.city.hi}, ${formatRange(fe, "hi")}।` : `हाल का पड़ाव ${fe.city.hi}, ${formatRange(fe, "hi")}; अगले शहर की घोषणा जल्द।`} पाठ, बातचीत, चर्चा, लोकार्पण और पुस्तक प्रदर्शनी।`
+  ? `किताब उत्सव: किताबों, पाठकों और लेखकों के संवाद का आयोजन। ${up ? `राजकमल प्रकाशन की इस पहल का अगला पड़ाव ${fe.city.hi}, ${formatRange(fe, "hi")}।` : `हाल का पड़ाव ${fe.city.hi}, ${formatRange(fe, "hi")}; अगले शहर की घोषणा जल्द।`} पाठ, बातचीत, चर्चा, लोकार्पण और पुस्तक प्रदर्शनी।`
   : `Kitab Utsav is Rajkamal Prakashan's five-day Hindi book and literature festival. ${up ? `Next stop: ${fe.city.en}, ${formatRange(fe, "en")}.` : `Most recently in ${fe.city.en}, ${formatRange(fe, "en")}; next city announcing soon.`} Readings, conversations, book launches and a book exhibition.`;
 const heroEv = up ? eventLd(fe, lang, Astro.site!, "/og/kitab-utsav.jpg") : null;
 const jsonLd = heroEv ? [heroEv] : [];
@@ -179,8 +179,8 @@ const jsonLd = heroEv ? [heroEv] : [];
         {floaters.map((f) => <span lang="hi" style={`left:${f.x}%;top:${f.y}%;--fs:${f.s}rem;--depth:${f.d};--bob:${f.b}s;--c:var(--${f.c})`}>{f.g}</span>)}
       </div>
       <div class="mani__in">
-        <p class="kick">{hi ? "राजकमल प्रकाशन समूह का घूमता पुस्तक उत्सव" : "Rajkamal Prakashan's travelling book festival"}</p>
-        <h2 class="mega">{tagline[lang]}</h2>
+        <p class="kick">{hi ? "राजकमल प्रकाशन का घूमता किताब उत्सव" : "Rajkamal Prakashan's travelling book festival"}</p>
+        <h2 class="mega">{hi ? <>साथ जुड़ें<br />साथ पढ़ें</> : <>Come together<br />read together</>}</h2>
         <a class="btn btn--ink" href={L("/about/")}>{hi ? "हमारी कहानी" : "Our story"}</a>
       </div>
     </section>
@@ -279,7 +279,7 @@ const jsonLd = heroEv ? [heroEv] : [];
     <!-- FORMATS -->
     <section class="formats">
       <Wave seed={4} />
-      <h2 class="big">{hi ? "उत्सव में क्या-क्या" : "What happens"}</h2>
+      <h2 class="big">{hi ? "किताब उत्सव में क्या-क्या" : "What happens at Kitab Utsav"}</h2>
       <ul class="fmts">
         {formats.map((f, i) => (
           <li class:list={["fmt", `fmt--${f.span}`]}>
@@ -294,8 +294,8 @@ const jsonLd = heroEv ? [heroEv] : [];
       </ul>
       <div class="invite">
         <div>
-          <h3 class="invite__t">{hi ? "उत्सव को अपने शहर बुलाएँ" : "Bring the festival to your city"}</h3>
-          <p>{hi ? "संस्थान, कॉलेज या साहित्यिक समूह हैं? हमें लिखें, अगला पड़ाव आपका शहर हो सकता है।" : "An institution, college or literary group? Write to us; your city could be the next stop."}</p>
+          <h3 class="invite__t">{hi ? "किताब उत्सव को अपने शहर बुलाएँ" : "Bring Kitab Utsav to your city"}</h3>
+          <p>{hi ? "हम संस्थानों, कॉलेजों और साहित्यिक समूहों के साथ मिलकर किताब उत्सव को नए शहरों तक ले जाते हैं। हमें लिखें, अगला पड़ाव आपका शहर हो सकता है।" : "We work with institutions, colleges and literary groups to take Kitab Utsav to new cities. Write to us; your city could be the next stop."}</p>
         </div>
         <a class="btn btn--ink btn--plane" href={`mailto:${org.email}?subject=${encodeURIComponent("Kitab Utsav in our city")}`}>
           <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 21.5 3 17 21l-5.5-6.2L2 11.5Z" /><path d="M21.5 3 11.5 14.8V20l2.8-3" /></svg>
@@ -306,7 +306,7 @@ const jsonLd = heroEv ? [heroEv] : [];
 
     <!-- PARTNERS -->
     <section class="bpartners">
-      <h2 class="big big--light">{hi ? "साथ चलने वाले" : "Our partners"}</h2>
+      <h2 class="big big--light">{hi ? "साथी-सहयोगी" : "Partners & supporters"}</h2>
       <div class="marquee marquee--logos" aria-hidden="true">
         {logoRows.map((row) => (
           <div class="marquee__row">{[...row, ...row].map((p) => <span class="plogo"><img src={p.logo} alt="" loading="lazy" decoding="async" /></span>)}</div>
@@ -332,7 +332,7 @@ const jsonLd = heroEv ? [heroEv] : [];
         </ul>
         <ul class="sr">{partners.map((p) => <li>{p.name[lang]}, {p.city[lang]}</li>)}</ul>
       </div>
-      <a class="under under--light" href={L("/partners/")}>{hi ? `सभी ${partners.length} साथी` : `All ${partners.length} partners`}</a>
+      <a class="btn btn--cream" href={L("/partners/")}>{hi ? "सभी देखें" : "See all"} →</a>
     </section>
 </Base>
 

@@ -242,10 +242,19 @@
         conjuncts and matras stay shaped together. */
   var heads = Array.prototype.slice.call(document.querySelectorAll(".mani .mega, .agenda .big, .names .big, .formats .big, .bpartners .big"));
   heads.forEach(function (h) {
-    var words = h.textContent.trim().split(/\s+/);
-    h.setAttribute("aria-label", h.textContent.trim());
+    // Words in order, with a line break (<br> in the markup) kept as a "\n" marker.
+    var tokens = [];
+    Array.prototype.forEach.call(h.childNodes, function (n) {
+      if (n.nodeName === "BR") { tokens.push("\n"); return; }
+      if (n.nodeType !== 1 && n.nodeType !== 3) return; // skip comments
+      n.textContent.split(/\s+/).forEach(function (w) { if (w) tokens.push(w); });
+    });
+    var words = tokens.filter(function (w) { return w !== "\n"; });
+    h.setAttribute("aria-label", words.join(" "));
     h.textContent = "";
-    words.forEach(function (w, i) {
+    var i = 0;
+    tokens.forEach(function (w, k) {
+      if (w === "\n") { h.appendChild(document.createElement("br")); return; }
       var s = document.createElement("span");
       s.className = "w"; s.setAttribute("aria-hidden", "true"); s.style.setProperty("--wi", i);
       s.textContent = w;
@@ -254,7 +263,8 @@
         s.insertAdjacentHTML("beforeend", '<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none"><path pathLength="1" d="M4 15C52 6 98 20 150 12S252 4 296 14" /></svg>');
       }
       h.appendChild(s);
-      if (i < words.length - 1) h.appendChild(document.createTextNode(" "));
+      if (i < words.length - 1 && tokens[k + 1] !== "\n") h.appendChild(document.createTextNode(" "));
+      i++;
     });
     h.classList.add("split");
     if (reduce) { h.classList.add("words-in"); return; }

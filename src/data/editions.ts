@@ -63,11 +63,11 @@ export const editions: Edition[] = [
     },
     body: {
       hi: [
-        "अगला किताब उत्सव मुम्बई में होगा, फ़रवरी 2027 में। फ़रवरी 2026 के संस्करण के बाद यह मुम्बई में उत्सव की वापसी है।",
+        "अगला किताब उत्सव मुम्बई में होगा, फ़रवरी 2027 में। फ़रवरी 2026 के संस्करण के बाद यह मुम्बई में इसकी वापसी है।",
         "तारीख़ों, स्थान, वक्ताओं और दिन-वार कार्यक्रम की घोषणा जल्द होगी। सबसे पहले जानने के लिए Instagram पर @kitab.utsav से जुड़ें।",
       ],
       en: [
-        "The next Kitab Utsav is in Mumbai, in February 2027. It marks the festival's return to the city after the February 2026 edition.",
+        "The next Kitab Utsav is in Mumbai, in February 2027. It marks Kitab Utsav's return to the city after the February 2026 edition.",
         "Dates, venue, speakers and the day-wise programme will be announced soon. Follow @kitab.utsav on Instagram to hear first.",
       ],
     },
@@ -98,12 +98,12 @@ export const editions: Edition[] = [
     },
     body: {
       hi: [
-        "राजकमल प्रकाशन समूह ने 23 से 27 अक्टूबर 2026 तक बरेली में पाँच दिवसीय किताब उत्सव आयोजित किया। आयोजन स्थल था विंडरमेयर थियेटर, बलवंत सिंह मार्ग, सिविल लाइन्स। उत्सव रोज़ सुबह 11 बजे से रात 8 बजे तक चला।",
+        "राजकमल प्रकाशन ने 23 से 27 अक्टूबर 2026 तक बरेली में पाँच दिवसीय किताब उत्सव आयोजित किया। आयोजन स्थल था विंडरमेयर थियेटर, बलवंत सिंह मार्ग, सिविल लाइन्स। किताब उत्सव रोज़ सुबह 11 बजे से रात 8 बजे तक चला।",
         "पाँचों दिन लेखकों और पाठकों के बीच सीधा संवाद हुआ: किताबों पर बातचीत, रचना-पाठ, चर्चाएँ और नई किताबों के लोकार्पण। साथ में राजकमल, राधाकृष्ण, लोकभारती और राजकमल उर्दू की नई-पुरानी किताबों की प्रदर्शनी लगी।",
         "बरेली में यह किताब उत्सव की वापसी है। पिछले संस्करण के दौरान एक सुबह वीरेन डंगवाल के स्मारक पर उनकी कविताओं का पाठ हुआ था। वक्ताओं में गीताश्री, सुजाता और कवि अदनान कफ़ील दरवेश शामिल थे; बाक़ी नाम और सत्रों का ब्योरा जल्द जोड़ा जाएगा।",
       ],
       en: [
-        "Rajkamal Prakashan Samuh held a five-day Kitab Utsav in Bareilly from 23 to 27 October 2026 at Windermere Theatre, Balwant Singh Marg, Civil Lines. The festival ran every day from 11 am to 8 pm.",
+        "Rajkamal Prakashan held a five-day Kitab Utsav in Bareilly from 23 to 27 October 2026 at Windermere Theatre, Balwant Singh Marg, Civil Lines. Kitab Utsav ran every day from 11 am to 8 pm.",
         "Each day brought readers and writers face to face: conversations about books, readings, panel discussions and launches of new titles, alongside an exhibition of new and classic books from Rajkamal, Radhakrishna, Lokbharti and Rajkamal Urdu.",
         "This edition marks Kitab Utsav's return to Bareilly. During the previous edition, one morning was spent reading Viren Dangwal's poems at his memorial. Speakers included Geetashree, Sujata and poet Adnan Kafeel Darvesh; more names and session details will be added soon.",
       ],
@@ -133,11 +133,11 @@ export const editions: Edition[] = [
     body: {
       hi: [
         "सितम्बर 2026 में किताब उत्सव इन्दौर पहुँचा। 4 से 8 सितम्बर तक अहिल्या पुस्तकालय परिसर के प्रीतमलाल दुआ सभागृह में पाठ, बातचीत, चर्चा, लोकार्पण और पुस्तक प्रदर्शनी हुई।",
-        "उत्सव के दौरान कई नई किताबें लोकार्पित हुईं। एकता कश्मीरे और साथियों ने संजा की प्रस्तुति दी, और 'दौरा दौरा इन्दौर' सत्र में फ़ोटोग्राफ़र तनवीर फ़ारूक़ी ने शहर की विरासत और स्मृतियों पर बातचीत की।",
+        "किताब उत्सव के दौरान कई नई किताबें लोकार्पित हुईं। एकता कश्मीरे और साथियों ने संजा की प्रस्तुति दी, और 'दौरा दौरा इन्दौर' सत्र में फ़ोटोग्राफ़र तनवीर फ़ारूक़ी ने शहर की विरासत और स्मृतियों पर बातचीत की।",
       ],
       en: [
         "In September 2026 Kitab Utsav came to Indore. From 4 to 8 September, the Pritamlal Dua Sabhagrih on the Ahilya Library campus hosted readings, conversations, discussions, book launches and a book exhibition.",
-        "Several new books were launched during the festival. Ekta Kashmire and fellow artists performed Sanjha, and the 'Daura Daura Indore' session saw photographer Tanveer Farooqui in conversation about the city's heritage and memories.",
+        "Several new books were launched during Kitab Utsav. Ekta Kashmire and fellow artists performed Sanjha, and the 'Daura Daura Indore' session saw photographer Tanveer Farooqui in conversation about the city's heritage and memories.",
       ],
     },
   },
@@ -158,11 +158,11 @@ export const editions: Edition[] = [
     body: {
       hi: [
         "अप्रैल 2026 में किताब उत्सव पटना लौटा। 3 से 7 अप्रैल तक भारतीय नृत्य कला मंदिर में लेखकों और पाठकों की महफ़िल जमी।",
-        "पटना किताब उत्सव का पुराना और प्रिय पड़ाव है। 2022 में यहीं नौ दिनों का उत्सव हुआ था।",
+        "पटना किताब उत्सव का पुराना और प्रिय पड़ाव है। 2022 में यहीं नौ दिनों का आयोजन हुआ था।",
       ],
       en: [
         "In April 2026 Kitab Utsav returned to Patna. From 3 to 7 April, Bharatiya Nritya Kala Mandir brought writers and readers together.",
-        "Patna is one of the festival's oldest stops: a nine-day edition was held here in 2022.",
+        "Patna is one of Kitab Utsav's oldest stops: a nine-day edition was held here in 2022.",
       ],
     },
   },
@@ -188,11 +188,11 @@ export const editions: Edition[] = [
     body: {
       hi: [
         "फ़रवरी 2026 में किताब उत्सव मुम्बई पहुँचा। 6 से 10 फ़रवरी तक रवीन्द्र नाट्य मंदिर के पु.ल. देशपांडे सभागार में सुबह 11 बजे से रात 10 बजे तक कार्यक्रम चले।",
-        "उत्सव में दास्तानगो हिमांशु बाजपेयी की प्रस्तुति हुई और अभिनेता रजत कपूर भी उत्सव में पहुँचे।",
+        "किताब उत्सव में दास्तानगो हिमांशु बाजपेयी की प्रस्तुति हुई और अभिनेता रजत कपूर भी पहुँचे।",
       ],
       en: [
         "In February 2026 Kitab Utsav travelled to Mumbai. From 6 to 10 February, the P.L. Deshpande Auditorium at Ravindra Natya Mandir hosted sessions from 11 am to 10 pm.",
-        "The programme featured dastango Himanshu Bajpai, and actor Rajat Kapoor visited the festival.",
+        "The programme featured dastango Himanshu Bajpai, and actor Rajat Kapoor also visited.",
       ],
     },
   },
@@ -215,7 +215,7 @@ export const editions: Edition[] = [
     },
     body: {
       hi: [
-        "किताब उत्सव पहली बार बरेली पहुँचा, 5 से 9 नवम्बर 2025 को, विंडरमेयर थियेटर, सिविल लाइन्स में। पाँच दिन लेखक-पाठक संवाद, किताबों पर चर्चा, रचना-पाठ और लोकार्पण हुए, साथ में राजकमल प्रकाशन समूह की किताबों की प्रदर्शनी लगी।",
+        "किताब उत्सव पहली बार बरेली पहुँचा, 5 से 9 नवम्बर 2025 को, विंडरमेयर थियेटर, सिविल लाइन्स में। पाँच दिन लेखक-पाठक संवाद, किताबों पर चर्चा, रचना-पाठ और लोकार्पण हुए, साथ में राजकमल प्रकाशन की किताबों की प्रदर्शनी लगी।",
         "एक सुबह वीरेन डंगवाल के स्मारक पर उनकी कविताओं का पाठ हुआ। मंच पर आए रचनाकारों में मृदुला गर्ग, पुरुषोत्तम अग्रवाल, ख़ालिद जावेद, अखिलेश और उदयन वाजपेयी शामिल थे।",
       ],
       en: [
@@ -241,11 +241,11 @@ export const editions: Edition[] = [
     body: {
       hi: [
         "भोपाल वह शहर है जहाँ से किताब उत्सव की शुरुआत हुई, राजकमल प्रकाशन के स्थापना के 75वें वर्ष में। सितम्बर 2025 का आयोजन भोपाल में तीसरा किताब उत्सव था।",
-        "6 से 10 सितम्बर तक हिन्दी भवन में पाँच दिनों में 32 सत्र हुए, जिनमें भोपाल और देश भर से 100 से अधिक लेखक और रंगकर्मी शामिल हुए। प्रदर्शनी में 5000 से अधिक किताबें थीं। उत्सव का समापन काव्य संध्या से हुआ।",
+        "6 से 10 सितम्बर तक हिन्दी भवन में पाँच दिनों में 32 सत्र हुए, जिनमें भोपाल और देश भर से 100 से अधिक लेखक और रंगकर्मी शामिल हुए। प्रदर्शनी में 5000 से अधिक किताबें थीं। किताब उत्सव का समापन काव्य संध्या से हुआ।",
       ],
       en: [
         "Bhopal is where Kitab Utsav began, in the 75th year of Rajkamal Prakashan. The September 2025 edition was the third Kitab Utsav held in the city.",
-        "Over five days at Hindi Bhawan, from 6 to 10 September, the festival ran 32 sessions with more than 100 writers and theatre artists from Bhopal and across the country. The exhibition carried more than 5,000 books, and the festival closed with a poetry evening.",
+        "Over five days at Hindi Bhawan, from 6 to 10 September, Kitab Utsav ran 32 sessions with more than 100 writers and theatre artists from Bhopal and across the country. The exhibition carried more than 5,000 books, and it closed with a poetry evening.",
       ],
     },
     stats: [
@@ -279,8 +279,8 @@ export const editions: Edition[] = [
     address: { street: "International Buddha Research Institute", locality: "Lucknow", region: "Uttar Pradesh" },
     mapQuery: "International Buddha Research Institute, Lucknow",
     summary: {
-      hi: "जनवरी 2024, अंतरराष्ट्रीय बौद्ध शोध संस्थान, लखनऊ में पाँच दिवसीय उत्सव।",
-      en: "A five-day festival in January 2024 at the International Buddha Research Institute, Lucknow.",
+      hi: "जनवरी 2024, अंतरराष्ट्रीय बौद्ध शोध संस्थान, लखनऊ में पाँच दिवसीय किताब उत्सव।",
+      en: "A five-day Kitab Utsav in January 2024 at the International Buddha Research Institute, Lucknow.",
     },
     body: {
       hi: [
@@ -307,10 +307,10 @@ export const editions: Edition[] = [
     },
     body: {
       hi: [
-        "10 से 14 फ़रवरी 2023 तक पंजाब कला भवन, सेक्टर 16 में किताब उत्सव हुआ। हिन्दी किताबों का यह उत्सव पंजाबी और हिन्दी पाठकों के साझा शहर में पहुँचा।",
+        "10 से 14 फ़रवरी 2023 तक पंजाब कला भवन, सेक्टर 16 में किताब उत्सव हुआ। हिन्दी किताबों का यह आयोजन पंजाबी और हिन्दी पाठकों के साझा शहर में पहुँचा।",
       ],
       en: [
-        "From 10 to 14 February 2023 Kitab Utsav was held at Punjab Kala Bhawan, Sector 16, bringing the festival of Hindi books to a city shared by Hindi and Punjabi readers.",
+        "From 10 to 14 February 2023 Kitab Utsav was held at Punjab Kala Bhawan, Sector 16, bringing Hindi books to a city shared by Hindi and Punjabi readers.",
       ],
     },
   },
@@ -327,10 +327,10 @@ export const editions: Edition[] = [
     },
     body: {
       hi: [
-        "भोपाल और बनारस के बाद किताब उत्सव 5 से 13 नवम्बर 2022 तक पटना में हुआ। नौ दिनों तक चले इस उत्सव को बिहार के लेखकों का महाजुटान कहा गया।",
+        "भोपाल और बनारस के बाद किताब उत्सव 5 से 13 नवम्बर 2022 तक पटना में हुआ। नौ दिनों तक चले इस आयोजन को बिहार के लेखकों का महाजुटान कहा गया।",
       ],
       en: [
-        "After Bhopal and Banaras, Kitab Utsav came to Patna from 5 to 13 November 2022. The nine-day festival was described in the press as a grand gathering of Bihar's writers.",
+        "After Bhopal and Banaras, Kitab Utsav came to Patna from 5 to 13 November 2022. The nine-day edition was described in the press as a grand gathering of Bihar's writers.",
       ],
     },
   },

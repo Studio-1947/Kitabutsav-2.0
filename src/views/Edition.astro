@@ -66,7 +66,7 @@ const endIso = dated ? `${e.end}T${e.endTime ?? "20:00"}:00+05:30` : "";
         </div>
         <div class="ed-strip__acts">
           {up && dated && (
-            <span class="ed-count" data-countdown data-start={startIso} data-end={endIso} aria-label={hi ? "उत्सव शुरू होने में" : "Time until the festival opens"}>
+            <span class="ed-count" data-countdown data-start={startIso} data-end={endIso} aria-label={hi ? "किताब उत्सव शुरू होने में" : "Time until Kitab Utsav opens"}>
               <span><b data-unit="d">00</b><small>{s.days}</small></span>
               <span><b data-unit="h">00</b><small>{s.hours}</small></span>
               <span><b data-unit="m">00</b><small>{s.minutes}</small></span>
@@ -113,7 +113,7 @@ const endIso = dated ? `${e.end}T${e.endTime ?? "20:00"}:00+05:30` : "";
           <p class="ed-venue__k">{s.venue}</p>
           <p class="ed-venue__v">{e.venue ? e.venue[lang] : (hi ? "स्थान की घोषणा जल्द होगी।" : "The venue will be announced soon.")}</p>
           <p class="ed-venue__k">{s.organiser}</p>
-          <p class="ed-venue__v">{hi ? "राजकमल प्रकाशन समूह" : "Rajkamal Prakashan Samuh"}</p>
+          <p class="ed-venue__v">{hi ? "राजकमल प्रकाशन" : "Rajkamal Prakashan"}</p>
           <a class="ed-venue__shop" href={org.url} target="_blank" rel="noopener">{s.nav.shop} <Icon name="arrowUpRight" /></a>
         </div>
       </aside>
