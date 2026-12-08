@@ -1,0 +1,225 @@
+---
+/**
+ * Registration ("Book my seat") for the next edition: an entry pass on the left, the form on the
+ * right. Entries go to the Google Sheet through `formsEndpoint` (integrations/google-sheet/Code.gs),
+ * which replies with a registration code and sends the confirmation and later reminders by email
+ * (and WhatsApp, if the visitor agrees and the team has set it up). Google sign-in appears when
+ * `googleClientId` is set. Behaviour: public/scripts/register.js. Pass styles: src/styles/visit.css.
+ */
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Clouds from "../components/Clouds.astro";
+import Icon from "../components/Icon.astro";
+import { registerEdition } from "../lib/seat";
+import { stampCells } from "../lib/stamp";
+import { formatRange, formatTime, localePath, t, type Lang } from "../i18n";
+import { org, festivalSocial, formsEndpoint, googleClientId } from "../site.config";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const hi = lang === "hi";
+const L = (p: string) => localePath(lang, p);
+const e = registerEdition;
+const label = hi ? "पंजीकरण" : "Registration";
+const crumbs = [{ name: label, path: "/register/" }];
+const name = e ? (hi ? `किताब उत्सव ${e.city.hi} ${e.year}` : `Kitab Utsav ${e.city.en} ${e.year}`) : "";
+const title = e
+  ? (hi ? `पंजीकरण: ${name} | मेरी सीट बुक करें` : `Register for ${name} | Book my seat`)
+  : (hi ? "पंजीकरण | किताब उत्सव" : "Registration | Kitab Utsav");
+const description = e
+  ? (hi ? `${name} के लिए पंजीकरण करें। पास, तारीख़ों की सूचना और याद-दिहानी ईमेल और WhatsApp पर।` : `Register for ${name}. Your pass, date announcements and reminders by email and WhatsApp.`)
+  : (hi ? "किताब उत्सव के अगले संस्करण के लिए पंजीकरण।" : "Registration for the next Kitab Utsav.");
+const soon = hi ? "घोषणा जल्द" : "To be announced";
+const when = e ? formatRange(e, lang) || soon : "";
+const time = e?.startTime && e.endTime ? `${s.daily}, ${formatTime(e.startTime, lang)} ${hi ? "से" : "to"} ${formatTime(e.endTime, lang)}` : soon;
+const stamp = e ? stampCells(e.slug) : [];
+const subject = hi ? `पंजीकरण: ${name}` : `Registration: ${name}`;
+const req = hi ? "ज़रूरी" : "required";
+const steps = hi
+  ? [
+      { icon: "mail", t: "पास आपके ईमेल पर", d: "पंजीकरण होते ही आपका कोड और पास ईमेल पर, और आप चाहें तो WhatsApp पर भी।" },
+      { icon: "calendar", t: "तारीख़ों की सूचना", d: "तारीख़ें या स्थान अभी तय नहीं? घोषणा होते ही हम आपको बताएँगे।" },
+      { icon: "clock", t: "याद-दिहानी", d: "एक हफ़्ता पहले और एक दिन पहले, ताकि आप चूकें नहीं।" },
+    ]
+  : [
+      { icon: "mail", t: "Your pass by email", d: "Your code and pass arrive by email as soon as you register, and on WhatsApp too if you like." },
+      { icon: "calendar", t: "Dates as they're announced", d: "Dates or venue not set yet? We'll tell you as soon as they are." },
+      { icon: "clock", t: "Reminders", d: "A week before and the day before, so you don't miss it." },
+    ];
+---
+
+<Base lang={lang} route="/register/" title={title} description={description} crumbs={crumbs}>
+  <section class="page-hero rg-hero">
+    <Clouds items={[{ x: "66%", y: "-10%", w: 240 }, { x: "90%", y: "50%", w: 170, flip: true }]} />
+    <div class="wrap">
+      <Crumbs lang={lang} items={crumbs} />
+      <p class="eyebrow">{label}</p>
+      <h1>{hi ? <>मेरी सीट <em>बुक करें</em></> : <>Book <em>my seat</em></>}</h1>
+      <p class="lead">{e
+        ? (hi ? `${name} के लिए पंजीकरण करें। पास, तारीख़ों की सूचना और याद-दिहानी हम आपको भेजते रहेंगे।` : `Register for ${name}. We'll send your pass, the dates as they're announced, and reminders.`)
+        : (hi ? "अभी किसी संस्करण का पंजीकरण खुला नहीं है।" : "Registration isn't open for any edition right now.")}</p>
+    </div>
+  </section>
+
+  {e ? (
+    <section class="section rg-main">
+      <div class="wrap rg-grid">
+        <article class="vs-pass rg-pass" aria-label={hi ? "प्रवेश पास" : "Entry pass"} data-rg-pass>
+          <div class="vs-pass__body">
+            <p class="vs-pass__kick">{hi ? "किताब उत्सव · प्रवेश पास" : "Kitab Utsav · Entry pass"}</p>
+            <h2 class="vs-pass__city">{e.city[lang]} <span>{e.year}</span></h2>
+            <dl class="vs-pass__rows">
+              <div><dt><Icon name="calendar" />{s.dates}</dt><dd>{when}</dd></div>
+              <div><dt><Icon name="clock" />{s.time}</dt><dd>{time}</dd></div>
+              <div class="vs-pass__venue"><dt><Icon name="pin" />{s.venue}</dt><dd>{e.venue?.[lang] ?? soon}</dd></div>
+              <div class="vs-pass__venue" hidden data-rg-holder><dt><Icon name="ticket" />{hi ? "पास धारक" : "Pass holder"}</dt><dd data-rg-holdername></dd></div>
+            </dl>
+            <div class="vs-pass__foot">
+              <svg class="vs-pass__stamp" viewBox="0 0 9 9" aria-hidden="true">{stamp.map(([x, y]) => <rect x={x} y={y} width="1" height="1" />)}</svg>
+              <p class="rg-code"><small>{hi ? "पंजीकरण कोड" : "Registration code"}</small><b data-rg-code>{hi ? "पंजीकरण के बाद" : "After you register"}</b></p>
+            </div>
+          </div>
+          <div class="vs-pass__stubs">
+            {e.start && e.end ? (
+              <a class="vs-stub" href={`/ics/${e.slug}.ics`} download><Icon name="calendar" /><span>{s.addToCal}</span></a>
+            ) : (
+              <a class="vs-stub" href={L(`/editions/${e.slug}/`)}><Icon name="book" /><span>{hi ? "संस्करण" : "Edition"}</span></a>
+            )}
+            <a class="vs-stub" href={L("/visit/")}><Icon name="pin" /><span>{s.nav.visit}</span></a>
+          </div>
+        </article>
+
+        <div class="rg-side">
+          <form
+            class="kform kform--dark rg-form"
+            id="rg-form"
+            data-rg
+            method="post"
+            action={formsEndpoint ?? `mailto:${org.email}?subject=${encodeURIComponent(subject)}`}
+            enctype={formsEndpoint ? undefined : "text/plain"}
+            data-endpoint={formsEndpoint ?? ""}
+            data-client={googleClientId ?? ""}
+            data-edition={e.slug}
+            data-lang={lang}
+            data-mail={org.email}
+            data-subject={subject}
+            data-sending={hi ? "पंजीकरण हो रहा है…" : "Registering…"}
+            data-fail={hi ? `पंजीकरण नहीं हो सका। कृपया दोबारा कोशिश करें, या ${org.email} पर लिखें।` : `Registration didn't go through. Please try again, or write to ${org.email}.`}
+            data-mailed={hi ? `आपके ईमेल ऐप में पंजीकरण का अनुरोध तैयार है। उसे भेज दें, हम ईमेल से पुष्टि करेंगे। ईमेल ऐप नहीं खुला? ${org.email} पर लिखें।` : `Your registration request is ready in your email app. Send it and we'll confirm by email. No email app opened? Write to ${org.email}.`}
+            data-phone-need={hi ? "WhatsApp पर सूचना के लिए अपना मोबाइल नंबर लिखें।" : "Add your mobile number to get updates on WhatsApp."}
+          >
+            <h2 class="rg-form__t">{hi ? "अपनी सीट बुक करें" : "Book your seat"}</h2>
+            {googleClientId && (
+              <div class="rg-google" data-rg-google>
+                <div class="rg-google__btn" data-rg-gbtn></div>
+                <p class="rg-google__or"><span>{hi ? "या नीचे भरें" : "or fill in below"}</span></p>
+              </div>
+            )}
+            <p class="rg-signed" hidden data-rg-signed>
+              <Icon name="spark" />
+              <span>{hi ? "Google से जुड़े:" : "Signed in with Google:"} <b data-rg-gemail></b></span>
+              <button type="button" class="rg-signed__out" data-rg-gout>{hi ? "बदलें" : "Change"}</button>
+            </p>
+
+            <input type="hidden" name="form" value="register" />
+            <input type="hidden" name="lang" value={lang} />
+            <input type="hidden" name="page" value={Astro.url.pathname} />
+            <input type="hidden" name="edition" value={e.slug} />
+            <input type="hidden" name="credential" value="" data-rg-cred />
+            <div class="kform__trap" aria-hidden="true">
+              <label for="rg-website">Website</label>
+              <input type="text" id="rg-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="kform__grid">
+              <p class="kform__field">
+                <label for="rg-name">{hi ? "आपका नाम" : "Your name"} <abbr title={req}>*</abbr></label>
+                <input type="text" id="rg-name" name="name" autocomplete="name" required maxlength="120" />
+              </p>
+              <p class="kform__field">
+                <label for="rg-email">{hi ? "ईमेल" : "Email"} <abbr title={req}>*</abbr></label>
+                <input type="email" id="rg-email" name="email" autocomplete="email" required maxlength="160" />
+              </p>
+              <p class="kform__field">
+                <label for="rg-phone">{hi ? "मोबाइल (WhatsApp)" : "Mobile (WhatsApp)"}</label>
+                <input type="tel" id="rg-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+ ()-]{10,20}" />
+              </p>
+              <p class="kform__field">
+                <label for="rg-city">{hi ? "आपका शहर" : "Your city"}</label>
+                <input type="text" id="rg-city" name="city" autocomplete="address-level2" maxlength="80" />
+              </p>
+              <p class="kform__field">
+                <label for="rg-people">{hi ? "कितने लोग आएँगे" : "How many people"}</label>
+                <select id="rg-people" name="people">
+                  {[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}</option>)}
+                </select>
+              </p>
+            </div>
+
+            <div class="rg-checks">
+              <label class="rg-check">
+                <input type="checkbox" name="whatsapp" value="yes" data-rg-wa />
+                <span>{hi ? "पास और याद-दिहानी WhatsApp पर भी भेजें" : "Also send my pass and reminders on WhatsApp"}</span>
+              </label>
+              <label class="rg-check">
+                <input type="checkbox" name="consent" value="yes" required />
+                <span>{hi
+                  ? <>मैं सहमत हूँ कि राजकमल प्रकाशन इस जानकारी का उपयोग सिर्फ़ किताब उत्सव से जुड़ी सूचनाओं के लिए करे। <abbr title={req}>*</abbr></>
+                  : <>I agree that Rajkamal Prakashan may use these details only to send me Kitab Utsav updates. <abbr title={req}>*</abbr></>}</span>
+              </label>
+            </div>
+
+            <div class="kform__end">
+              <button type="submit" class="btn btn--cream">{hi ? "पंजीकरण करें" : "Register"}</button>
+              <p class="kform__note">{hi ? <><abbr title={req}>*</abbr> वाले खाने ज़रूरी हैं</> : <>Fields marked <abbr title={req}>*</abbr> are required</>}</p>
+            </div>
+            <p class="kform__status" role="status" aria-live="polite" data-rg-status></p>
+          </form>
+
+          <div class="rg-done" hidden tabindex="-1" data-rg-done>
+            <p class="rg-done__kick"><Icon name="ticket" />{hi ? "पंजीकरण हो गया" : "You're registered"}</p>
+            <h2 class="rg-done__t" data-rg-done-t>{hi ? "आपकी सीट पक्की!" : "Your seat is booked!"}</h2>
+            <p data-rg-done-p
+              data-new={hi ? "आपका पास {email} पर भेज दिया गया है।" : "Your pass has been sent to {email}."}
+              data-wa={hi ? " WhatsApp पर भी भेजेंगे।" : " We'll send it on WhatsApp too."}
+              data-existing={hi ? "{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड यही है।" : "{email} is already registered for this edition. This is your code."}
+              data-back={hi ? "आप इस संस्करण के लिए पंजीकरण कर चुके हैं।" : "You're registered for this edition."}
+            ></p>
+            <p class="rg-done__code"><small>{hi ? "पंजीकरण कोड" : "Registration code"}</small><b data-rg-done-code></b></p>
+            <p class="rg-done__note">{hi ? "प्रवेश के समय यह कोड या ईमेल दिखाएँ। तारीख़ों और याद-दिहानी के लिए हम आपसे जुड़े रहेंगे।" : "Show this code or the email at the entrance. We'll keep you posted on dates and send reminders."}</p>
+            <button type="button" class="btn btn--line btn--sm rg-done__again" data-rg-again>{hi ? "किसी और का पंजीकरण करें" : "Register someone else"}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 class="vs-h">{hi ? "पंजीकरण के बाद" : "After you register"}</h2>
+        <ol class="vs-tips rg-tips">
+          {steps.map((x, i) => (
+            <li style={`--tone:var(--${["yellow", "sky", "lime"][i]})`}>
+              <div class="vs-tip">
+                <span class="vs-tip__icon"><Icon name={x.icon} /></span>
+                <b>{x.t}</b>
+                <span>{x.d}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ) : (
+    <section class="section rg-main">
+      <div class="wrap rg-none">
+        <h2 class="vs-h">{hi ? "अगला किताब उत्सव कहाँ?" : "Where's the next Kitab Utsav?"}</h2>
+        <p>{hi ? "अगले संस्करण की घोषणा होते ही पंजीकरण यहीं खुलेगा। तब तक बताइए, आप उसे किस शहर में चाहते हैं।" : "Registration opens here as soon as the next edition is announced. Meanwhile, tell us which city you'd like it in."}</p>
+        <p class="rg-none__go">
+          <a class="btn btn--ink" href={`${L("/about/")}#invite`}>{hi ? "अपने शहर के लिए वोट दें" : "Vote for your city"}</a>
+          <a class="btn btn--line btn--line-dark" href={festivalSocial[0].url} target="_blank" rel="noopener">{festivalSocial[0].handle}</a>
+        </p>
+      </div>
+    </section>
+  )}
+  {e && googleClientId && <script is:inline src="https://accounts.google.com/gsi/client" async defer></script>}
+  {e && <script is:inline src="/scripts/register.js" defer></script>}
+</Base>
