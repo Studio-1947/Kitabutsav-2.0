@@ -11,6 +11,7 @@ import Icon from "../components/Icon.astro";
 import CityPoll from "../components/CityPoll.astro";
 import InviteForm from "../components/InviteForm.astro";
 import FootfallChart from "../components/FootfallChart.astro";
+import { mdQuote } from "../data/vision";
 import { editions, nextEdition, startKey } from "../data/editions";
 import { galleryFor, coverFor, focusOf } from "../data/gallery";
 import { festivalTotals } from "../data/speakers";
@@ -113,6 +114,17 @@ const happens = hi
         </ul>
         <FootfallChart lang={lang} />
       </div>
+      {mdQuote && (
+        <figure class="ab-vision" aria-labelledby="ab-vision-kick">
+          {/* the caption right below names them, so the photo needs no alt of its own */}
+          {mdQuote.photo && <img class="ab-vision__photo" src={mdQuote.photo} alt="" loading="lazy" decoding="async" />}
+          <div class="ab-vision__body">
+            <p class="ab-vision__kick" id="ab-vision-kick">{hi ? "हमारा विज़न" : "Our vision"}</p>
+            <blockquote class="ab-vision__q"><p>{mdQuote.quote[lang]}</p></blockquote>
+          </div>
+          <figcaption class="ab-vision__by"><b>{mdQuote.name[lang]}</b><span>{mdQuote.role[lang]}</span></figcaption>
+        </figure>
+      )}
       <div class="ab-chapters">
         <article class="ab-ch">
           <figure class="ab-ch__img"><img src="/gallery/bhopal-2025/bhopal-2025-301.webp" alt={hi ? "भोपाल किताब उत्सव में एक लेखक" : "A writer speaking at Kitab Utsav in Bhopal"} loading="lazy" decoding="async" /></figure>
@@ -185,10 +197,10 @@ const happens = hi
           })}
           <li class="stop stop--invite" style={stopStyle(route.length)}>
             <a class="stop__card" href="#invite">
-              <span class="stop__pin" aria-hidden="true">?</span>
+              <span class="stop__pin" aria-hidden="true">+</span>
               <span class="stop__body">
                 <span class="stop__year">{hi ? "अगला पड़ाव" : "Next stop"}</span>
-                <b class="stop__city">{hi ? "आपका शहर?" : "Your city?"}</b>
+                <b class="stop__city">{hi ? "आपका शहर" : "Your city"}</b>
                 <span class="stop__when">{hi ? "हम संस्थानों, कॉलेजों और साहित्यिक समूहों के साथ मिलकर किताब उत्सव को उनके शहर तक ले जाते हैं।" : "We work with institutions, colleges and literary groups to bring Kitab Utsav to their city."}</span>
                 <span class="btn btn--ink btn--sm stop__go">{hi ? "हमें बताएँ" : "Tell us"} <Icon name="arrowDown" size={16} /></span>
               </span>
@@ -244,7 +256,7 @@ const happens = hi
                   {[...stack].reverse().map((p, k) => <span class={`album__p album__p--${stack.length - 1 - k}`}><img src={p.src} alt="" loading="lazy" decoding="async" /></span>)}
                 </span>
                 <span class="album__label"><b>{e.city[lang]}</b> {e.year}</span>
-                <span class="album__n">{hi ? `${pics.length} तस्वीरें` : `${pics.length} photos`}</span>
+                <span class="album__n">{hi ? `${pics.length} ${pics.length === 1 ? "तस्वीर" : "तस्वीरें"}` : `${pics.length} ${pics.length === 1 ? "photo" : "photos"}`}</span>
               </button>
             );
           })}

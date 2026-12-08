@@ -4,6 +4,7 @@
  */
 import { formatRange, formatTime, type Lang } from "../i18n";
 import { nextEdition, lastEdition } from "./editions";
+import { contactEmail } from "../site.config";
 
 /** "When is the next one?" stays true by itself: it reads the edition data at build time. */
 const n = nextEdition;
@@ -48,7 +49,7 @@ export const faq: Record<Lang, { q: string; a: string }[]> = {
     },
     {
       q: "अपने शहर में किताब उत्सव कैसे बुलाएँ?",
-      a: "अपने शहर, संस्था या सभागार का प्रस्ताव <a href=\"mailto:info@rajkamalprakashan.com?subject=Kitab%20Utsav\">info@rajkamalprakashan.com</a> पर भेजें।",
+      a: `अपने शहर, संस्था या सभागार का प्रस्ताव <a href="mailto:${contactEmail}?subject=Kitab%20Utsav">${contactEmail}</a> पर भेजें।`,
     },
   ],
   en: [
@@ -78,7 +79,7 @@ export const faq: Record<Lang, { q: string; a: string }[]> = {
     },
     {
       q: "How can I bring Kitab Utsav to my city?",
-      a: "Send a proposal with your city, institution or venue to <a href=\"mailto:info@rajkamalprakashan.com?subject=Kitab%20Utsav\">info@rajkamalprakashan.com</a>.",
+      a: `Send a proposal with your city, institution or venue to <a href="mailto:${contactEmail}?subject=Kitab%20Utsav">${contactEmail}</a>.`,
     },
   ],
 };

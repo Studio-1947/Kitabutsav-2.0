@@ -35,7 +35,7 @@
 
 /* after registering */
 .rg-done { display: grid; gap: 10px; }
-.rg-done:focus { outline: none; }
+.rg-done__t:focus { outline: none; }
 .rg-done p { margin: 0; }
 .rg-done__kick { display: flex; align-items: center; gap: 8px; color: var(--yellow); font: 700 .8rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
 .rg-done__kick svg { width: 20px; height: 20px; }

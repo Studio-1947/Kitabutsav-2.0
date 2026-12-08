@@ -10,13 +10,16 @@ import { festivalTotals } from "../data/speakers";
 import { editions } from "../data/editions";
 import { cityPhotos } from "../data/city-photos";
 import { localePath } from "../i18n";
-import { org } from "../site.config";
+import { contactEmail, sponsorDeck } from "../site.config";
 import { t, type Lang } from "../i18n";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const hi = lang === "hi";
+// Browsers download only the site's own files; a PDF elsewhere opens in a new tab instead.
+const deckIsPdf = !!sponsorDeck && /\.pdf($|\?)/i.test(sponsorDeck);
+const deckDownload = deckIsPdf && sponsorDeck!.startsWith("/");
 const label = hi ? "साथी और प्रायोजक" : "Partners & sponsors";
 const title = hi ? "किताब उत्सव के साथी और प्रायोजक" : "Kitab Utsav partners and sponsors";
 const description = hi
@@ -25,7 +28,7 @@ const description = hi
 const crumbs = [{ name: label, path: "/partners/" }];
 const groups = groupOrder.map((g) => ({ g, items: partners.filter((p) => p.group === g) })).filter((x) => x.items.length);
 const cities = [...new Map(partners.flatMap((p) => p.city.en.split(" & ").map((en, i) => [en.toLowerCase(), p.city[lang].split(hi ? " और " : " & ")[i]] as [string, string]))).entries()];
-const mail = `mailto:${org.email}?subject=${encodeURIComponent(hi ? "किताब उत्सव: साझेदारी" : "Kitab Utsav: partnership")}`;
+const mail = `mailto:${contactEmail}?subject=${encodeURIComponent(hi ? "किताब उत्सव: साझेदारी" : "Kitab Utsav: partnership")}`;
 const orgLd = {
   "@type": "ItemList",
   name: title,
@@ -40,6 +43,8 @@ const MAP_W = 1977, MAP_H = 2313;
 const at: Record<string, [number, number]> = {
   bareilly: [779, 746], bhopal: [660, 1073], jaipur: [570, 815], chandigarh: [643, 573], "new delhi": [658, 717],
   indore: [567, 1088], jalandhar: [572, 524], mumbai: [369, 1298], patna: [1109, 979], ranchi: [1114, 1140],
+  // ready for the cities being added (Gyan Parv, Kerala Hindi Prachar Sabha), from the same fit
+  prayagraj: [918, 966], thiruvananthapuram: [578, 2029],
 };
 // "Bhopal & Jaipur" belongs to both cities.
 const cityKeys = (p: (typeof partners)[number]) => p.city.en.split(" & ").map((x) => x.toLowerCase());
@@ -192,7 +197,7 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
             {items.map((p) => (
               <li class="pt-card" data-city={cityKeys(p).join(" ")} data-group={p.group} style={`--tone:var(--${tones[gi % tones.length]})`}>
                 <button type="button" class="pt-card__in" aria-label={`${p.name[lang]}, ${p.kind[lang]}, ${p.city[lang]}`}>
-                  <span class="pt-card__face pt-card__front"><img src={p.logo} alt="" loading="lazy" decoding="async" /></span>
+                  <span class="pt-card__face pt-card__front"><img src={p.logo} alt="" loading="lazy" decoding="async" /><span class="pt-card__city" aria-hidden="true">{p.city[lang]}</span></span>
                   <span class="pt-card__face pt-card__back" aria-hidden="true">
                     <b>{p.name[lang]}</b>
                     <span>{p.kind[lang]}</span>
@@ -238,7 +243,14 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
           </li>
         ))}
       </ul>
-      <p class="pt-tiers__go"><a class="btn btn--ink" href="#join">{hi ? "साझेदारी पर बात करें" : "Talk to us about partnering"} <Icon name="arrowDown" size={18} /></a></p>
+      <p class="pt-tiers__go">
+        <a class="btn btn--ink" href="#join">{hi ? "साझेदारी पर बात करें" : "Talk to us about partnering"} <Icon name="arrowDown" size={18} /></a>
+        {sponsorDeck && (
+          <a class="btn btn--line btn--line-dark" href={sponsorDeck} {...(deckDownload ? { download: "" } : { target: "_blank", rel: "noopener" })}>
+            {hi ? "प्रायोजन प्रस्तुति" : "Sponsorship presentation"}{deckIsPdf ? " (PDF)" : ""} <Icon name={deckDownload ? "download" : "ext"} size={18} />
+          </a>
+        )}
+      </p>
     </div>
   </section>
 
@@ -249,7 +261,7 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
         <h2>{hi ? "अपने शहर में किताब उत्सव के साथी बनें" : "Partner with Kitab Utsav in your city"}</h2>
         <p>{hi ? "अगला पड़ाव आपका शहर हो सकता है। इनमें से किसी भी रूप में जुड़ें:" : "Your city could be the next stop. Join in any of these ways:"}</p>
         <ul class="pt-join__ways">{ways.map((w) => <li>{w}</li>)}</ul>
-        <p class="pt-join__mail"><Icon name="mail" /> {hi ? "या सीधे लिखें:" : "Or write to"} <a href={mail}>{org.email}</a></p>
+        <p class="pt-join__mail"><Icon name="mail" /> {hi ? "या सीधे लिखें:" : "Or write to"} <a href={mail}>{contactEmail}</a></p>
       </div>
       <InviteForm lang={lang} kind="partner" id="partner-form" dark />
     </div>

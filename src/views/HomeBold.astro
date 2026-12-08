@@ -68,8 +68,12 @@ const photoStyle = (sp: { focus: string; zoom: number; shift?: string }) =>
 // Partners: two logo rows for the marquee, and the cities they come from, for the city chips.
 const logoRows = [partners.filter((_, i) => i % 2 === 0), partners.filter((_, i) => i % 2 === 1)];
 const cityKey = (en: string) => en.toLowerCase().replace(/[^a-z]+/g, "-");
-const partnerCities = [...new Map(partners.map((p) => [cityKey(p.city.en), p.city])).entries()]
-  .map(([key, name]) => ({ key, name, count: partners.filter((p) => cityKey(p.city.en) === key).length }))
+// "Bhopal & Jaipur" belongs to both cities (as on the Partners page), so it gets no chip of its own.
+const cityParts = (p: (typeof partners)[number]) =>
+  p.city.en.split(" & ").map((en, i) => ({ key: cityKey(en), name: { en, hi: p.city.hi.split(" और ")[i] ?? p.city.hi } }));
+const cityKeysOf = (p: (typeof partners)[number]) => cityParts(p).map((c) => c.key);
+const partnerCities = [...new Map(partners.flatMap((p) => cityParts(p).map((c) => [c.key, c.name] as const))).entries()]
+  .map(([key, name]) => ({ key, name, count: partners.filter((p) => cityKeysOf(p).includes(key)).length }))
   .sort((a, b) => b.count - a.count || a.name.en.localeCompare(b.name.en));
 
 // Book spines for the headline names: height, width, colours and a slight lean, varied like a real shelf.
@@ -266,7 +270,7 @@ const jsonLd = heroEv ? [heroEv] : [];
                   {p.appearances.map((a) => <li>{a.edition ? <a href={L(`/editions/${a.edition}/`)}>{a.city[lang]} {a.year}</a> : <span>{a.city[lang]} {a.year}</span>}</li>)}
                 </ul>
               )}
-              <a class="book__more" href={L(`/resources/#${p.slug}`)}>{hi ? "पूरा परिचय" : "Full profile"} →</a>
+              <a class="btn btn--red book__more" href={L(`/resources/#${p.slug}`)}>{hi ? "पूरा परिचय" : "Full profile"}<Icon name="arrowRight" size={18} /></a>
             </div>
             <button type="button" class="alb-arrow book__arrow book__arrow--prev" data-book-step="-1" aria-label={hi ? "पिछला वक्ता" : "Previous speaker"}><Icon name="arrowLeft" /></button>
             <button type="button" class="alb-arrow book__arrow book__arrow--next" data-book-step="1" aria-label={hi ? "अगला वक्ता" : "Next speaker"}><Icon name="arrowRight" /></button>
@@ -327,7 +331,7 @@ const jsonLd = heroEv ? [heroEv] : [];
         <p class="pfind__hint" data-pfind-hint>{hi ? "किसी शहर को चुनें और देखें, वहाँ किसने साथ दिया" : "Pick a city to see who stood with us there"}</p>
         <ul class="pcards" aria-live="polite">
           {partners.map((p) => (
-            <li class="pcard" data-city={cityKey(p.city.en)} hidden>
+            <li class="pcard" data-city={cityKeysOf(p).join(" ")} hidden>
               <span class="pcard__logo"><img src={p.logo} alt="" loading="lazy" decoding="async" /></span>
               <b class="pcard__name">{p.name[lang]}</b>
               <span class="pcard__kind">{p.kind[lang]}</span>

@@ -247,3 +247,24 @@
   .ff__bar.rv .ff__col { transform: scaleX(0); }
   .ff__bar.rv.is-in .ff__col { transform: scaleX(1); }
 }
+
+/* The MD's vision quote (data: src/data/vision.ts; hidden until it's added) */
+.ab-vision { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; column-gap: clamp(20px, 4vw, 48px); margin: clamp(28px, 4vw, 48px) 0; padding: clamp(24px, 4vw, 48px); border-radius: var(--r-lg); background: var(--navy); color: var(--cream); }
+/* with a photo: photo on the left across both rows, the quote and then the caption on the right */
+.ab-vision:has(.ab-vision__photo) { grid-template-columns: auto minmax(0, 1fr); }
+.ab-vision:has(.ab-vision__photo) .ab-vision__body, .ab-vision:has(.ab-vision__photo) .ab-vision__by { grid-column: 2; }
+.ab-vision__body { align-self: end; }
+.ab-vision__photo { grid-row: 1 / span 2; align-self: center; width: clamp(120px, 16vw, 200px); aspect-ratio: 1; border: 6px solid var(--yellow); border-radius: 50%; object-fit: cover; rotate: -3deg; }
+.ab-vision__kick { margin: 0 0 10px; color: var(--yellow); font: 700 .8rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.ab-vision__q { position: relative; margin: 0; padding-left: clamp(28px, 3vw, 40px); }
+.ab-vision__q::before { content: "“"; position: absolute; left: -4px; top: -.2em; color: var(--red); font: 800 clamp(4rem, 7vw, 6rem)/1 var(--display); }
+.ab-vision__q p { margin: 0; font: 700 clamp(1.2rem, 2.2vw, 1.7rem)/1.45 var(--display); }
+.ab-vision__by { display: grid; align-self: start; gap: 2px; margin-top: 18px; padding-left: clamp(28px, 3vw, 40px); }
+.ab-vision__by b { color: var(--yellow); font: 800 1.1rem/1.2 var(--display); }
+.ab-vision__by span { font-size: .92rem; opacity: .85; }
+@media (max-width: 640px) {
+  .ab-vision, .ab-vision:has(.ab-vision__photo) { grid-template-columns: minmax(0, 1fr); row-gap: 20px; justify-items: start; }
+  .ab-vision:has(.ab-vision__photo) .ab-vision__body, .ab-vision:has(.ab-vision__photo) .ab-vision__by { grid-column: 1; }
+  .ab-vision__photo { grid-row: auto; }
+  .ab-vision__by { margin-top: 0; }
+}

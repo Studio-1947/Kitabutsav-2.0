@@ -9,7 +9,7 @@ import { formatRange, formatTime, t, type Lang } from "../i18n";
 import { eventLd, mapsUrl } from "../lib/schema";
 import { stampCells } from "../lib/stamp";
 import { seatHref, registerEdition } from "../lib/seat";
-import { org, festivalSocial } from "../site.config";
+import { contactEmail, org, festivalSocial } from "../site.config";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -118,7 +118,7 @@ const tips = hi
         <div class="vs-help__btns">
           <a href={`tel:${org.phones[0].tel}`}><Icon name="phone" /><span><small>{hi ? "फ़ोन" : "Call"}</small>{org.phones[0].label}</span></a>
           <a href={`tel:${org.phones[1].tel}`}><Icon name="phone" /><span><small>{hi ? "मोबाइल" : "Mobile"}</small>{org.phones[1].label}</span></a>
-          <a href={`mailto:${org.email}?subject=${encodeURIComponent("Kitab Utsav")}`}><Icon name="mail" /><span><small>{hi ? "ईमेल" : "Email"}</small>{org.email}</span></a>
+          <a href={`mailto:${contactEmail}?subject=${encodeURIComponent("Kitab Utsav")}`}><Icon name="mail" /><span><small>{hi ? "ईमेल" : "Email"}</small>{contactEmail}</span></a>
           <a href={festivalSocial[0].url} target="_blank" rel="noopener"><Icon name="Instagram" /><span><small>Instagram</small>{festivalSocial[0].handle}</span></a>
         </div>
       </div>

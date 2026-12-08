@@ -40,7 +40,9 @@
         Array.prototype.forEach.call(form.querySelectorAll("input:not([type=hidden]), select, textarea"), function (el) {
           if (el.name === "website" || !el.value.trim()) return;
           var l = form.querySelector('label[for="' + el.id + '"]');
-          lines.push((l ? l.textContent.replace("*", "").trim() : el.name) + ": " + el.value.trim());
+          // a choice is written as the visitor saw it, in the page's language, not as its stored value
+          var v = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value;
+          lines.push((l ? l.textContent.replace("*", "").trim() : el.name) + ": " + v.trim());
         });
         location.href = "mailto:" + d.mail + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(lines.join("\n"));
         say(d.mailed, "ok");

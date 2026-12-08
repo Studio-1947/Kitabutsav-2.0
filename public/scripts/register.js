@@ -45,8 +45,10 @@
     holder.querySelector("[data-rg-holdername]").textContent = r.name + (r.people > 1 ? " + " + (r.people - 1) : "");
     pass.classList.add("is-issued");
     var p = done.querySelector("[data-rg-done-p]");
-    var text = (kind === "existing" ? p.dataset.existing : kind === "back" ? p.dataset.back : p.dataset.new).replace("{email}", r.email);
-    if (kind === "new" && r.whatsapp) text += p.dataset.wa;
+    var ds = p.dataset;
+    var text = (kind === "existing" ? ds.existing : kind === "back" ? ds.back : r.held ? ds.held : r.mailed === false ? ds.later : ds.new).replace("{email}", r.email);
+    // only when the server says the WhatsApp message went out
+    if (kind === "new" && r.whatsapp && !r.held) text += ds.wa;
     p.textContent = text;
     done.querySelector("[data-rg-done-code]").textContent = r.code;
     form.hidden = true;
@@ -59,6 +61,8 @@
   } catch (e) {}
 
   done.querySelector("[data-rg-again]").addEventListener("click", function () {
+    // a shared phone or a help desk: the next person mustn't see this pass after a reload
+    try { localStorage.removeItem(KEY); } catch (e) {}
     form.reset();
     clearGoogle();
     syncPhone();
@@ -84,7 +88,7 @@
         var l = form.querySelector('label[for="' + el.id + '"]');
         lines.push((l ? l.textContent.replace("*", "").trim() : el.name) + ": " + el.value.trim());
       });
-      if (wa.checked) lines.push("WhatsApp: yes");
+      if (wa.checked) lines.push(d.lang === "hi" ? "WhatsApp पर सूचना: हाँ" : "WhatsApp updates: yes");
       location.href = "mailto:" + d.mail + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       say(d.mailed, "ok");
       return;
@@ -96,20 +100,32 @@
     fetch(d.endpoint, { method: "POST", body: new URLSearchParams(data) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
+        if (j && j.error === "bad name") { say(d.badname, "err"); nameIn.focus(); return; }
+        // Already registered, without a Google sign-in to prove it's them: the code goes to that
+        // email address again, never to this page.
+        if (j && j.ok && j.existing && !j.code) { say((j.resent ? d.resent : d.already).replace("{email}", j.email || emailIn.value.trim()), "ok"); return; }
+        if (j && j.error === "registration closed") { say(d.closed, "err"); return; }
         if (!j || !j.ok || !j.code) throw new Error((j && j.error) || "failed");
         var r = {
           code: j.code,
           name: j.name || nameIn.value.trim(),
           email: j.email || emailIn.value.trim(),
-          people: parseInt(data.get("people"), 10) || 1,
-          whatsapp: !!data.get("whatsapp") && !!phoneIn.value.trim(),
+          people: parseInt(j.people, 10) || parseInt(data.get("people"), 10) || 1,
+          whatsapp: !!j.whatsapp,
+          mailed: j.mailed !== false,
+          held: !!j.held,
         };
         try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (err) {}
         showPass(r, j.existing ? "existing" : "new");
-        done.focus();
+        done.querySelector("[data-rg-done-t]").focus();
       })
       .catch(function () { say(d.fail, "err"); })
-      .then(function () { btn.disabled = false; btn.textContent = label; });
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+        // disabling the button dropped focus to the page; give it back while the form is still in view
+        if (!form.hidden && (document.activeElement === document.body || !document.activeElement)) btn.focus();
+      });
   });
 
   /* ---- Google sign-in ---- */
@@ -155,7 +171,7 @@
     window.google.accounts.id.initialize({ client_id: d.client, callback: onCredential, ux_mode: "popup", context: "signup" });
     window.google.accounts.id.renderButton(gBox.querySelector("[data-rg-gbtn]"), {
       type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with",
-      locale: d.lang === "hi" ? "hi" : "en", width: 280,
+      locale: d.lang === "hi" ? "hi" : "en", width: Math.max(200, Math.min(280, gBox.clientWidth || 280)),
     });
   }
   if (d.client) {

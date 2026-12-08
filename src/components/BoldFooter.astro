@@ -7,7 +7,7 @@
  */
 import Icon from "./Icon.astro";
 import { t, localePath, formatRange, type Lang } from "../i18n";
-import { org, festivalSocial } from "../site.config";
+import { contactEmail, org, festivalSocial } from "../site.config";
 import { seatHref } from "../lib/seat";
 import { nextEdition, featuredEdition } from "../data/editions";
 
@@ -61,13 +61,13 @@ const word = hi ? ["किताब", " ", "उत्सव"] : [..."KITAB UTSAV
     </nav>
     <div class="fcover__contact">
       <h3>{hi ? "राजकमल प्रकाशन" : "Rajkamal Prakashan"}</h3>
-      <p>{org.address.streetAddress}<br />{org.address.addressLocality} {org.address.postalCode}</p>
+      <p>{lang === "hi" ? org.addressHi.streetAddress : org.address.streetAddress}<br />{lang === "hi" ? org.addressHi.addressLocality : org.address.addressLocality} {org.address.postalCode}</p>
       <ul class="fcover__icons">
-        <li><a href={`mailto:${org.email}?subject=${encodeURIComponent("Kitab Utsav")}`} aria-label={`${hi ? "ईमेल" : "Email"}: ${org.email}`} title={org.email}><Icon name="mail" /></a></li>
+        <li><a href={`mailto:${contactEmail}?subject=${encodeURIComponent("Kitab Utsav")}`} aria-label={`${hi ? "ईमेल" : "Email"}: ${contactEmail}`} title={contactEmail}><Icon name="mail" /></a></li>
         <li><a href={`tel:${org.phones[0].tel}`} aria-label={`${hi ? "फ़ोन" : "Phone"}: ${org.phones[0].label}`} title={org.phones[0].label}><Icon name="phone" /></a></li>
         {festivalSocial.map((x) => <li><a href={x.url} target="_blank" rel="noopener" aria-label={`${x.name} ${x.handle}`} title={x.handle}><Icon name={x.name} /></a></li>)}
       </ul>
-      <p class="fcover__lines"><a href={`mailto:${org.email}`}>{org.email}</a><br /><a href={`tel:${org.phones[0].tel}`}>{org.phones[0].label}</a></p>
+      <p class="fcover__lines"><a href={`mailto:${contactEmail}`}>{contactEmail}</a><br /><a href={`tel:${org.phones[0].tel}`}>{org.phones[0].label}</a></p>
       <div class="fcover__pills">
         <a class="fpill" href={invite}>{hi ? "किताब उत्सव बुलाएँ" : "Invite Kitab Utsav"}</a>
         <a class="fpill" href={org.url} target="_blank" rel="noopener">{s.nav.shop} ↗</a>
