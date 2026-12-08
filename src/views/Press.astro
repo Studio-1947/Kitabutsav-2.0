@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
 import Clouds from "../components/Clouds.astro";
 import Icon from "../components/Icon.astro";
-import { coverage, pressContact } from "../data/press";
+import { coverage, pressReleases, pressContact } from "../data/press";
 import { editions, editionBySlug } from "../data/editions";
 import { festivalTotals, tagline, hashtag, allSpeakers } from "../data/speakers";
 import { partners } from "../data/partners";
@@ -100,6 +100,29 @@ const numbers = [
               );
             })}
           </ul>
+        )}
+
+        {pressReleases.length > 0 && (
+          <>
+            <h2 class="nw-head"><span>{hi ? "प्रेस विज्ञप्तियाँ" : "Press releases"}</span></h2>
+            <ul class="nw-rels">
+              {pressReleases.map((r) => {
+                const e = r.edition ? editionBySlug(r.edition) : null;
+                const pdf = /\.pdf($|\?)/i.test(r.file);
+                return (
+                  <li class="nw-rel">
+                    <span class="nw-rel__date">{formatDate(r.date, lang)}{e && ` · ${e.city[lang]} ${e.year}`}</span>
+                    <h3 class="nw-rel__h">{r.title[lang]}</h3>
+                    {r.summary && <p class="nw-rel__p">{r.summary[lang]}</p>}
+                    <a class="nw-rel__go" href={r.file} {...(pdf ? { download: "" } : { target: "_blank", rel: "noopener" })}>
+                      {pdf ? (hi ? "PDF डाउनलोड करें" : "Download PDF") : (hi ? "पूरी विज्ञप्ति" : "Read the release")}
+                      <Icon name={pdf ? "download" : "ext"} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
 
         <h2 class="nw-head"><span>{hi ? "प्रेस किट" : "Press kit"}</span></h2>

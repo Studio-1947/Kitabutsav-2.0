@@ -26,5 +26,20 @@ export const coverage: Coverage[] = [
   { outlet, edition: "bareilly-2026", headline: { hi: "किताब उत्सव फिर लौटा बरेली", en: "Kitab Utsav returns to Bareilly" } },
 ];
 
+/**
+ * Press releases issued by the festival, newest first. The section on the press page stays
+ * hidden while this list is empty. `file` is a PDF in public/press/ (e.g. "/press/bareilly-2026.pdf")
+ * or a full URL; `summary` is one or two lines.
+ */
+export interface PressRelease {
+  title: L10n;
+  date: string;
+  summary?: L10n;
+  file: string;
+  edition?: string;
+}
+
+export const pressReleases: PressRelease[] = [];
+
 /** Press desk. Uses the main Rajkamal inbox until a dedicated press address exists. */
 export const pressContact = { email: org.email };

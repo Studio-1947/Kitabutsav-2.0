@@ -13,6 +13,7 @@ import "../styles/faq.css";
 import "../styles/authors.css";
 import "../styles/edition.css";
 import "../styles/fullbleed.css";
+import "../styles/forms.css";
 import "../styles/touch.css";
 import BoldHeader from "../components/BoldHeader.astro";
 import BoldFooter from "../components/BoldFooter.astro";
@@ -159,6 +160,7 @@ const ld = { "@context": "https://schema.org", "@graph": [...graph, ...jsonLd] }
     <script is:inline src="/scripts/chrome.js" defer></script>
     <script is:inline src="/scripts/letters.js" data-target=".foot" defer></script>
     <script is:inline src="/scripts/motion.js" defer></script>
+    <script is:inline src="/scripts/forms.js" defer></script>
     {import.meta.env.PROD && (
       <script is:inline>
         /* Installable app: register the service worker (public/sw.js) once the page has loaded. */

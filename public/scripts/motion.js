@@ -27,7 +27,7 @@
     ".section-head", ".stack .ecard", ".mani__in > *", ".btotals li", ".big", ".tix__item", ".names .kick",
     ".shelf__books", ".names .marquee", ".pt-shelves.is-all .pt-card", ".fmt", ".invite", ".pfind", ".fend", ".fcover", ".ab-intro", ".ab-ch", ".ev-next", ".ev-day", ".pc-map", ".pc-side", ".pt-shelf", ".pt-join", ".nw-clip", ".nw-kit li", ".nw-glance", ".nw-desk", ".vs-tips li", ".vs-help", ".ed-lead", ".ed-side", ".ed-faces li", ".ed-route", ".ed-cards li", ".gallery__item", ".speaker",
     ".edition-card", ".prose > *", ".totals li", ".infobox", ".partner", ".press-item", ".faq-item",
-    ".year-block", ".day-panel", ".notice",
+    ".year-block", ".day-panel", ".notice", ".ab-invite__box", ".pt-why__item", ".pt-tier", ".ff__bar", ".nw-rel",
   ].join(",");
   if (!reduce) {
     // Anything already on screen when the page opens is left alone: hiding it now would make
@@ -848,8 +848,8 @@
       setTimeout(function () { w.classList.remove("hop"); }, 950);
     }, { passive: true });
 
-    // Paper planes take off before the mail app opens.
-    document.querySelectorAll(".btn--plane, .pt-join__go").forEach(function (a) {
+    // Paper planes take off before the link opens.
+    document.querySelectorAll(".btn--plane").forEach(function (a) {
       a.addEventListener("click", function (e) {
         if (reduce || a.classList.contains("fly")) return;
         e.preventDefault(); buzz();

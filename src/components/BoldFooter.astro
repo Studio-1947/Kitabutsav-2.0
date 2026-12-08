@@ -17,7 +17,7 @@ const hi = lang === "hi";
 const L = (p: string) => localePath(lang, p);
 const e = nextEdition ?? featuredEdition;
 const seat = bookSeatUrl ?? L(`/editions/${e.slug}/`);
-const invite = `mailto:${org.email}?subject=${encodeURIComponent(hi ? "हमारे शहर में किताब उत्सव" : "Kitab Utsav in our city")}`;
+const invite = `${localePath(lang, "/about/")}#invite`;
 const dated = !!(nextEdition?.start && nextEdition.end);
 const startIso = dated ? `${nextEdition!.start}T${nextEdition!.startTime ?? "11:00"}:00+05:30` : "";
 const endIso = dated ? `${nextEdition!.end}T${nextEdition!.endTime ?? "20:00"}:00+05:30` : "";

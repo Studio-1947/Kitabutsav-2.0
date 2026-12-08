@@ -68,3 +68,74 @@ export const groupOrder: PartnerGroup[] = ["government", "venue", "media", "book
 
 /** Partners based in an edition's city (city match only; see note at the top). */
 export const partnersInCity = (cityEn: string) => partners.filter((p) => p.city.en.split(" & ").includes(cityEn));
+
+/**
+ * Partners page, "why partner" section.
+ *
+ * DRAFT COPY, for the festival team to check and change: the reasons and every tier's benefits.
+ * The tier names (साथी, सहभागी, सहयोगी) are the ones the team chose; they are listed here
+ * from the largest package to the smallest, which is also an assumption to confirm.
+ * No prices are shown: the CTA asks partners to get in touch.
+ */
+export const whyPartner: { title: L10n; text: L10n }[] = [
+  {
+    title: { hi: "सीधे पाठकों तक", en: "Straight to readers" },
+    text: {
+      hi: "हर पड़ाव पर, सुबह से रात तक, शहर के पाठक, विद्यार्थी, लेखक और परिवार एक जगह जुटते हैं। आपका नाम उन्हीं के बीच होता है।",
+      en: "At every stop, from morning to night, a city's readers, students, writers and families gather in one place. Your name is right there with them.",
+    },
+  },
+  {
+    title: { hi: "भरोसेमंद नाम के साथ", en: "Beside a trusted name" },
+    text: {
+      hi: "किताब उत्सव राजकमल प्रकाशन की पहल है, जो 1947 से हिन्दी के पाठकों और लेखकों के साथ है।",
+      en: "Kitab Utsav is an initiative of Rajkamal Prakashan, which has stood with Hindi's readers and writers since 1947.",
+    },
+  },
+  {
+    title: { hi: "शहर में पहचान", en: "Seen across the city" },
+    text: {
+      hi: "मंच, बैनर, प्रचार-सामग्री, अख़बार और सोशल मीडिया: आयोजन से पहले और उसके दौरान आपका नाम शहर भर में दिखता है।",
+      en: "Stage, banners, print, newspapers and social media: your name travels across the city before and during the festival.",
+    },
+  },
+  {
+    title: { hi: "भाषा और संस्कृति से जुड़ाव", en: "Stand with language and culture" },
+    text: {
+      hi: "किताबों, पढ़ने और हिन्दी के लिए किया गया काम लोग याद रखते हैं। किताब उत्सव उस काम में साझेदारी का मौक़ा है।",
+      en: "People remember who stood up for books, reading and Hindi. Kitab Utsav is a chance to share in that work.",
+    },
+  },
+];
+
+export interface SponsorTier { key: string; name: L10n; line: L10n; gets: { hi: string[]; en: string[] } }
+
+export const sponsorTiers: SponsorTier[] = [
+  {
+    key: "saathi",
+    name: { hi: "साथी", en: "Saathi" },
+    line: { hi: "पूरे आयोजन के प्रमुख साथी", en: "Lead partner for the whole festival" },
+    gets: {
+      hi: ["आयोजन के नाम के साथ आपका नाम", "मुख्य मंच और प्रवेश द्वार पर लोगो", "एक विशेष सत्र की मेज़बानी", "सभी प्रचार-सामग्री, विज्ञापनों और वेबसाइट पर लोगो", "सोशल मीडिया पर विशेष उल्लेख", "प्रदर्शनी में अपना स्थान"],
+      en: ["Your name alongside the festival's", "Logo on the main stage and the entrance", "Host one special session", "Logo on all print, ads and the website", "Featured mentions on social media", "Your own space at the exhibition"],
+    },
+  },
+  {
+    key: "sahbhagi",
+    name: { hi: "सहभागी", en: "Sahbhagi" },
+    line: { hi: "एक दिन या सत्र-शृंखला के साझेदार", en: "Partner for a day or a series of sessions" },
+    gets: {
+      hi: ["एक दिन या सत्र-शृंखला के साथ आपका नाम", "मंच के बैकड्रॉप और बैनरों पर लोगो", "प्रचार-सामग्री और वेबसाइट पर लोगो", "सोशल मीडिया पर उल्लेख"],
+      en: ["Your name on a day or a series of sessions", "Logo on the stage backdrop and banners", "Logo on print and the website", "Mentions on social media"],
+    },
+  },
+  {
+    key: "sahyogi",
+    name: { hi: "सहयोगी", en: "Sahyogi" },
+    line: { hi: "आयोजन के सहयोगी", en: "Supporting partner" },
+    gets: {
+      hi: ["आयोजन स्थल पर साइनेज", "वेबसाइट और प्रचार-सामग्री पर लोगो", "सोशल मीडिया पर धन्यवाद"],
+      en: ["Signage at the venue", "Logo on the website and print", "A thank-you on social media"],
+    },
+  },
+];

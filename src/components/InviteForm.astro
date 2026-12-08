@@ -1,0 +1,106 @@
+---
+/**
+ * The city invite form (About page, #invite) and the partnership form (Partners page).
+ * Entries go to the Google Sheet through `formsEndpoint` (integrations/google-sheet/); while that
+ * is not set, submitting opens a filled-in email instead. public/scripts/forms.js sends it and
+ * shows the result; without JavaScript the form still posts (or, with no endpoint, mails) itself.
+ */
+import { org, formsEndpoint } from "../site.config";
+import { sponsorTiers } from "../data/partners";
+import type { Lang } from "../i18n";
+
+interface Props { lang: Lang; kind: "city" | "partner"; id: string; dark?: boolean }
+const { lang, kind, id, dark = false } = Astro.props;
+const hi = lang === "hi";
+const city = kind === "city";
+const subject = city
+  ? (hi ? "हमारे शहर में किताब उत्सव" : "Kitab Utsav in our city")
+  : (hi ? "किताब उत्सव: साझेदारी" : "Kitab Utsav: partnership");
+const f = (name: string) => `${id}-${name}`;
+const roles = hi
+  ? ["पाठक", "संस्थान या संगठन", "कॉलेज या विश्वविद्यालय", "साहित्यिक समूह", "अन्य"]
+  : ["Reader", "Institution or organisation", "College or university", "Literary group", "Other"];
+const req = hi ? "ज़रूरी" : "required";
+---
+<form
+  class:list={["kform", dark && "kform--dark"]}
+  id={id}
+  data-kform
+  method="post"
+  action={formsEndpoint ?? `mailto:${org.email}?subject=${encodeURIComponent(subject)}`}
+  enctype={formsEndpoint ? undefined : "text/plain"}
+  data-endpoint={formsEndpoint ?? ""}
+  data-mail={org.email}
+  data-subject={subject}
+  data-sending={hi ? "भेज रहे हैं…" : "Sending…"}
+  data-done={city
+    ? (hi ? "धन्यवाद! आपका संदेश हम तक पहुँच गया। हमारी टीम जल्द आपसे संपर्क करेगी।" : "Thank you! Your message has reached us. Our team will be in touch soon.")
+    : (hi ? "धन्यवाद! साझेदारी के बारे में हमारी टीम जल्द आपसे संपर्क करेगी।" : "Thank you! Our team will be in touch about the partnership soon.")}
+  data-fail={hi ? `संदेश नहीं जा सका। कृपया दोबारा कोशिश करें, या ${org.email} पर लिखें।` : `The message could not be sent. Please try again, or write to ${org.email}.`}
+  data-mailed={hi ? `आपके ईमेल ऐप में संदेश तैयार है। उसे भेज दें, हम जल्द जवाब देंगे। ईमेल ऐप नहीं खुला? ${org.email} पर लिखें।` : `Your message is ready in your email app. Send it and we'll reply soon. No email app opened? Write to ${org.email}.`}
+>
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  {/* people never see this field; bots fill it in, and those entries are dropped */}
+  <div class="kform__trap" aria-hidden="true">
+    <label for={f("website")}>Website</label>
+    <input type="text" id={f("website")} name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="kform__grid">
+    <p class="kform__field">
+      <label for={f("name")}>{hi ? "आपका नाम" : "Your name"} <abbr title={req}>*</abbr></label>
+      <input type="text" id={f("name")} name="name" autocomplete="name" required maxlength="120" />
+    </p>
+    {!city && (
+      <p class="kform__field">
+        <label for={f("organisation")}>{hi ? "संस्था या कंपनी" : "Organisation or company"} <abbr title={req}>*</abbr></label>
+        <input type="text" id={f("organisation")} name="organisation" autocomplete="organization" required maxlength="160" />
+      </p>
+    )}
+    <p class="kform__field">
+      <label for={f("contact")}>{hi ? "फ़ोन या ईमेल" : "Phone or email"} <abbr title={req}>*</abbr></label>
+      <input type="text" id={f("contact")} name="contact" autocomplete="email" required maxlength="160" />
+    </p>
+    <p class="kform__field">
+      <label for={f("city")}>{hi ? "शहर" : "City"}{city && <> <abbr title={req}>*</abbr></>}</label>
+      <input type="text" id={f("city")} name="city" autocomplete="address-level2" required={city} maxlength="80" />
+    </p>
+    {city ? (
+      <>
+        <p class="kform__field">
+          <label for={f("role")}>{hi ? "आप कौन हैं" : "You are"}</label>
+          <select id={f("role")} name="role">
+            <option value="">{hi ? "चुनें" : "Choose"}</option>
+            {roles.map((r) => <option>{r}</option>)}
+          </select>
+        </p>
+        <p class="kform__field">
+          <label for={f("organisation")}>{hi ? "संस्था (अगर हो)" : "Organisation (if any)"}</label>
+          <input type="text" id={f("organisation")} name="organisation" autocomplete="organization" maxlength="160" />
+        </p>
+      </>
+    ) : (
+      <p class="kform__field">
+        <label for={f("tier")}>{hi ? "किस रूप में जुड़ना चाहेंगे" : "How would you like to join"}</label>
+        <select id={f("tier")} name="tier">
+          <option value="">{hi ? "अभी तय नहीं" : "Not sure yet"}</option>
+          {sponsorTiers.map((t) => <option value={t.name.hi}>{t.name[lang]}</option>)}
+          <option value="आयोजन स्थल">{hi ? "आयोजन स्थल" : "Venue"}</option>
+          <option value="मीडिया साझेदार">{hi ? "मीडिया साझेदार" : "Media partner"}</option>
+        </select>
+      </p>
+    )}
+    <p class="kform__field kform__field--wide">
+      <label for={f("message")}>{city ? (hi ? "कुछ और बताना चाहें" : "Anything else") : (hi ? "संदेश" : "Message")}</label>
+      <textarea id={f("message")} name="message" rows="3" maxlength="1000"></textarea>
+    </p>
+  </div>
+
+  <div class="kform__end">
+    <button type="submit" class:list={["btn", dark ? "btn--cream" : "btn--ink"]}>{hi ? "भेजें" : "Send"}</button>
+    <p class="kform__note">{hi ? <><abbr title={req}>*</abbr> वाले खाने ज़रूरी हैं</> : <>Fields marked <abbr title={req}>*</abbr> are required</>}</p>
+  </div>
+  <p class="kform__status" role="status" aria-live="polite" data-kform-status></p>
+</form>

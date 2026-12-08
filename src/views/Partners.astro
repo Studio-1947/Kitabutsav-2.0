@@ -4,7 +4,9 @@ import Crumbs from "../components/Crumbs.astro";
 import Clouds from "../components/Clouds.astro";
 import Icon from "../components/Icon.astro";
 import Landmark from "../components/Landmark.astro";
-import { partners, groupLabel, groupOrder } from "../data/partners";
+import InviteForm from "../components/InviteForm.astro";
+import { partners, groupLabel, groupOrder, whyPartner, sponsorTiers } from "../data/partners";
+import { festivalTotals } from "../data/speakers";
 import { editions } from "../data/editions";
 import { cityPhotos } from "../data/city-photos";
 import { localePath } from "../i18n";
@@ -206,19 +208,50 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
     </div>
   </section>
 
+  <section class="section pt-why" aria-labelledby="pt-why-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{hi ? "प्रायोजन" : "Sponsorship"}</p>
+          <h2 class="h2" id="pt-why-h">{hi ? "किताब उत्सव के साथ क्यों जुड़ें" : "Why partner with Kitab Utsav"}</h2>
+          <p class="lead">{hi
+            ? `${festivalTotals.map((x) => `${x.value} ${x.label.hi}`).join(", ")}। हर पड़ाव पर पाठक, लेखक और शहर एक साथ, और उनके बीच आपका नाम।`
+            : `${festivalTotals.map((x) => `${x.value} ${x.label.en}`).join(", ")}. At every stop, readers, writers and the city come together, with your name among them.`}</p>
+        </div>
+      </div>
+      <ul class="pt-why__list">
+        {whyPartner.map((w, i) => (
+          <li class="pt-why__item">
+            <span class="pt-why__no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{w.title[lang]}</h3>
+            <p>{w.text[lang]}</p>
+          </li>
+        ))}
+      </ul>
+      <h3 class="pt-tiers__h">{hi ? "साझेदारी के तीन रूप" : "Three ways to partner"}</h3>
+      <ul class="pt-tiers">
+        {sponsorTiers.map((t, i) => (
+          <li class={`pt-tier pt-tier--${i}`}>
+            <p class="pt-tier__name"><span lang="hi">{t.name.hi}</span>{!hi && <small>{t.name.en}</small>}</p>
+            <p class="pt-tier__line">{t.line[lang]}</p>
+            <ul class="pt-tier__gets">{t.gets[lang].map((g) => <li>{g}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <p class="pt-tiers__go"><a class="btn btn--ink" href="#join">{hi ? "साझेदारी पर बात करें" : "Talk to us about partnering"} <Icon name="arrowDown" size={18} /></a></p>
+    </div>
+  </section>
+
   <div class="wrap">
-    <div class="pt-join">
+    <div class="pt-join anchor" id="join">
       <div>
         <p class="eyebrow">{hi ? "साथ आइए" : "Join us"}</p>
         <h2>{hi ? "अपने शहर में किताब उत्सव के साथी बनें" : "Partner with Kitab Utsav in your city"}</h2>
         <p>{hi ? "अगला पड़ाव आपका शहर हो सकता है। इनमें से किसी भी रूप में जुड़ें:" : "Your city could be the next stop. Join in any of these ways:"}</p>
         <ul class="pt-join__ways">{ways.map((w) => <li>{w}</li>)}</ul>
+        <p class="pt-join__mail"><Icon name="mail" /> {hi ? "या सीधे लिखें:" : "Or write to"} <a href={mail}>{org.email}</a></p>
       </div>
-      <a class="pt-join__go" href={mail}>
-        <Icon name="mail" />
-        <span>{hi ? "साझेदारी के लिए लिखें" : "Write to us"}</span>
-        <small>{org.email}</small>
-      </a>
+      <InviteForm lang={lang} kind="partner" id="partner-form" dark />
     </div>
   </div>
 </Base>

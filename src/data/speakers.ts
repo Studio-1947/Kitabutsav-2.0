@@ -34,6 +34,8 @@ export interface Speaker {
    * they are.
    */
   heroPhoto?: { src: string; face: string; phoneFace?: string };
+  /** Their books, best known first, shown in the open book on the home page bookshelf. */
+  books?: L10n[];
   /** Main edition for this listing. Derived from the latest linked appearance when omitted. */
   edition?: string;
   photo?: string;
@@ -256,9 +258,12 @@ const roster: Row[] = [
  * Short bios and festival photos for the headline names on the home page bookshelf.
  * Bios are condensed from the public record (awards, best-known works); check them with the
  * festival team before launch. Photos are festival photos they appear in.
+ * `books` (DRAFT, to check): their best-known books from the public record, in Devanagari as
+ * published. Raghubir Yadav has none listed, so his open book shows no list.
  */
-const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight" | "heroPhoto">> = {
+const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight" | "heroPhoto" | "books">> = {
   gulzar: {
+    books: [{ hi: "रावी पार", en: "Raavi Paar" }, { hi: "धुआँ", en: "Dhuan" }, { hi: "पुखराज", en: "Pukhraj" }, { hi: "त्रिवेणी", en: "Triveni" }, { hi: "दो लोग", en: "Do Log" }],
     highlight: { hi: "ज्ञानपीठ 2023 · 'जय हो' के लिए ऑस्कर और ग्रैमी", en: "Jnanpith 2023 · Oscar and Grammy for 'Jai Ho'" },
     bio: {
       hi: "हिन्दी-उर्दू के सबसे प्रिय कवियों और गीतकारों में से एक, और फ़िल्मकार। ज्ञानपीठ पुरस्कार (2023), दादासाहेब फाल्के पुरस्कार (2013), और 'जय हो' के लिए ऑस्कर व ग्रैमी से सम्मानित।",
@@ -268,6 +273,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     heroPhoto: { src: "/speakers/hero/gulzar.webp", face: "47% 45%" },
   },
   "javed-akhtar": {
+    books: [{ hi: "तरकश", en: "Tarkash" }, { hi: "लावा", en: "Lava" }],
     highlight: { hi: "'शोले', 'दीवार' · साहित्य अकादेमी 2013", en: "'Sholay', 'Deewaar' · Sahitya Akademi 2013" },
     bio: {
       hi: "कवि, गीतकार और पटकथा लेखक। सलीम ख़ान के साथ 'ज़ंजीर', 'दीवार' और 'शोले' लिखीं; कविता-संग्रह 'लावा' के लिए साहित्य अकादेमी पुरस्कार (2013)। पद्मभूषण (2007)।",
@@ -277,6 +283,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     heroPhoto: { src: "/speakers/hero/javed-akhtar.webp", face: "56% 42%" },
   },
   "geetanjali-shree": {
+    books: [{ hi: "रेत समाधि", en: "Ret Samadhi" }, { hi: "माई", en: "Mai" }, { hi: "हमारा शहर उस बरस", en: "Hamara Shahar Us Baras" }, { hi: "तिरोहित", en: "Tirohit" }, { hi: "ख़ाली जगह", en: "Khali Jagah" }],
     highlight: { hi: "'रेत समाधि' · अंतरराष्ट्रीय बुकर 2022", en: "'Tomb of Sand' · International Booker 2022" },
     bio: {
       hi: "हिन्दी उपन्यासकार और कथाकार। 'रेत समाधि' के डेज़ी रॉकवेल द्वारा किए अनुवाद 'टूम ऑफ़ सैंड' को 2022 का अंतरराष्ट्रीय बुकर पुरस्कार मिला, किसी भारतीय भाषा से अनूदित पहली किताब को। अन्य उपन्यासों में 'माई' और 'हमारा शहर उस बरस'।",
@@ -286,6 +293,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     heroPhoto: { src: "/speakers/hero/geetanjali-shree.webp", face: "49% 40%" },
   },
   "piyush-mishra": {
+    books: [{ hi: "तुम्हारी औक़ात क्या है पीयूष मिश्रा", en: "Tumhari Auqaat Kya Hai Piyush Mishra" }, { hi: "कुछ इश्क़ किया कुछ काम किया", en: "Kuch Ishq Kiya Kuch Kaam Kiya" }],
     highlight: { hi: "'गुलाल', 'गैंग्स ऑफ़ वासेपुर' · बैंड 'बल्लीमारान'", en: "'Gulaal', 'Gangs of Wasseypur' · Ballimaaraan" },
     bio: {
       hi: "अभिनेता, गीतकार, गायक और नाटककार; राष्ट्रीय नाट्य विद्यालय से प्रशिक्षित। 'गुलाल' और 'गैंग्स ऑफ़ वासेपुर' के गीतों और किरदारों के लिए, और अपने बैंड 'बल्लीमारान' के लिए जाने जाते हैं।",
@@ -305,6 +313,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     heroPhoto: { src: "/speakers/hero/raghubir-yadav.jpg", face: "50% 42%" },
   },
   "alok-dhanwa": {
+    books: [{ hi: "दुनिया रोज़ बनती है", en: "Duniya Roz Banti Hai" }],
     highlight: { hi: "'गोली दागो पोस्टर' · 'दुनिया रोज़ बनती है'", en: "'Goli Daago Poster' · 'Duniya Roz Banti Hai'" },
     bio: {
       hi: "बिहार के कवि, जिनकी लम्बी कविताएँ 'गोली दागो पोस्टर', 'जनता का आदमी' और 'भागी हुई लड़कियाँ' आधुनिक हिन्दी कविता की कसौटी बनीं। कविता-संग्रह 'दुनिया रोज़ बनती है'।",
@@ -315,6 +324,7 @@ const headliners: Record<string, Pick<Speaker, "bio" | "stagePhoto" | "highlight
     heroPhoto: { src: "/speakers/hero/alok-dhanwa.webp", face: "53% 42%", phoneFace: "46.5% 42%" },
   },
   "mridula-garg": {
+    books: [{ hi: "चितकोबरा", en: "Chittakobra" }, { hi: "कठगुलाब", en: "Kathgulab" }, { hi: "उसके हिस्से की धूप", en: "Uske Hisse ki Dhoop" }, { hi: "मिलजुल मन", en: "Miljul Man" }, { hi: "अनित्य", en: "Anitya" }],
     highlight: { hi: "'चितकोबरा', 'कठगुलाब' · साहित्य अकादेमी 2013", en: "'Chittakobra', 'Kathgulab' · Sahitya Akademi 2013" },
     bio: {
       hi: "हिन्दी उपन्यासकार, कथाकार और निबन्धकार। उपन्यासों में 'उसके हिस्से की धूप', 'चितकोबरा' और 'कठगुलाब'; 'मिलजुल मन' के लिए साहित्य अकादेमी पुरस्कार (2013)।",

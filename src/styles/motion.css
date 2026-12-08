@@ -235,6 +235,10 @@ html.lb-open { overflow: hidden; }
 .book__at { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
 .book__at a, .book__at span { display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--ink); color: var(--cream); font: 600 .85rem/1 var(--display); text-decoration: none; transition: background .35s ease-out; }
 @media (hover: hover) { .book__at a:hover { background: var(--blue); } }
+/* their books: titles on small spines in the book's own colour */
+.book__books { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.book__books li { padding: 6px 12px 6px 10px; border-left: 4px solid var(--bg); border-radius: 3px 8px 8px 3px; background: #fff; font: 600 .85rem/1.2 var(--display); }
+.book__books cite { font-style: normal; }
 .book__more { font: 700 .95rem/1 var(--display); color: var(--red); text-underline-offset: 5px; }
 
 

@@ -212,3 +212,38 @@
 @media (prefers-reduced-motion: reduce) {
   .ab-stats.totals li, .ab-collage__p, .ab-ch__img, .ab-ch__img img, .stop__card, .stop__photo img, .stop__pin { transition: none; }
 }
+
+/* "Next stop: your city": the city poll on yellow beside the invite form on navy */
+.ab-invite__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: var(--g); }
+.ab-invite__box { padding: clamp(22px, 3vw, 40px); border-radius: var(--r-lg); }
+.ab-invite__box--poll { background: var(--yellow); }
+.ab-invite__box--form { background: var(--navy); color: var(--cream); }
+.ab-invite__t { margin: 0 0 8px; color: inherit; font: 800 clamp(1.3rem, 2.2vw, 1.8rem)/1.15 var(--display); text-transform: uppercase; }
+.ab-invite__p { margin: 0 0 20px; }
+@media (max-width: 900px) { .ab-invite__grid { grid-template-columns: 1fr; } }
+
+/* Footfall graph (src/components/FootfallChart.astro): one bar per edition, oldest first */
+.ff { margin: clamp(28px, 4vw, 48px) 0 0; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-lg); background: #fff; }
+.ff__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 22px; }
+.ff__t { margin: 0; color: var(--ink); font: 800 clamp(1.2rem, 2vw, 1.6rem)/1.15 var(--display); text-transform: uppercase; }
+.ff__total { margin: 0; }
+.ff__total b { color: var(--red); font: 800 1.7rem/1 var(--display); }
+.ff__bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: clamp(6px, 1.2vw, 14px); margin: 0; padding: 0; list-style: none; }
+.ff__bar { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ff__n { font: 700 .85rem/1 var(--display); color: var(--ink); }
+.ff__col { width: 100%; max-width: 64px; height: calc(var(--v) * 180px); min-height: 4px; border-radius: var(--r-sm) var(--r-sm) 3px 3px; background: var(--red); transform-origin: 50% 100%; }
+.ff__lbl { font: 600 .82rem/1.2 var(--display); }
+.ff__lbl small { display: block; font-size: max(12px, .75rem); opacity: .7; }
+/* bars grow up from the baseline as they reveal (motion.js adds .rv, then .is-in) */
+.ff__bar.rv { opacity: 1; translate: none; }
+.ff__bar.rv .ff__col { transform: scaleY(0); }
+.ff__bar.rv.is-in .ff__col { transform: scaleY(1); transition: transform .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms); }
+@media (max-width: 640px) {
+  .ff__bars { grid-auto-flow: row; grid-auto-columns: auto; gap: 8px; }
+  .ff__bar { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; text-align: left; }
+  .ff__bar .ff__lbl { order: -1; }
+  .ff__bar .ff__n { order: 1; min-width: 4.5em; text-align: right; }
+  .ff__col { width: calc(var(--v) * 100%); max-width: none; height: 22px; border-radius: 3px var(--r-sm) var(--r-sm) 3px; transform-origin: 0 50%; }
+  .ff__bar.rv .ff__col { transform: scaleX(0); }
+  .ff__bar.rv.is-in .ff__col { transform: scaleX(1); }
+}

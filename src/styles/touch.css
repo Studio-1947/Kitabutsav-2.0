@@ -17,7 +17,7 @@
   .btn, .ed-btn, .pchip, .pt-chip, .ev-key, .au-kind, .fq-chip, .chip, .fpill, .pill,
   .ecard, .tix__card, .fmt, .book__spine, .stop__card, .album, .alb-thumb, .ev-day, .ev-next,
   .nw-clip__in, .nw-kit__item, .vs-tip, .vs-stub, .vs-help__btns a, .vs-next, .pt-card__in,
-  .pt-join__go, .au-card__btn, .au-star, .ed-face, .ed-film__ph, .ed-route__stop, .ed-card,
+  .au-card__btn, .au-star, .ed-face, .ed-film__ph, .ed-route__stop, .ed-card,
   .fend, .fcover__nav a, .fcover__icons a, .fq-more__btns a, .nw-desk__mail, .ab-collage__p,
   .ab-stats.totals li, .btotals li, .ed-stats li, .au-facts li, .alb-arrow, .lb__btn, .more {
     -webkit-tap-highlight-color: transparent;
@@ -29,7 +29,7 @@
   .alb-arrow:active, .lb__btn:active { scale: .94; transition-duration: .1s; }
   .ecard:active, .tix__card:active, .fmt:active, .stop__card:active, .album:active, .ev-day:active,
   .ev-next:active, .nw-clip__in:active, .nw-kit__item:active, .vs-tip:active, .vs-next:active,
-  .pt-join__go:active, .au-card__btn:active, .ed-face:active, .ed-film__ph:active, .ed-route__stop:active,
+  .au-card__btn:active, .ed-face:active, .ed-film__ph:active, .ed-route__stop:active,
   .ed-card:active, .fend:active, .au-star:active { scale: .97; transition-duration: .12s; }
   .fcover__nav a:active { color: var(--yellow); border-color: var(--yellow); }
   .fend:active::before { transform: scaleX(1); }
@@ -82,8 +82,8 @@
   .split .w { -webkit-tap-highlight-color: transparent; }
   /* Partner flip cards: a small corner hint says "tap" */
   .pt-card__front::after { content: "↻"; position: absolute; right: 10px; bottom: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(11, 46, 99, .08); color: var(--navy); font: 700 .8rem/1 system-ui, sans-serif; }
-  /* Paper planes fly off when tapped (motion.js adds .fly, then opens the mail) */
-  .btn--plane.fly .plane, .pt-join__go.fly svg { animation: plane-fly .55s cubic-bezier(.5, 0, .3, 1) forwards; }
+  /* Paper planes fly off when tapped (motion.js adds .fly, then opens the link) */
+  .btn--plane.fly .plane { animation: plane-fly .55s cubic-bezier(.5, 0, .3, 1) forwards; }
   /* About collage: the tapped photo comes to the front, straight */
   .ab-collage__p { transition: rotate .6s cubic-bezier(.22, 1, .36, 1), scale .6s cubic-bezier(.22, 1, .36, 1); }
   .ab-collage__p.is-front { z-index: 5; rotate: 0deg; scale: 1.05; }
@@ -96,7 +96,7 @@
   /* Text links get a 44px tap area without changing how they look. */
   .under, .link-more, .book__more, .nw-clip__ed, .ed-venue__shop, .fcover__lines a,
   .foot__bottom a, .tix__go, .ag__go, .speaker__at a, .nw-glance__eds a, .fq-bubble a, .ev-note a,
-  .pfind__hint a, .vs-pass__foot a {
+  .pfind__hint a, .vs-pass__foot a, .pt-join__mail a, .nw-rel__go {
     display: inline-flex; align-items: center; min-height: 44px;
   }
   /* Breadcrumbs stay inline; vertical padding widens the tap area without moving the line. */
