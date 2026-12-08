@@ -7,6 +7,8 @@ import { nextEdition, lastEdition } from "../data/editions";
 import { localePath } from "../i18n";
 import { formatRange, formatTime, t, type Lang } from "../i18n";
 import { eventLd, mapsUrl } from "../lib/schema";
+import { stampCells } from "../lib/stamp";
+import { seatHref, registerEdition } from "../lib/seat";
 import { org, festivalSocial } from "../site.config";
 
 interface Props { lang: Lang }
@@ -28,29 +30,19 @@ const up = ready;
 const ev = up ? eventLd(e, lang, Astro.site!, "/og/kitab-utsav.jpg") : null;
 const embed = `https://www.google.com/maps?q=${encodeURIComponent(e.mapQuery ?? e.city.en)}&output=embed`;
 
-// A decorative stamp grid for the pass (same pattern every build for the same edition).
-const stamp = (() => {
-  let h = 17; const cells: [number, number][] = [];
-  for (const ch of e.slug) h = (h * 31 + ch.charCodeAt(0)) % 99991;
-  for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
-    h = (h * 1103 + 12345) % 99991;
-    const corner = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5);
-    if (corner ? (x % 2 === 0 || y % 2 === 0) && !(x === 1 && y === 1) && !(x === 7 && y === 1) && !(x === 1 && y === 7) : h % 3 === 0) cells.push([x, y]);
-  }
-  return cells;
-})();
+const stamp = stampCells(e.slug);
 const tips = hi
   ? [
       { icon: "clock", t: "समय", d: `पाँचों दिन ${formatTime(e.startTime!, "hi")} से ${formatTime(e.endTime!, "hi")} तक खुला।` },
       { icon: "list", t: "कार्यक्रम", d: "सत्रों का दिन-वार समय कार्यक्रम पेज पर।", href: localePath("hi", "/programme/") },
       { icon: "book", t: "पुस्तक प्रदर्शनी", d: "राजकमल प्रकाशन की किताबें, पूरे दिन।" },
-      { icon: "ticket", t: "प्रवेश", d: "प्रवेश और पंजीकरण की ताज़ा जानकारी Instagram पर।", href: festivalSocial[0].url },
+      { icon: "ticket", t: "पंजीकरण", d: registerEdition ? "अपनी सीट बुक करें: पास, तारीख़ों की सूचना और याद-दिहानी ईमेल पर।" : "प्रवेश और पंजीकरण की ताज़ा जानकारी Instagram पर।", href: registerEdition ? seatHref("hi") : festivalSocial[0].url },
     ]
   : [
       { icon: "clock", t: "Hours", d: `Open all five days, ${formatTime(e.startTime!, "en")} to ${formatTime(e.endTime!, "en")}.` },
       { icon: "list", t: "Programme", d: "Day-by-day session times are on the programme page.", href: localePath("en", "/programme/") },
       { icon: "book", t: "Book exhibition", d: "Books from Rajkamal Prakashan, all day." },
-      { icon: "ticket", t: "Entry", d: "Latest on entry and registration on Instagram.", href: festivalSocial[0].url },
+      { icon: "ticket", t: "Registration", d: registerEdition ? "Book your seat: your pass, date news and reminders by email." : "Latest on entry and registration on Instagram.", href: registerEdition ? seatHref("en") : festivalSocial[0].url },
     ];
 ---
 

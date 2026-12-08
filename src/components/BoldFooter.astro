@@ -7,7 +7,8 @@
  */
 import Icon from "./Icon.astro";
 import { t, localePath, formatRange, type Lang } from "../i18n";
-import { org, festivalSocial, bookSeatUrl } from "../site.config";
+import { org, festivalSocial } from "../site.config";
+import { seatHref } from "../lib/seat";
 import { nextEdition, featuredEdition } from "../data/editions";
 
 interface Props { lang: Lang }
@@ -16,7 +17,7 @@ const s = t(lang);
 const hi = lang === "hi";
 const L = (p: string) => localePath(lang, p);
 const e = nextEdition ?? featuredEdition;
-const seat = bookSeatUrl ?? L(`/editions/${e.slug}/`);
+const seat = seatHref(lang);
 const invite = `${localePath(lang, "/about/")}#invite`;
 const dated = !!(nextEdition?.start && nextEdition.end);
 const startIso = dated ? `${nextEdition!.start}T${nextEdition!.startTime ?? "11:00"}:00+05:30` : "";

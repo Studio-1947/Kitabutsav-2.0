@@ -11,7 +11,7 @@ import Landmark from "../components/Landmark.astro";
 import Wave from "../components/Wave.astro";
 import RkpEmblem from "../components/RkpEmblem.astro";
 import { coverFor, focusOf } from "../data/gallery";
-import { bookSeatUrl } from "../site.config";
+import { seatHref } from "../lib/seat";
 import { editions, featuredEdition as fe, nextEdition, type L10n } from "../data/editions";
 import { allSpeakers, stars } from "../data/speakers";
 import FullbleedHero from "../components/FullbleedHero.astro";
@@ -30,7 +30,7 @@ const s = t(lang);
 const hi = lang === "hi";
 const L = (p: string) => localePath(lang, p);
 const up = !!nextEdition;
-const seat = bookSeatUrl ?? L(`/editions/${fe.slug}/`);
+const seat = seatHref(lang);
 const altHref = localePath(hi ? "en" : "hi", route);
 
 const byDate = [...editions].sort((a, b) => (b.start ?? `${b.year}`).localeCompare(a.start ?? `${a.year}`));

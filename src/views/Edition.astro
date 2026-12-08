@@ -11,6 +11,7 @@ import { editions, neighbours, type Edition } from "../data/editions";
 import { formatRange, formatTime, isUpcoming, localePath, t, type Lang } from "../i18n";
 import { eventLd, mapsUrl } from "../lib/schema";
 import { org, festivalSocial, bookSeatUrl } from "../site.config";
+import { seatHref, registerEdition } from "../lib/seat";
 
 interface Props { lang: Lang; e: Edition }
 const { lang, e } = Astro.props;
@@ -40,7 +41,7 @@ const photos = allPhotos.slice(0, 14);
 const label = (x: Edition) => (hi ? `${x.city.hi} ${x.year}` : `${x.city.en} ${x.year}`);
 const cover = coverFor(e.slug);
 const dated = !!(e.start && e.end);
-const seat = bookSeatUrl ?? null;
+const seat = registerEdition?.slug === e.slug ? seatHref(lang) : bookSeatUrl;
 const [lead, ...rest] = e.body[lang];
 const photoStyle = (sp: { focus: string; zoom: number; shift?: string }) =>
   `object-position:${sp.focus};transform-origin:${sp.focus};transform:${sp.shift ? `translate(${sp.shift.replace(" ", ", ")}) ` : ""}scale(${sp.zoom})`;
@@ -73,7 +74,7 @@ const endIso = dated ? `${e.end}T${e.endTime ?? "20:00"}:00+05:30` : "";
             </span>
           )}
           {up ? (
-            <a class="ed-btn ed-btn--main" href={seat ?? festivalSocial[0].url} {...(seat ? {} : { target: "_blank", rel: "noopener" })}>{seat ? s.bookSeat : (hi ? "ख़बर सबसे पहले पाएँ" : "Hear about it first")}<Icon name="arrowUpRight" /></a>
+            <a class="ed-btn ed-btn--main" href={seat ?? festivalSocial[0].url} {...(seat && !seat.startsWith("http") ? {} : { target: "_blank", rel: "noopener" })}>{seat ? s.bookSeat : (hi ? "ख़बर सबसे पहले पाएँ" : "Hear about it first")}<Icon name="arrowUpRight" /></a>
           ) : (
             photos.length > 0 && <a class="ed-btn ed-btn--main" href="#photos">{hi ? "तस्वीरें देखें" : "See the photos"}<Icon name="camera" /></a>
           )}

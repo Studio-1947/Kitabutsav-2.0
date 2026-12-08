@@ -1,0 +1,57 @@
+/*
+  Registration page (src/views/Register.astro). The pass reuses the Visit page's .vs-pass and the
+  steps its .vs-tips (visit.css); the form reuses .kform (forms.css).
+*/
+.rg-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(18px, 3vw, 36px); }
+.rg-pass { position: sticky; top: 100px; }
+.rg-code { display: grid; gap: 4px; }
+.vs-pass__foot .rg-code small { color: var(--red); font: 700 .75rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.vs-pass__foot .rg-code b { color: var(--navy); font: 800 clamp(1.2rem, 2.2vw, 1.6rem)/1.1 var(--display); letter-spacing: .04em; }
+.rg-pass:not(.is-issued) .rg-code b { color: var(--ku-muted); font-size: 1rem; letter-spacing: 0; }
+/* the pass is "stamped" when the code arrives */
+.rg-pass.is-issued .vs-pass__stamp { animation: rg-stamp .7s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes rg-stamp { 0% { transform: scale(1.6) rotate(-12deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+.rg-side { padding: clamp(22px, 3vw, 40px); border-radius: var(--r-lg); background: var(--navy); color: var(--cream); }
+.rg-form__t, .rg-done__t { margin: 0 0 4px; color: var(--cream); font: 800 clamp(1.4rem, 2.4vw, 2rem)/1.1 var(--display); text-transform: uppercase; }
+
+/* Google button, then "or fill in below" on a rule */
+.rg-google { display: grid; justify-items: center; gap: 14px; }
+.rg-google__btn { min-height: 44px; }
+.rg-google__or { position: relative; width: 100%; margin: 0; text-align: center; font-size: .9rem; }
+.rg-google__or::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid rgba(251, 240, 217, .3); }
+.rg-google__or span { position: relative; padding: 0 12px; background: var(--navy); }
+.rg-signed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .08); }
+.rg-signed svg { width: 18px; height: 18px; color: var(--yellow); }
+.rg-signed b { overflow-wrap: anywhere; }
+.rg-signed__out { margin-left: auto; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--yellow); font: 700 .9rem/1 var(--display); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.rg-form [readonly] { background: rgba(255, 255, 255, .85); }
+
+/* checkboxes: WhatsApp and consent */
+.rg-checks { display: grid; gap: 10px; }
+.rg-form .rg-check { display: grid; grid-template-columns: 22px 1fr; align-items: start; gap: 10px; min-height: 44px; cursor: pointer; font: 500 .95rem/1.45 var(--text); }
+.rg-check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--yellow); cursor: pointer; }
+.rg-check input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* after registering */
+.rg-done { display: grid; gap: 10px; }
+.rg-done:focus { outline: none; }
+.rg-done p { margin: 0; }
+.rg-done__kick { display: flex; align-items: center; gap: 8px; color: var(--yellow); font: 700 .8rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.rg-done__kick svg { width: 20px; height: 20px; }
+.rg-done .rg-done__code { display: grid; gap: 4px; margin: 8px 0; padding: 16px 20px; border: 2px dashed rgba(251, 240, 217, .5); border-radius: var(--r-md); }
+.rg-done__code small { font: 700 .75rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.rg-done__code b { color: var(--yellow); font: 800 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--display); letter-spacing: .05em; overflow-wrap: anywhere; }
+.rg-done__note { opacity: .85; }
+.rg-done__again { justify-self: start; margin-top: 8px; }
+
+.rg-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rg-none p { max-width: 60ch; }
+.rg-none__go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+@media (max-width: 900px) {
+  .rg-grid { grid-template-columns: 1fr; }
+  .rg-pass { position: static; }
+  .rg-tips { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .rg-pass.is-issued .vs-pass__stamp { animation: none; } }

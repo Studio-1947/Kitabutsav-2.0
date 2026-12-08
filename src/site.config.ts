@@ -25,10 +25,19 @@ export const org = {
 };
 
 /**
- * Where "Book my seat" goes. No ticketing/registration link has been published yet, so it points
- * at the featured edition page. Replace with the real registration URL (absolute) when it exists.
+ * Where "Book my seat" goes. While null it opens the site's own registration page (/register/)
+ * for the next edition (src/lib/seat.ts). Set an absolute URL only to send people to an outside
+ * ticketing page instead.
  */
 export const bookSeatUrl: string | null = null;
+
+/**
+ * Google sign-in on the registration page: the OAuth web client ID from Google Cloud
+ * (integrations/google-sheet/README.md, "Google sign-in"); it ends in .apps.googleusercontent.com.
+ * The same ID goes into Code.gs as GOOGLE_CLIENT_ID. While null, the page has no Google button
+ * and people type their name and email.
+ */
+export const googleClientId: string | null = null;
 
 /**
  * Where the city form, the partnership form and the city poll send their entries: the URL of the
