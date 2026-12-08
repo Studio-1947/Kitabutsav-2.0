@@ -12,6 +12,8 @@ export const org = {
     { label: "011 4263 8228", tel: "+911142638228" },
     { label: "+91 98102 81912", tel: "+919810281912" },
   ],
+  /** WhatsApp chat for visitor questions (header button): the mobile number above, digits only. */
+  whatsapp: "919810281912",
   address: {
     streetAddress: "1-B, Netaji Subhash Marg, Daryaganj",
     addressLocality: "New Delhi",
