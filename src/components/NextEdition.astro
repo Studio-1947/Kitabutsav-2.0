@@ -29,7 +29,7 @@ const p = partners[e.slug] ?? [];
     {e.venue ? <li><Icon name="pin" /><span><b>{s.venue}</b>{e.venue[lang]}</span></li> : <li><Icon name="pin" /><span><b>{s.venue}</b>{hi ? "घोषणा जल्द" : "To be announced"}</span></li>}
   </ul>
 
-  {e.start && e.end && <div class="countdown" data-countdown data-start={startIso} data-end={endIso} aria-label={hi ? "उत्सव शुरू होने में" : "Time until the festival opens"}>
+  {e.start && e.end && <div class="countdown" data-countdown data-start={startIso} data-end={endIso} aria-label={hi ? "किताब उत्सव शुरू होने में" : "Time until Kitab Utsav opens"}>
     <div><span data-unit="d">00</span><small>{s.days}</small></div>
     <div><span data-unit="h">00</span><small>{s.hours}</small></div>
     <div><span data-unit="m">00</span><small>{s.minutes}</small></div>

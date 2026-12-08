@@ -371,5 +371,5 @@ export const festivalTotals = [
   { value: "16", label: { hi: "आयोजन", en: "editions" } },
 ];
 
-export const tagline = { hi: "साथ जुड़ें, साथ पढ़ें", en: "Come together, read together" };
+export const tagline = { hi: "साथ जुड़ें साथ पढ़ें", en: "Come together, read together" };
 export const hashtag = "#साथजुड़ेंसाथपढ़ें";

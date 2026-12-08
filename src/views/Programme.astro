@@ -73,7 +73,7 @@ const month = (iso: string) => new Intl.DateTimeFormat(hi ? "hi-IN" : "en-IN", {
     <div class="wrap">
       <Crumbs lang={lang} items={crumbs} />
       <p class="eyebrow">{hi ? "आयोजन" : "Events"}</p>
-      <h1>{hi ? <>उत्सव का <em>दिन-वार</em> कार्यक्रम</> : <>The festival, <em>day by day</em></>}</h1>
+      <h1>{hi ? <>किताब उत्सव का <em>दिन-वार</em> कार्यक्रम</> : <>Kitab Utsav, <em>day by day</em></>}</h1>
       {nx && (
         <a class="ev-next" href={localePath(lang, `/editions/${nx.slug}/`)}>
           <span class="ev-next__photo" aria-hidden="true">{nxCover && <img src={nxCover.src} alt="" decoding="async" style={`object-position:${focusOf(nxCover)}`} />}</span>
@@ -107,7 +107,7 @@ const month = (iso: string) => new Intl.DateTimeFormat(hi ? "hi-IN" : "en-IN", {
           <Icon name="help" />
           <span>
             {!up
-              ? (hi ? <>यह उत्सव पूरा हो चुका है; नीचे उसका दिन-वार ढाँचा है। <a href={localePath(lang, `/editions/${e.slug}/`)}>{e.city.hi} की झलकियाँ देखें</a>।</> : <>This festival has ended; below is its day-wise outline. <a href={localePath(lang, `/editions/${e.slug}/`)}>See the {e.city.en} recap</a>.</>)
+              ? (hi ? <>यह किताब उत्सव पूरा हो चुका है; नीचे उसका दिन-वार ढाँचा है। <a href={localePath(lang, `/editions/${e.slug}/`)}>{e.city.hi} की झलकियाँ देखें</a>।</> : <>This edition has ended; below is its day-wise outline. <a href={localePath(lang, `/editions/${e.slug}/`)}>See the {e.city.en} recap</a>.</>)
               : (hi ? <>सत्रों और वक्ताओं की घोषणा जल्द होगी; ताज़ा जानकारी <a href={festivalSocial[0].url} target="_blank" rel="noopener">{festivalSocial[0].handle}</a> पर।</> : <>Sessions and speakers will be announced soon; for the latest, follow <a href={festivalSocial[0].url} target="_blank" rel="noopener">{festivalSocial[0].handle}</a>.</>)}
           </span>
         </p>

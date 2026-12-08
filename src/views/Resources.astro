@@ -10,11 +10,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const hi = lang === "hi";
-const title = hi ? "किताब उत्सव के लेखक: अब तक शामिल हुए सभी वक्ता" : "Kitab Utsav authors: everyone who has taken part so far";
+const title = hi ? "किताब उत्सव के वक्ता: अब तक शामिल हुए सभी नाम" : "Kitab Utsav speakers: everyone who has taken part so far";
 const description = hi
   ? "किताब उत्सव के अब तक के सभी संस्करणों में शामिल हुए लेखक, कवि और वक्ता एक जगह।"
   : "The writers, poets and speakers who have taken part in Kitab Utsav editions so far, in one place.";
-const crumbs = [{ name: hi ? "लेखक" : "Authors", path: "/resources/" }];
+const crumbs = [{ name: hi ? "वक्ता" : "Speakers", path: "/resources/" }];
 
 // Filter chips: one per city that has at least one documented speaker, busiest city first.
 const tagsFor = (sp: (typeof allSpeakers)[number]) => [...new Set(sp.appearances?.map((a) => a.city.en.toLowerCase()) ?? [])];
@@ -63,7 +63,7 @@ const withPhoto = allSpeakers.filter((sp) => sp.photo || sp.stagePhoto).length;
     <div class="wrap au-hero__in">
       <div>
         <Crumbs lang={lang} items={crumbs} />
-        <p class="eyebrow">{hi ? "लेखक" : "Authors"}</p>
+        <p class="eyebrow">{hi ? "वक्ता" : "Speakers"}</p>
         <h1>{hi ? <>मंच पर अब तक <em>कौन आया</em></> : <>Who has taken <em>the stage</em></>}</h1>
         <p class="lead">
           {hi

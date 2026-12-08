@@ -2,7 +2,7 @@
   "id": "/",
   "name": "किताब उत्सव | Kitab Utsav",
   "short_name": "किताब उत्सव",
-  "description": "राजकमल प्रकाशन समूह का घूमता पुस्तक और साहित्य उत्सव। Rajkamal Prakashan Samuh's travelling Hindi book festival.",
+  "description": "किताब उत्सव: राजकमल प्रकाशन की एक पहल, शहर-शहर किताबों और लेखकों का संवाद। Kitab Utsav, Rajkamal Prakashan's travelling Hindi book festival.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

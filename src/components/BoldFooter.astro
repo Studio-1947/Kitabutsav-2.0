@@ -25,7 +25,7 @@ const endIso = dated ? `${nextEdition!.end}T${nextEdition!.endTime ?? "20:00"}:0
 const links = [
   { href: L("/about/"), label: hi ? "परिचय" : "About" },
   { href: L("/programme/"), label: s.nav.programme },
-  { href: L("/resources/"), label: hi ? "लेखक" : "Authors" },
+  { href: L("/resources/"), label: hi ? "वक्ता" : "Speakers" },
   { href: L("/partners/"), label: s.nav.partners },
   { href: L("/press/"), label: hi ? "मीडिया" : "Press" },
   { href: L("/visit/"), label: s.nav.visit },
@@ -43,7 +43,7 @@ const word = hi ? ["किताब", " ", "उत्सव"] : [..."KITAB UTSAV
     </span>
     <span class="fend__cta">{s.bookSeat}</span>
     {dated ? (
-      <span class="fend__count" data-countdown data-start={startIso} data-end={endIso} aria-label={hi ? "उत्सव शुरू होने में" : "Time until the festival opens"}>
+      <span class="fend__count" data-countdown data-start={startIso} data-end={endIso} aria-label={hi ? "किताब उत्सव शुरू होने में" : "Time until Kitab Utsav opens"}>
         <span><b data-unit="d">00</b><small>{s.days}</small></span>
         <span><b data-unit="h">00</b><small>{s.hours}</small></span>
         <span><b data-unit="m">00</b><small>{s.minutes}</small></span>
@@ -59,7 +59,7 @@ const word = hi ? ["किताब", " ", "उत्सव"] : [..."KITAB UTSAV
       {links.map((l) => <a href={l.href}><span>{l.label}</span><Icon name="arrowRight" /></a>)}
     </nav>
     <div class="fcover__contact">
-      <h3>{hi ? "राजकमल प्रकाशन समूह" : "Rajkamal Prakashan Samuh"}</h3>
+      <h3>{hi ? "राजकमल प्रकाशन" : "Rajkamal Prakashan"}</h3>
       <p>{org.address.streetAddress}<br />{org.address.addressLocality} {org.address.postalCode}</p>
       <ul class="fcover__icons">
         <li><a href={`mailto:${org.email}?subject=${encodeURIComponent("Kitab Utsav")}`} aria-label={`${hi ? "ईमेल" : "Email"}: ${org.email}`} title={org.email}><Icon name="mail" /></a></li>

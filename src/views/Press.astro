@@ -8,7 +8,7 @@ import { editions, editionBySlug } from "../data/editions";
 import { festivalTotals, tagline, hashtag, allSpeakers } from "../data/speakers";
 import { partners } from "../data/partners";
 import { coverFor } from "../data/gallery";
-import { formatDate, formatRange, localePath, t, type Lang } from "../i18n";
+import { formatDate, localePath, t, type Lang } from "../i18n";
 import { org } from "../site.config";
 
 interface Props { lang: Lang }
@@ -21,19 +21,18 @@ const description = hi
   : "Press coverage of Kitab Utsav, a fact sheet, logos and media contacts.";
 const crumbs = [{ name: hi ? "मीडिया" : "Press", path: "/press/" }];
 const dated = editions.filter((e) => e.start);
-const first = dated[dated.length - 1];
 const facts = hi
   ? [
       ["नाम", "किताब उत्सव (Kitab Utsav)"],
-      ["आयोजक", "राजकमल प्रकाशन समूह: राजकमल, राधाकृष्ण, लोकभारती, राजकमल उर्दू"],
-      ["स्वरूप", "घूमता हुआ हिन्दी पुस्तक उत्सव; हर पड़ाव आम तौर पर पाँच दिन"],
+      ["आयोजक", "राजकमल प्रकाशन प्रा. लि."],
+      ["स्वरूप", "शहर-शहर घूमता हिन्दी किताबों का आयोजन; हर पड़ाव आम तौर पर पाँच दिन"],
       ["शुरुआत", "भोपाल, राजकमल प्रकाशन के 75वें वर्ष में"],
       ["अब तक", festivalTotals.map((x) => `${x.value} ${x.label.hi}`).join(" · ")],
       ["नारा", `${tagline.hi} ${hashtag}`],
     ]
   : [
       ["Name", "Kitab Utsav (किताब उत्सव)"],
-      ["Organiser", "Rajkamal Prakashan Samuh: Rajkamal, Radhakrishna, Lokbharti, Rajkamal Urdu"],
+      ["Organiser", "Rajkamal Prakashan Pvt. Ltd."],
       ["Format", "Travelling Hindi book festival; each stop usually runs five days"],
       ["Began", "Bhopal, in Rajkamal Prakashan's 75th year"],
       ["So far", festivalTotals.map((x) => `${x.value} ${x.label.en}`).join(" · ")],
@@ -125,7 +124,6 @@ const numbers = [
             <dt>{hi ? "संस्करण" : "Editions"}</dt>
             <dd class="nw-glance__eds">{dated.map((e) => <a href={localePath(lang, `/editions/${e.slug}/`)}>{e.city[lang]} {e.year}</a>)}</dd>
           </dl>
-          <p class="nw-glance__note">{hi ? `सबसे पुराना दर्ज संस्करण: ${first.city.hi}, ${formatRange(first, "hi")}।` : `Earliest edition on record here: ${first.city.en}, ${formatRange(first, "en")}.`}</p>
         </section>
         <section class="nw-desk" aria-labelledby="desk-h">
           <h2 id="desk-h"><Icon name="news" />{hi ? "प्रेस डेस्क" : "Press desk"}</h2>

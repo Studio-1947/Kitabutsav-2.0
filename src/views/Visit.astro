@@ -43,13 +43,13 @@ const tips = hi
   ? [
       { icon: "clock", t: "समय", d: `पाँचों दिन ${formatTime(e.startTime!, "hi")} से ${formatTime(e.endTime!, "hi")} तक खुला।` },
       { icon: "list", t: "कार्यक्रम", d: "सत्रों का दिन-वार समय कार्यक्रम पेज पर।", href: localePath("hi", "/programme/") },
-      { icon: "book", t: "पुस्तक प्रदर्शनी", d: "राजकमल समूह की किताबें, पूरे दिन।" },
+      { icon: "book", t: "पुस्तक प्रदर्शनी", d: "राजकमल प्रकाशन की किताबें, पूरे दिन।" },
       { icon: "ticket", t: "प्रवेश", d: "प्रवेश और पंजीकरण की ताज़ा जानकारी Instagram पर।", href: festivalSocial[0].url },
     ]
   : [
       { icon: "clock", t: "Hours", d: `Open all five days, ${formatTime(e.startTime!, "en")} to ${formatTime(e.endTime!, "en")}.` },
       { icon: "list", t: "Programme", d: "Day-by-day session times are on the programme page.", href: localePath("en", "/programme/") },
-      { icon: "book", t: "Book exhibition", d: "Books from the Rajkamal group, all day." },
+      { icon: "book", t: "Book exhibition", d: "Books from Rajkamal Prakashan, all day." },
       { icon: "ticket", t: "Entry", d: "Latest on entry and registration on Instagram.", href: festivalSocial[0].url },
     ];
 ---
@@ -60,7 +60,7 @@ const tips = hi
     <div class="wrap">
       <Crumbs lang={lang} items={crumbs} />
       <p class="eyebrow">{s.nav.visit}</p>
-      <h1>{hi ? <>उत्सव तक <em>कैसे पहुँचें</em></> : <>Plan your <em>visit</em></>}</h1>
+      <h1>{hi ? <>किताब उत्सव तक <em>कैसे पहुँचें</em></> : <>Plan your <em>visit</em></>}</h1>
       {!up && n && (
         <a class="vs-next" href={localePath(lang, `/editions/${n.slug}/`)}>
           <i aria-hidden="true"></i>

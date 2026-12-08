@@ -449,7 +449,7 @@ html[data-theme="dark"] body { background: var(--ku-bg); }
 .cta-band { margin-top: clamp(76px, 10vw, 140px); padding: clamp(34px, 5vw, 64px); border-radius: 22px; background: var(--ku-blue); box-shadow: none; }
 
 .page-hero { margin: 18px clamp(12px,2vw,28px) 0; padding: clamp(48px, 7vw, 92px) 0 clamp(36px, 5vw, 64px); overflow: hidden; border-radius: 24px; background: var(--ku-paper); border: 1px solid var(--ku-border); }
-.page-hero::after { content: "उत्सव"; position: absolute; right: 3%; bottom: -0.3em; color: rgba(23,63,134,.045); font: 800 clamp(6rem,18vw,16rem)/1 var(--ku-display); pointer-events: none; }
+.page-hero::after { content: "किताब उत्सव"; white-space: nowrap; position: absolute; right: 3%; bottom: -0.3em; color: rgba(23,63,134,.045); font: 800 clamp(6rem,18vw,16rem)/1 var(--ku-display); pointer-events: none; }
 .page-hero h1 { max-width: 15ch; font-size: clamp(3rem, 7vw, 6.4rem); line-height: .98; letter-spacing: -.05em; }
 .lang-hi .page-hero h1 { line-height: 1.1; letter-spacing: -.025em; }
 .detail-grid { gap: clamp(36px, 6vw, 80px); }
