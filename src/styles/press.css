@@ -99,3 +99,12 @@
 @media (prefers-reduced-motion: reduce) {
   .nw-clip__in, .nw-kit__item, .nw-desk__mail, .nw-clip__img img { transition: none; }
 }
+
+/* Press releases (data: pressReleases; hidden while the list is empty) */
+.nw-rels { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.nw-rel { display: grid; gap: 6px; padding: 20px 22px; border-left: 5px solid var(--red); border-radius: 4px var(--r-md) var(--r-md) 4px; background: #fff; }
+.nw-rel__date { font: 600 .82rem/1.2 var(--display); letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.nw-rel__h { margin: 0; color: var(--navy); font: 800 1.25rem/1.25 var(--display); }
+.nw-rel__p { margin: 0; }
+.nw-rel__go { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 4px; color: var(--red); font: 700 .95rem/1 var(--display); text-underline-offset: 5px; }
+.nw-rel__go svg { width: 18px; height: 18px; }

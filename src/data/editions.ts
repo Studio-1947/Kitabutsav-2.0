@@ -40,6 +40,12 @@ export interface Edition {
   body: { hi: string[]; en: string[] };
   /** Verified numbers only. */
   stats?: { value: string; label: L10n }[];
+  /**
+   * Visitors over the whole edition, as the festival team counts them (their working figure is
+   * five times the number of bills at the book stalls). The footfall graph on the About page
+   * appears once two or more editions have it.
+   */
+  footfall?: number;
   /** Verified names / moments only. */
   highlights?: { hi: string[]; en: string[] };
   /** Fallback for the home hero when no edition is upcoming. Upcoming editions take over automatically. */

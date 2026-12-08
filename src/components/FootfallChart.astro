@@ -1,0 +1,37 @@
+---
+/**
+ * "How many people have joined": visitors per edition, oldest first, with the running total.
+ * Reads `footfall` from src/data/editions.ts and renders nothing until two or more editions have
+ * it, so no made-up figures ever show. The bars grow in when scrolled into view (motion.js
+ * reveal); with reduced motion they are simply there.
+ */
+import { editions } from "../data/editions";
+import type { Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === "hi";
+const rows = editions
+  .filter((e): e is typeof e & { footfall: number } => typeof e.footfall === "number" && e.footfall > 0)
+  .sort((a, b) => (a.start ?? `${a.year}`).localeCompare(b.start ?? `${b.year}`));
+const max = Math.max(1, ...rows.map((e) => e.footfall));
+const total = rows.reduce((s, e) => s + e.footfall, 0);
+const nf = new Intl.NumberFormat(hi ? "hi-IN" : "en-IN");
+---
+{rows.length >= 2 && (
+  <figure class="ff" aria-labelledby="ff-h">
+    <figcaption class="ff__head">
+      <h3 class="ff__t" id="ff-h">{hi ? "अब तक कितने लोग जुड़े" : "How many people have joined"}</h3>
+      <p class="ff__total"><b>{nf.format(total)}</b>{hi ? ` लोग, ${rows.length} आयोजनों में` : ` people across ${rows.length} editions`}</p>
+    </figcaption>
+    <ol class="ff__bars">
+      {rows.map((e) => (
+        <li class="ff__bar" style={`--v:${(e.footfall / max).toFixed(3)}`}>
+          <span class="ff__n">{nf.format(e.footfall)}</span>
+          <span class="ff__col" aria-hidden="true"></span>
+          <span class="ff__lbl">{e.city[lang]} <small>{e.year}</small></span>
+        </li>
+      ))}
+    </ol>
+  </figure>
+)}

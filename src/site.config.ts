@@ -30,6 +30,14 @@ export const org = {
  */
 export const bookSeatUrl: string | null = null;
 
+/**
+ * Where the city form, the partnership form and the city poll send their entries: the URL of the
+ * Google Apps Script web app in integrations/google-sheet/ (ends in /exec), which writes each entry
+ * into the team's Google Sheet. While null, the forms open a filled-in email to `org.email`
+ * instead, and the poll records nothing (it says voting opens soon). Set it before launch.
+ */
+export const formsEndpoint: string | null = null;
+
 /** Kitab Utsav's own channels. */
 export const festivalSocial = [
   { name: "Instagram", handle: "@kitab.utsav", url: "https://www.instagram.com/kitab.utsav/" },

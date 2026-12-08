@@ -1,0 +1,69 @@
+/*
+  Forms: the city invite and partnership forms (src/components/InviteForm.astro) and the city
+  poll (src/components/CityPoll.astro). Behaviour: public/scripts/forms.js.
+*/
+
+/* ── forms ── */
+.kform { display: grid; gap: 18px; }
+/* the bot trap: off screen, never focused */
+.kform__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.kform__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.kform__field { display: grid; gap: 6px; margin: 0; }
+.kform__field--wide { grid-column: 1 / -1; }
+.kform label { font: 600 .92rem/1.25 var(--display); }
+.kform abbr { color: var(--red); text-decoration: none; }
+.kform input, .kform select, .kform textarea {
+  width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid rgba(11, 46, 99, .18); border-radius: var(--r-sm);
+  background: #fff; color: var(--ink); font: 500 1rem/1.3 var(--text);
+  transition: border-color .25s ease;
+}
+.kform textarea { min-height: 104px; resize: vertical; }
+.kform select {
+  appearance: none; padding-right: 44px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2e63' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 16px;
+}
+.kform :is(input, select, textarea):focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.kform :is(input, select, textarea):user-invalid { border-color: var(--red); }
+.kform__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.kform__note { margin: 0; font-size: .85rem; opacity: .8; }
+.kform__status, .kpoll__status { margin: 0; padding: 12px 16px; border-radius: var(--r-sm); font-weight: 600; }
+/* empty regions stay rendered (only their look goes), so screen readers announce what is written into them */
+.kform__status:empty, .kpoll__status:empty { padding: 0; background: none; }
+.kform__status.is-ok, .kpoll__status.is-ok { background: #e2f3e6; color: #14532a; }
+.kform__status.is-err, .kpoll__status.is-err { background: #fde4e4; color: #8f1015; }
+/* on navy: cream labels, yellow marks and focus ring */
+.kform--dark label, .kform--dark .kform__note { color: var(--cream); }
+.kform--dark abbr { color: var(--yellow); }
+.kform--dark :is(input, select, textarea) { border-color: transparent; }
+.kform--dark :is(input, select, textarea):focus-visible { outline-color: var(--yellow); border-color: transparent; }
+.kform--dark :is(input, select, textarea):user-invalid { border-color: var(--red); }
+@media (max-width: 640px) { .kform__grid { grid-template-columns: 1fr; } }
+
+/* ── city poll ── */
+.kpoll__set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.kpoll__opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kpoll__opt {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 16px;
+  overflow: hidden; border: 2px solid transparent; border-radius: 999px; background: #fff; color: var(--ink);
+  font: 600 1rem/1.2 var(--display); cursor: pointer; transition: border-color .25s ease;
+}
+.kpoll__opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--red); cursor: inherit; }
+.kpoll__opt:has(input:checked) { border-color: var(--red); }
+.kpoll__opt:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (hover: hover) { .kpoll:not(.is-voted) .kpoll__opt:hover { border-color: var(--ink); } }
+/* results: each option fills to its share of the leading city's votes */
+.kpoll__bar { position: absolute; inset: 0; z-index: -1; background: var(--sky); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s cubic-bezier(.22, 1, .36, 1); }
+.has-counts .kpoll__bar { transform: scaleX(var(--v, 0)); }
+.kpoll__n { margin-left: auto; font: 600 .85rem/1 var(--text); white-space: nowrap; }
+.kpoll__n:empty { display: none; }
+.is-voted .kpoll__opt { cursor: default; }
+.kpoll__otherrow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kpoll__other { min-width: 0; min-height: 50px; padding: 10px 18px; border: 2px solid transparent; border-radius: 999px; background: #fff; color: var(--ink); font: 500 1rem/1.2 var(--text); }
+.kpoll__other:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.kpoll__other:disabled { opacity: .6; }
+/* the poll sits on yellow, where the site's yellow focus ring would vanish */
+.kpoll .btn:focus-visible { outline-color: var(--navy); }
+.kpoll__end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 18px; }
+@media (max-width: 520px) { .kpoll__otherrow { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .kpoll__opts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .kpoll__bar, .kpoll__opt, .kform input, .kform select, .kform textarea { transition: none; } }

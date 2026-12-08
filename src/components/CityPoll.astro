@@ -1,0 +1,60 @@
+---
+/**
+ * "Which city next?" poll (About page, #invite). One vote per browser; after voting, the bars
+ * show the counts from the Google Sheet (integrations/google-sheet/). Until `formsEndpoint` is set,
+ * a vote is not recorded: the visitor is told so and pointed to the email address. public/scripts/forms.js
+ * runs it. Cities: src/data/poll.ts.
+ */
+import { formsEndpoint, org } from "../site.config";
+import { pollCities } from "../data/poll";
+import type { Lang } from "../i18n";
+
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const hi = lang === "hi";
+---
+<form
+  class="kpoll"
+  id={id}
+  data-kpoll
+  data-endpoint={formsEndpoint ?? ""}
+  data-lang={lang}
+  data-thanks={hi ? "धन्यवाद! आपका वोट दर्ज हो गया।" : "Thank you! Your vote is in."}
+  data-voted={hi ? "आप वोट दे चुके हैं। अब तक के नतीजे:" : "You have voted. Results so far:"}
+  data-fail={hi ? "वोट दर्ज नहीं हो सका। कृपया दोबारा कोशिश करें।" : "Your vote could not be recorded. Please try again."}
+  data-pick={hi ? "पहले कोई शहर चुनें।" : "Choose a city first."}
+  data-other-need={hi ? "अपने शहर का नाम लिखें।" : "Type your city's name."}
+  data-votes={hi ? "वोट" : "votes"}
+  data-vote1={hi ? "वोट" : "vote"}
+  data-soon={hi ? `धन्यवाद! वोटिंग जल्द शुरू होगी। तब तक अपने शहर के बारे में ${org.email} पर लिखें।` : `Thank you! Voting opens soon. Until then, write to ${org.email} about your city.`}
+>
+  <fieldset class="kpoll__set">
+    <legend class="sr">{hi ? "किताब उत्सव किस शहर में हो?" : "Which city should Kitab Utsav visit?"}</legend>
+    <ul class="kpoll__opts">
+      {pollCities.map((c) => (
+        <li>
+          <label class="kpoll__opt">
+            <input type="radio" name="city" value={c.key} />
+            <span class="kpoll__bar" aria-hidden="true"></span>
+            <span class="kpoll__name">{c.name[lang]}</span>
+            <span class="kpoll__n" data-n={c.key}></span>
+          </label>
+        </li>
+      ))}
+      <li class="kpoll__otherrow">
+        <label class="kpoll__opt">
+          <input type="radio" name="city" value="other" />
+          <span class="kpoll__bar" aria-hidden="true"></span>
+          <span class="kpoll__name">{hi ? "कोई और शहर" : "Another city"}</span>
+          <span class="kpoll__n" data-n="other"></span>
+        </label>
+        <label class="sr" for={`${id}-other`}>{hi ? "शहर का नाम" : "City name"}</label>
+        <input class="kpoll__other" type="text" id={`${id}-other`} name="other" maxlength="60" autocomplete="address-level2" placeholder={hi ? "शहर का नाम लिखें" : "Type the city"} />
+      </li>
+    </ul>
+  </fieldset>
+  <div class="kpoll__end">
+    <button type="submit" class="btn btn--ink">{hi ? "वोट दें" : "Vote"}</button>
+    <p class="kpoll__status" role="status" aria-live="polite" data-kpoll-status></p>
+  </div>
+</form>

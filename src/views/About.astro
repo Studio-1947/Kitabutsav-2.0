@@ -8,6 +8,9 @@ import Crumbs from "../components/Crumbs.astro";
 import Clouds from "../components/Clouds.astro";
 import Landmark from "../components/Landmark.astro";
 import Icon from "../components/Icon.astro";
+import CityPoll from "../components/CityPoll.astro";
+import InviteForm from "../components/InviteForm.astro";
+import FootfallChart from "../components/FootfallChart.astro";
 import { editions, nextEdition, startKey } from "../data/editions";
 import { galleryFor, coverFor, focusOf } from "../data/gallery";
 import { festivalTotals } from "../data/speakers";
@@ -40,6 +43,7 @@ const itemList = {
 const sections = [
   { id: "story", label: hi ? "परिचय" : "The story" },
   { id: "editions", label: hi ? "संस्करण" : "Editions" },
+  { id: "invite", label: hi ? "आपका शहर" : "Your city" },
   { id: "gallery", label: hi ? "गैलरी" : "Gallery" },
 ];
 
@@ -107,6 +111,7 @@ const happens = hi
           <li><b data-count>11</b><span>{hi ? "शहर" : "cities"}</span></li>
           <li><b data-count>7</b><span>{hi ? "राज्य" : "states"}</span></li>
         </ul>
+        <FootfallChart lang={lang} />
       </div>
       <div class="ab-chapters">
         <article class="ab-ch">
@@ -138,7 +143,7 @@ const happens = hi
               : "Founded in 1947, one of the leading Hindi publishing houses. Radhakrishna Prakashan, Lokbharti Prakashan and Rajkamal Urdu belong to the same house, with its head office in Daryaganj, New Delhi, and branches in Patna, Prayagraj and Mumbai."}</p>
             <div class="ab-ch__links">
               <a class="btn btn--ink btn--sm" href={org.url} target="_blank" rel="noopener">{s.nav.shop} <Icon name="arrowUpRight" size={16} /></a>
-              <a class="btn btn--line btn--line-dark btn--sm" href={`mailto:${org.email}?subject=${encodeURIComponent(hi ? "हमारे शहर में किताब उत्सव" : "Kitab Utsav in our city")}`}>{hi ? "अपने शहर बुलाएँ" : "Bring it to your city"}</a>
+              <a class="btn btn--line btn--line-dark btn--sm" href="#invite">{hi ? "अपने शहर बुलाएँ" : "Bring it to your city"}</a>
             </div>
           </div>
         </article>
@@ -179,17 +184,41 @@ const happens = hi
             );
           })}
           <li class="stop stop--invite" style={stopStyle(route.length)}>
-            <a class="stop__card" href={`mailto:${org.email}?subject=${encodeURIComponent(hi ? "हमारे शहर में किताब उत्सव" : "Kitab Utsav in our city")}`}>
+            <a class="stop__card" href="#invite">
               <span class="stop__pin" aria-hidden="true">?</span>
               <span class="stop__body">
                 <span class="stop__year">{hi ? "अगला पड़ाव" : "Next stop"}</span>
                 <b class="stop__city">{hi ? "आपका शहर?" : "Your city?"}</b>
                 <span class="stop__when">{hi ? "हम संस्थानों, कॉलेजों और साहित्यिक समूहों के साथ मिलकर किताब उत्सव को उनके शहर तक ले जाते हैं।" : "We work with institutions, colleges and literary groups to bring Kitab Utsav to their city."}</span>
-                <span class="btn btn--ink btn--sm stop__go">{hi ? "हमें लिखें" : "Write to us"} <Icon name="arrowUpRight" size={16} /></span>
+                <span class="btn btn--ink btn--sm stop__go">{hi ? "हमें बताएँ" : "Tell us"} <Icon name="arrowDown" size={16} /></span>
               </span>
             </a>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section anchor ab-invite" id="invite" aria-labelledby="invite-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{hi ? "आपका शहर" : "Your city"}</p>
+          <h2 class="h2" id="invite-h">{hi ? "अगला पड़ाव: आपका शहर" : "Next stop: your city"}</h2>
+          <p class="lead">{hi ? "हम संस्थानों, कॉलेजों, साहित्यिक समूहों और पाठकों के साथ मिलकर किताब उत्सव को नए शहरों तक ले जाते हैं। बताइए, अगला किताब उत्सव कहाँ हो।" : "We work with institutions, colleges, literary groups and readers to take Kitab Utsav to new cities. Tell us where it should go next."}</p>
+        </div>
+      </div>
+      <div class="ab-invite__grid">
+        <div class="ab-invite__box ab-invite__box--poll">
+          <h3 class="ab-invite__t">{hi ? "आप किस शहर में किताब उत्सव चाहते हैं?" : "Where do you want Kitab Utsav next?"}</h3>
+          <p class="ab-invite__p">{hi ? "एक शहर चुनें और वोट दें। आपका शहर सूची में नहीं है? उसका नाम लिखें।" : "Pick a city and vote. Your city isn't listed? Type its name."}</p>
+          <CityPoll lang={lang} id="city-poll" />
+        </div>
+        <div class="ab-invite__box ab-invite__box--form">
+          <h3 class="ab-invite__t">{hi ? "किताब उत्सव को अपने शहर बुलाएँ" : "Bring Kitab Utsav to your city"}</h3>
+          <p class="ab-invite__p">{hi ? "अपने शहर में आयोजन के लिए साथ आना चाहते हैं? हमें बताएँ, हमारी टीम आपसे संपर्क करेगी।" : "Want to help bring it to your city? Tell us, and our team will get in touch."}</p>
+          <InviteForm lang={lang} kind="city" id="city-form" dark />
+        </div>
       </div>
     </div>
   </section>

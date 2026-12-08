@@ -11,7 +11,7 @@ import Landmark from "../components/Landmark.astro";
 import Wave from "../components/Wave.astro";
 import RkpEmblem from "../components/RkpEmblem.astro";
 import { coverFor, focusOf } from "../data/gallery";
-import { bookSeatUrl, org } from "../site.config";
+import { bookSeatUrl } from "../site.config";
 import { editions, featuredEdition as fe, nextEdition, type L10n } from "../data/editions";
 import { allSpeakers, stars } from "../data/speakers";
 import FullbleedHero from "../components/FullbleedHero.astro";
@@ -258,6 +258,8 @@ const jsonLd = heroEv ? [heroEv] : [];
             </div>
             <div class="book__page book__page--r">
               {p.bio && <p class="book__bio">{p.bio[lang]}</p>}
+              {p.books && <p class="book__kick">{hi ? "किताबें" : "Books"}</p>}
+              {p.books && <ul class="book__books">{p.books.map((b) => <li><cite lang={hi ? "hi" : "en"}>{b[lang]}</cite></li>)}</ul>}
               {p.appearances && <p class="book__kick">{hi ? "किताब उत्सव में" : "At Kitab Utsav"}</p>}
               {p.appearances && (
                 <ul class="book__at">
@@ -298,11 +300,11 @@ const jsonLd = heroEv ? [heroEv] : [];
       <div class="invite">
         <div>
           <h3 class="invite__t">{hi ? "किताब उत्सव को अपने शहर बुलाएँ" : "Bring Kitab Utsav to your city"}</h3>
-          <p>{hi ? "हम संस्थानों, कॉलेजों और साहित्यिक समूहों के साथ मिलकर किताब उत्सव को नए शहरों तक ले जाते हैं। हमें लिखें, अगला पड़ाव आपका शहर हो सकता है।" : "We work with institutions, colleges and literary groups to take Kitab Utsav to new cities. Write to us; your city could be the next stop."}</p>
+          <p>{hi ? "हम संस्थानों, कॉलेजों और साहित्यिक समूहों के साथ मिलकर किताब उत्सव को नए शहरों तक ले जाते हैं। अपने शहर के लिए वोट दें या हमें लिखें, अगला पड़ाव आपका शहर हो सकता है।" : "We work with institutions, colleges and literary groups to take Kitab Utsav to new cities. Vote for your city or write to us; it could be the next stop."}</p>
         </div>
-        <a class="btn btn--ink btn--plane" href={`mailto:${org.email}?subject=${encodeURIComponent("Kitab Utsav in our city")}`}>
+        <a class="btn btn--ink btn--plane" href={L("/about/#invite")}>
           <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 21.5 3 17 21l-5.5-6.2L2 11.5Z" /><path d="M21.5 3 11.5 14.8V20l2.8-3" /></svg>
-          {hi ? "हमें लिखें" : "Write to us"}
+          {hi ? "हमें बताएँ" : "Tell us"}
         </a>
       </div>
     </section>
