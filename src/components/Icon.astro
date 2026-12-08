@@ -6,6 +6,7 @@ const { name, size, class: cls } = Astro.props;
 const stroke = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
 const icons: Record<string, string> = {
   YouTube: `<svg viewBox="0 0 24 24" ${stroke}><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>`,
+  WhatsApp: `<svg viewBox="0 0 24 24" ${stroke}><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3.5 20.5l1.4-4.1a8.6 8.6 0 1 1 15.6-4.8Z"/><path d="M9.1 8.2c.3-.4.6-.4.9-.4h.4c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6a.4.4 0 0 0 0 .5c.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5v.4c0 .4-.2.8-.6 1-.6.3-1.4.4-2.1.2-2.4-.8-4.4-2.8-5.2-5.2-.3-.8-.2-1.6.3-2.2Z" fill="currentColor" stroke="none"/></svg>`,
   Instagram: `<svg viewBox="0 0 24 24" ${stroke}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg>`,
   Facebook: `<svg viewBox="0 0 24 24" ${stroke}><path d="M14 21v-7h2.5l.5-3H14V9.2c0-1 .4-1.7 1.8-1.7H17V4.8c-.5-.1-1.4-.2-2.3-.2-2.3 0-3.7 1.4-3.7 3.9V11H8.5v3H11v7z" fill="currentColor" stroke="none"/></svg>`,
   X: `<svg viewBox="0 0 24 24" ${stroke}><path d="M4.5 4.5 19.5 19.5M19.5 4.5 4.5 19.5"/></svg>`,

@@ -212,8 +212,12 @@ html.lb-open { overflow: hidden; }
 .shelf__hint--phone { display: none; }
 
 /* the open book */
-.book__open { display: grid; grid-template-columns: 1fr 1fr; max-width: 880px; margin: 22px auto 0; perspective: 1400px; color: var(--ink); text-align: left; }
+.book__open { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 880px; margin: 22px auto 0; perspective: 1400px; color: var(--ink); text-align: left; }
 .book__open[hidden] { display: none; }
+/* Previous / next speaker: the album's round arrows (.alb-arrow), half outside the book's edges. */
+.book__arrow { z-index: 2; }
+.book__arrow--prev { left: -26px; }
+.book__arrow--next { right: -26px; }
 .book__page { padding: clamp(20px, 3vw, 34px); background: var(--cream); min-height: 210px; }
 .book__page--l { border-radius: 18px 4px 4px 18px; box-shadow: inset -18px 0 24px -18px rgba(0,0,0,.25); border-left: 10px solid var(--bg); transform-origin: 100% 50%; animation: page-l .6s cubic-bezier(.22, 1, .36, 1); }
 .book__page--r { border-radius: 4px 18px 18px 4px; box-shadow: inset 18px 0 24px -18px rgba(0,0,0,.25); border-right: 10px solid var(--bg); transform-origin: 0 50%; animation: page-r .7s cubic-bezier(.22, 1, .36, 1); }
@@ -248,7 +252,11 @@ html.lb-open { overflow: hidden; }
   .book__mark { width: 32px; height: 32px; }
   .shelf__board { margin: 0 calc(-1 * clamp(16px, 4vw, 48px)); border-radius: 0; }
   .shelf__board::before, .shelf__board::after { display: none; }
-  .book__open { grid-template-columns: 1fr; margin-top: 30px; }
+  .book__open { grid-template-columns: 1fr; margin-top: 30px; margin-bottom: 30px; }
+  /* Phones: the book fills the width, so the arrows sit as a pair on its bottom edge. */
+  .book__open .book__arrow { top: auto; bottom: -21px; margin-top: 0; } /* beats .alb-arrow, which loads later */
+  .book__arrow--prev { left: calc(50% - 50px); }
+  .book__arrow--next { right: calc(50% - 50px); }
   .book__page { min-height: 0; }
   .book__page--l { grid-template-columns: 112px 1fr; gap: 16px; }
   .book__bio { font-size: .92rem; }

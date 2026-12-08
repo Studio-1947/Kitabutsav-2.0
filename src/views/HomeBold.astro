@@ -235,6 +235,7 @@ const jsonLd = heroEv ? [heroEv] : [];
           ))}
         </ul>
         <div class="shelf__board" aria-hidden="true"></div>
+        <p class="sr" aria-live="polite" data-book-live></p>
         <p class="shelf__hint" aria-hidden="true">
           <span class="shelf__hint--wide">{hi ? "कोई भी किताब खोलकर देखें" : "Pick a book to open it"}</span>
           <span class="shelf__hint--phone">{hi ? "← खिसकाएँ, किताब पर टैप करें →" : "← swipe the shelf, tap a book →"}</span>
@@ -265,6 +266,8 @@ const jsonLd = heroEv ? [heroEv] : [];
               )}
               <a class="book__more" href={L(`/resources/#${p.slug}`)}>{hi ? "पूरा परिचय" : "Full profile"} →</a>
             </div>
+            <button type="button" class="alb-arrow book__arrow book__arrow--prev" data-book-step="-1" aria-label={hi ? "पिछला वक्ता" : "Previous speaker"}><Icon name="arrowLeft" /></button>
+            <button type="button" class="alb-arrow book__arrow book__arrow--next" data-book-step="1" aria-label={hi ? "अगला वक्ता" : "Next speaker"}><Icon name="arrowRight" /></button>
           </div>
         ))}
       </div>

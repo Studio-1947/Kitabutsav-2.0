@@ -133,6 +133,9 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
         </div>
 
         <div class="pc-side">
+          <div class="pc-chips" role="group" aria-label={hi ? "शहर चुनें" : "Choose a city"}>
+            {pins.map((c, i) => <button type="button" class="pc-chip" data-city={c.key} aria-pressed={i === 0 ? "true" : "false"}><i>{i + 1}</i>{c.name}</button>)}
+          </div>
           {pins.map((c, i) => (
             <article class="pc-card" id={`pc-${c.key.replace(/\s+/g, "-")}`} data-city={c.key} hidden={i !== 0}>
               <div class="pc-card__top">
@@ -167,9 +170,6 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
             <summary>{hi ? "शहरों की तस्वीरों का श्रेय" : "City photo credits"}</summary>
             <p>{pins.filter((c) => c.photo).map((c, i) => <>{i > 0 && " · "}{c.name}: <a href={c.photo!.source} target="_blank" rel="noopener license">{c.photo!.author}</a>, <a href={c.photo!.licenseUrl} target="_blank" rel="noopener license">{c.photo!.license}</a></>)}{hi ? "। स्रोत: विकिमीडिया कॉमन्स" : ". Source: Wikimedia Commons"}</p>
           </details>
-          <div class="pc-chips" role="group" aria-label={hi ? "शहर चुनें" : "Choose a city"}>
-            {pins.map((c, i) => <button type="button" class="pc-chip" data-city={c.key} aria-pressed={i === 0 ? "true" : "false"}><i>{i + 1}</i>{c.name}</button>)}
-          </div>
         </div>
       </div>
     </div>
@@ -182,7 +182,7 @@ const tones = ["yellow", "sky", "lime", "lilac", "saffron", "cream", "sand"];
       <p class="pt-count" aria-live="polite"><b data-pcount>{partners.length}</b> {hi ? "साथी दिख रहे हैं" : "partners shown"}</p>
     </div>
 
-    <div class="wrap pt-shelves" id="pt-shelves">
+    <div class="wrap pt-shelves is-all" id="pt-shelves">
       {groups.map(({ g, items }, gi) => (
         <section class="pt-shelf" data-shelf-group={g} aria-labelledby={`pg-${g}`} style={`--span:${Math.min(items.length, 5)}`}>
           <h3 class="pt-shelf__t" id={`pg-${g}`}>{groupLabel[g][lang]}<span>{items.length}</span></h3>

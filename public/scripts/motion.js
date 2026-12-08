@@ -25,7 +25,7 @@
   /* 1. Scroll reveal: things fade up as they enter, siblings one after another. */
   var REVEAL = [
     ".section-head", ".stack .ecard", ".mani__in > *", ".btotals li", ".big", ".tix__item", ".names .kick",
-    ".shelf__books", ".names .marquee", ".fmt", ".invite", ".pfind", ".fend", ".fcover", ".ab-intro", ".ab-ch", ".ev-next", ".ev-day", ".pc-map", ".pc-side", ".pt-shelf", ".pt-join", ".nw-clip", ".nw-kit li", ".nw-glance", ".nw-desk", ".vs-tips li", ".vs-help", ".ed-lead", ".ed-side", ".ed-faces li", ".ed-route", ".ed-cards li", ".gallery__item", ".speaker",
+    ".shelf__books", ".names .marquee", ".pt-shelves.is-all .pt-card", ".fmt", ".invite", ".pfind", ".fend", ".fcover", ".ab-intro", ".ab-ch", ".ev-next", ".ev-day", ".pc-map", ".pc-side", ".pt-shelf", ".pt-join", ".nw-clip", ".nw-kit li", ".nw-glance", ".nw-desk", ".vs-tips li", ".vs-help", ".ed-lead", ".ed-side", ".ed-faces li", ".ed-route", ".ed-cards li", ".gallery__item", ".speaker",
     ".edition-card", ".prose > *", ".totals li", ".infobox", ".partner", ".press-item", ".faq-item",
     ".year-block", ".day-panel", ".notice",
   ].join(",");
@@ -315,6 +315,25 @@
         }
       });
     });
+    // Previous / next arrows in the open book: open the neighbour (round the ends, like the arrow
+    // keys), keep focus on the same arrow in it, and slide the shelf (not the page) to its spine.
+    var row = shelf.querySelector(".shelf__books"), live = shelf.querySelector("[data-book-live]");
+    shelf.querySelectorAll("[data-book-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var step = +b.dataset.bookStep, id = b.closest(".book__open").id, i = 0;
+        spines.forEach(function (s, k) { if (s.getAttribute("aria-controls") === id) i = k; });
+        var next = spines[(i + step + spines.length) % spines.length];
+        open(next);
+        var panel = document.getElementById(next.getAttribute("aria-controls"));
+        var twin = panel.querySelector('[data-book-step="' + step + '"]');
+        if (live) live.textContent = panel.querySelector(".book__name").textContent;
+        if (twin) twin.focus({ preventScroll: true });
+        if (row && row.scrollWidth > row.clientWidth) {
+          var r = next.getBoundingClientRect(), rr = row.getBoundingClientRect();
+          row.scrollBy({ left: r.left + r.width / 2 - (rr.left + rr.width / 2), behavior: reduce ? "auto" : "smooth" });
+        }
+      });
+    });
   });
 
   /* 11. Buttons lean toward the mouse when it comes near (desktop). */
@@ -527,11 +546,12 @@
     });
   });
   /* 18. Partners page: city (map pins or chips) and kind filters; shelves with nothing left hide;
-         cards flip on hover (desktop) or tap (touch). */
+         with no filter every logo sits in one grid; cards flip on hover (desktop) or tap (touch). */
   document.querySelectorAll("[data-pfind2]").forEach(function (box) {
     var state = { city: "", group: "" };
     var cards = box.querySelectorAll(".pt-card"), shelves = box.querySelectorAll(".pt-shelf");
     var pins = box.querySelectorAll(".pt-pin"), count = box.querySelector("[data-pcount]"), empty = box.querySelector("[data-pempty]");
+    var shelfBox = box.querySelector(".pt-shelves");
     var apply = function () {
       var n = 0;
       cards.forEach(function (c) {
@@ -540,6 +560,8 @@
         if (on && !reduce) { c.classList.remove("is-pop"); void c.offsetWidth; c.classList.add("is-pop"); }
       });
       shelves.forEach(function (s) { s.hidden = !s.querySelector(".pt-card:not([hidden])"); });
+      // No filter: every logo in one grid. A filter brings back the shelves, one per kind.
+      if (shelfBox) shelfBox.classList.toggle("is-all", !state.city && !state.group);
       box.querySelectorAll(".pt-chip[data-city]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.city === state.city)); });
       box.querySelectorAll(".pt-chip[data-group]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.group === state.group)); });
       pins.forEach(function (p) { p.classList.toggle("is-on", p.dataset.city === state.city); p.classList.toggle("is-dim", !!state.city && p.dataset.city !== state.city); });

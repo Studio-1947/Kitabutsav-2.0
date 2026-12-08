@@ -1,8 +1,8 @@
 ---
-/** Site header: logo, pill nav (About, Events, Partners, language) and the Book my seat button. */
+/** Site header: logo, pill nav (About, Events, Partners), language, WhatsApp and the Book my seat button. */
 import Icon from "./Icon.astro";
 import { t, localePath, routeOf, type Lang } from "../i18n";
-import { bookSeatUrl } from "../site.config";
+import { bookSeatUrl, org } from "../site.config";
 import { nextEdition, featuredEdition } from "../data/editions";
 
 interface Props { lang: Lang; altHref: string }
@@ -27,6 +27,7 @@ const seat = bookSeatUrl ?? L(`/editions/${(nextEdition ?? featuredEdition).slug
   </nav>
   <div class="top__end">
     <a class="pill pill--lang" href={altHref} hreflang={hi ? "en" : "hi"} lang={hi ? "en" : "hi"} aria-label={s.langSwitch} title={s.langSwitch}>{hi ? "EN" : "हिं"}</a>
+    <a class="pill pill--wa" href={`https://wa.me/${org.whatsapp}?text=${encodeURIComponent(s.whatsappMsg)}`} target="_blank" rel="noopener" aria-label={s.whatsapp} title={s.whatsapp}><Icon name="WhatsApp" size={24} /></a>
     <a class="pill pill--ink top__book" href={seat} {...(bookSeatUrl ? { target: "_blank", rel: "noopener" } : {})}>
       {s.bookSeat}<Icon name="arrowUpRight" size={18} />
     </a>

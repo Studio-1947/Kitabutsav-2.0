@@ -51,9 +51,10 @@
 /* City by city: a map card with pins, and a card for the picked city. */
 .pc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 34px); align-items: start; }
 .pc-map { position: relative; overflow: hidden; border-radius: var(--r-lg); background: #fff; box-shadow: 0 14px 34px rgba(7, 28, 73, .1); }
-/* Square frame zoomed onto north and central India, faded at the edges (the 1.0 framing). */
-.pc-map__frame { position: relative; aspect-ratio: 1; -webkit-mask-image: radial-gradient(ellipse at center, #000 64%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 64%, transparent 100%); }
-.pc-map__layer { position: absolute; left: -7.143%; top: -17.857%; width: 141.214%; height: 165.214%; }
+/* The whole of India: the frame takes the drawing's own proportions (1977 x 2313), inset a little
+   so the coast and borders clear the card's edges. Pins are placed in the drawing's units. */
+.pc-map__frame { position: relative; aspect-ratio: 1977 / 2313; margin: clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px) 44px; } /* the foot leaves room for the hint */
+.pc-map__layer { position: absolute; inset: 0; }
 .pc-map__land { position: absolute; inset: 0; background: var(--navy); opacity: .2; -webkit-mask: url(/brand/india-districts.svg) 0 0 / 100% 100% no-repeat; mask: url(/brand/india-districts.svg) 0 0 / 100% 100% no-repeat; }
 .pc-map__route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pc-map__route path { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 16; opacity: .7; animation: pc-march 6s linear infinite; }
@@ -120,6 +121,11 @@
 .pt-shelf__t { display: flex; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-items: center; gap: 10px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 3px solid var(--navy); color: var(--navy); font: 800 clamp(1.2rem, 2vw, 1.5rem)/1.1 var(--display); text-transform: uppercase; }
 .pt-shelf__t span { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--red); color: var(--cream); font-size: .8rem; }
 .pt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+/* No filter picked: every logo in one grid, without the kind headings. Picking a kind (motion.js
+   section 18 drops .is-all) brings back the shelf for that kind. */
+.pt-shelves.is-all { gap: 14px; }
+.pt-shelves.is-all .pt-shelf, .pt-shelves.is-all .pt-shelf .pt-cards { display: contents; }
+.pt-shelves.is-all .pt-shelf__t { display: none; }
 .pt-card { perspective: 900px; }
 .pt-card[hidden] { display: none; }
 .pt-card.is-pop { animation: pt-pop .45s cubic-bezier(.34, 1.56, .64, 1); }
@@ -160,6 +166,7 @@
 }
 @media (max-width: 900px) {
   .pc { grid-template-columns: 1fr; }
+  .pc-map__frame { max-width: 520px; margin-inline: auto; } /* one column: the tall map stays a sensible height */
   .pt-hero__in { grid-template-columns: 1fr; }
   .pt-orbit { width: min(100%, 440px); margin-top: 10px; }
   .pt-join { grid-template-columns: 1fr; }
@@ -180,6 +187,7 @@
   .pt-shelf__t { white-space: normal; }
   .pt-shelf { grid-column: auto; }
   .pt-shelf .pt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pt-shelves.is-all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pt-card__in { height: 122px; }
   .pt-card__front img { max-height: 74px; }
   .pt-card__back b { font-size: .9rem; }
