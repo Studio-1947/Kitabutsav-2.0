@@ -19,7 +19,7 @@ export const GET: APIRoute = ({ site }) => {
     end: e.end,
     when: { hi: formatRange(e, "hi"), en: formatRange(e, "en") },
     time: e.startTime && e.endTime
-      ? { hi: `${formatTime(e.startTime, "hi")} से ${formatTime(e.endTime, "hi")}`, en: `${formatTime(e.startTime, "en")} to ${formatTime(e.endTime, "en")}` }
+      ? { hi: `${formatTime(e.startTime, "hi")} से ${formatTime(e.endTime, "hi")} तक`, en: `${formatTime(e.startTime, "en")} to ${formatTime(e.endTime, "en")}` }
       : null,
     venue: e.venue ?? null,
     url: { hi: new URL(localePath("hi", `/editions/${e.slug}/`), site).href, en: new URL(localePath("en", `/editions/${e.slug}/`), site).href },

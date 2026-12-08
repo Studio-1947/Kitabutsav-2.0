@@ -107,7 +107,8 @@ const steps = hi
             data-sending={hi ? "पंजीकरण हो रहा है…" : "Registering…"}
             data-fail={hi ? `पंजीकरण नहीं हो सका। कृपया दोबारा कोशिश करें, या ${org.email} पर लिखें।` : `Registration didn't go through. Please try again, or write to ${org.email}.`}
             data-mailed={hi ? `आपके ईमेल ऐप में पंजीकरण का अनुरोध तैयार है। उसे भेज दें, हम ईमेल से पुष्टि करेंगे। ईमेल ऐप नहीं खुला? ${org.email} पर लिखें।` : `Your registration request is ready in your email app. Send it and we'll confirm by email. No email app opened? Write to ${org.email}.`}
-            data-phone-need={hi ? "WhatsApp पर सूचना के लिए अपना मोबाइल नंबर लिखें।" : "Add your mobile number to get updates on WhatsApp."}
+            data-resent={hi ? "{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड हमने उसी ईमेल पर दोबारा भेज दिया है।" : "{email} is already registered for this edition. We've emailed the code to that address again."}
+            data-badname={hi ? "नाम में सिर्फ़ अपना नाम लिखें, कोई लिंक या ईमेल नहीं।" : "Please enter just your name, with no link or email address."}
           >
             <h2 class="rg-form__t">{hi ? "अपनी सीट बुक करें" : "Book your seat"}</h2>
             {googleClientId && (
@@ -118,7 +119,7 @@ const steps = hi
             )}
             <p class="rg-signed" hidden data-rg-signed>
               <Icon name="spark" />
-              <span>{hi ? "Google से जुड़े:" : "Signed in with Google:"} <b data-rg-gemail></b></span>
+              <span>{hi ? "Google खाते से:" : "Signed in with Google:"} <b data-rg-gemail></b></span>
               <button type="button" class="rg-signed__out" data-rg-gout>{hi ? "बदलें" : "Change"}</button>
             </p>
 
@@ -135,7 +136,7 @@ const steps = hi
             <div class="kform__grid">
               <p class="kform__field">
                 <label for="rg-name">{hi ? "आपका नाम" : "Your name"} <abbr title={req}>*</abbr></label>
-                <input type="text" id="rg-name" name="name" autocomplete="name" required maxlength="120" />
+                <input type="text" id="rg-name" name="name" autocomplete="name" required maxlength="60" />
               </p>
               <p class="kform__field">
                 <label for="rg-email">{hi ? "ईमेल" : "Email"} <abbr title={req}>*</abbr></label>
@@ -143,7 +144,7 @@ const steps = hi
               </p>
               <p class="kform__field">
                 <label for="rg-phone">{hi ? "मोबाइल (WhatsApp)" : "Mobile (WhatsApp)"}</label>
-                <input type="tel" id="rg-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+ ()-]{10,20}" />
+                <input type="tel" id="rg-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" pattern={String.raw`[\d +\-\(\)]{10,20}`} />
               </p>
               <p class="kform__field">
                 <label for="rg-city">{hi ? "आपका शहर" : "Your city"}</label>
@@ -177,11 +178,12 @@ const steps = hi
             <p class="kform__status" role="status" aria-live="polite" data-rg-status></p>
           </form>
 
-          <div class="rg-done" hidden tabindex="-1" data-rg-done>
+          <div class="rg-done" hidden data-rg-done>
             <p class="rg-done__kick"><Icon name="ticket" />{hi ? "पंजीकरण हो गया" : "You're registered"}</p>
-            <h2 class="rg-done__t" data-rg-done-t>{hi ? "आपकी सीट पक्की!" : "Your seat is booked!"}</h2>
+            <h2 class="rg-done__t" tabindex="-1" data-rg-done-t>{hi ? "आपकी सीट पक्की!" : "Your seat is booked!"}</h2>
             <p data-rg-done-p
               data-new={hi ? "आपका पास {email} पर भेज दिया गया है।" : "Your pass has been sent to {email}."}
+              data-later={hi ? "आपका पास जल्द ही {email} पर भेजा जाएगा।" : "Your pass will be emailed to {email} shortly."}
               data-wa={hi ? " WhatsApp पर भी भेजेंगे।" : " We'll send it on WhatsApp too."}
               data-existing={hi ? "{email} से इस संस्करण का पंजीकरण पहले ही हो चुका है। आपका कोड यही है।" : "{email} is already registered for this edition. This is your code."}
               data-back={hi ? "आप इस संस्करण के लिए पंजीकरण कर चुके हैं।" : "You're registered for this edition."}
